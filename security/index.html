@@ -2,6 +2,7 @@
 <html lang="en" class="no-script">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://navstevnost.pikapod.net; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Is it safe to share a local LLM? How Dropcord protects it</title>
 <meta name="description" content="Who can read your prompts, what the relay server sees, what invited devices can do, and what Dropcord does not protect you from.">
@@ -18,13 +19,13 @@
 <link rel="apple-touch-icon" href="/img/icon.png">
 <link rel="stylesheet" href="/style.css">
 <meta name="theme-color" content="#175c54">
-<script defer src="https://navstevnost.pikapod.net/script.js" data-website-id="d68b87a9-bf73-49d9-a672-1badc4147e52" data-domains="dropcord.localinference.eu" data-exclude-hash="true"></script>
+<script defer src="/count.js" data-host-url="https://navstevnost.pikapod.net" data-website-id="d68b87a9-bf73-49d9-a672-1badc4147e52" data-domains="dropcord.localinference.eu" data-exclude-hash="true"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="wrap top">
 <a class="brand" href="/"><img src="/img/icon.svg" alt="" width="30" height="30">Dropcord</a>
-<nav aria-label="Main"><a href="/#uses">Uses</a><a href="/relay-server/">Relay</a><a href="/security/" aria-current="page">Security</a><a href="/compare/">Compare</a><a href="/help/">Help</a></nav>
+<nav aria-label="Main"><a href="/#uses">Uses</a><a href="/relay-server/">Relay</a><a href="/security/" aria-current="page">Security</a><a href="/compare/">Compare</a><a href="/help/">Help</a><a target="_blank" rel="noopener" class="extra" href="https://github.com/LOCALinference-eu/Dropcord">GitHub</a><a class="pill extra" href="/download/">Download</a></nav>
 </header>
 <main id="content">
 <div class="wrap page-top">
@@ -51,6 +52,8 @@
     <div><dt>A narrow door</dt><dd>Invited devices reach only the model requests. Managing models, settings of the engine and files are out of reach. Links to images and remote tools inside a request are refused, so nobody can use your engine to look around your network.</dd></div>
     <div><dt>Your other keys stay home</dt><dd>Apps sometimes send a key for another service along with a request. Dropcord removes it before anything leaves your computer.</dd></div>
     <div><dt>Limits</dt><dd>Every device can have its own limit on tokens and requests.</dd></div>
+    <div><dt>No telemetry</dt><dd>The app does not measure how you use it and sends no statistics or crash reports. Usage counts stay on your computers. The only thing it asks us for is the number of the newest version, and you can <a href="/docs/network/#new-versions">turn that off</a>.</dd></div>
+    <div><dt>Open source</dt><dd>You do not have to take our word for it. The <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord">source code</a> is public and GitHub builds the <a href="/download/">files you download</a> from it.</dd></div>
     <div><dt>Instant removal</dt><dd>Remove a device and its access ends at once, even in the middle of an answer.</dd></div>
   </dl>
 </section>
@@ -64,7 +67,7 @@
     <li><strong>A computer that is already compromised.</strong> The keys are stored in files on your computer, not in a hardware vault.</li>
     <li><strong>The local address from other programs.</strong> Anything running on your laptop can use the shared model too. Web pages cannot, those are blocked.</li>
   </ul>
-  <p>Dropcord is young and nobody independent has audited it yet. If you handle regulated data, take that into account.</p>
+  <p>Dropcord is young and nobody independent has audited it yet. If you handle regulated data, take that into account. Did you find a hole? <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord/blob/main/SECURITY.md">Tell us privately</a>.</p>
 </section>
 
 <section class="wrap text">
@@ -78,8 +81,8 @@
 </ul></section>
 </main>
 <footer><div class="wrap">
-<nav aria-label="All pages"><a href="/remote-access/">Your own devices</a><a href="/share-with-friends/">Share with friends</a><a href="/coding-agents/">Coding agents</a><a href="/sandbox/">Agent sandboxes</a><a href="/team/">Companies</a><a href="/ai-sovereignty/">AI sovereignty</a><a href="/gpu-server/">GPU server or mini PC</a><a href="/relay-server/">How the relay works</a><a href="/self-hosted-relay/">Your own relay</a><a href="/open-relay/">Relay for everyone</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/relay-hosting/">Recommended services</a><a href="/become-a-partner/">Become a partner</a><a href="/help/">Help</a><a href="/docs/">Documentation</a></nav>
-<p>Dropcord is a project of <a target="_blank" rel="noopener" href="https://localinference.eu">localinference.eu</a>. This site uses no cookies.</p>
+<nav aria-label="All pages"><a href="/download/">Download</a><a href="/remote-access/">Your own devices</a><a href="/share-with-friends/">Share with friends</a><a href="/coding-agents/">Coding agents</a><a href="/sandbox/">Agent sandboxes</a><a href="/team/">Companies</a><a href="/ai-sovereignty/">AI sovereignty</a><a href="/gpu-server/">GPU server or mini PC</a><a href="/relay-server/">How the relay works</a><a href="/self-hosted-relay/">Your own relay</a><a href="/open-relay/">Relay for everyone</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/relay-hosting/">Recommended services</a><a href="/become-a-partner/">Become a partner</a><a href="/help/">Help</a><a href="/docs/">Documentation</a></nav>
+<p>Dropcord is a project of <a target="_blank" rel="noopener" href="https://localinference.eu">localinference.eu</a>, <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord">open source on GitHub</a> under the <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord/blob/main/LICENSE">MIT license</a>. This site uses no cookies.</p>
 <p class="mark" aria-hidden="true">Dropcord</p>
 </div></footer>
 </body>

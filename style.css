@@ -54,6 +54,21 @@ code { font: .88em/1.55 "Cascadia Mono", Consolas, ui-monospace, monospace; over
 :is(.field, .hero, .page-top) a { color: #fff; }
 .lead { font-size: clamp(1.12rem, 1.7vw, 1.32rem); line-height: 1.5; max-width: 33em; }
 :is(.field, .hero, .page-top) .lead { color: var(--mint); }
+/* Stažení */
+.button { display: inline-block; padding: 11px 24px; border-radius: 999px; background: var(--cord); color: var(--ink); font-weight: 700; text-decoration: none; }
+.button:hover { background: #ff8450; }
+:is(.field, .hero, .page-top) a.button { color: var(--ink); }
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; font-size: .94rem; line-height: 1.45; }
+.get .button { font-size: 1.12rem; }
+.get span { max-width: 23em; }
+.hero .get { margin-top: 28px; }
+.page-top .get, .page-top .state { margin-top: 26px; }
+.files { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 10px; }
+.files .muted { margin-right: 12px; font-size: .92rem; }
+.sums { margin-top: 14px; padding: 0; list-style: none; font-size: .92rem; }
+.sums li { padding: 8px 0; }
+.top nav .pill { padding: 4px 14px; border-radius: 999px; background: var(--cord); color: var(--ink); font-weight: 650; }
+.top nav .pill:is(:hover, [aria-current]) { box-shadow: none; background: #ff8450; }
 .state { display: inline-block; max-width: 30em; padding: 9px 16px; border-radius: 14px; background: #ffffff17; color: #fff; font-size: .94rem; line-height: 1.45; }
 
 /* Šňůra */
@@ -263,6 +278,9 @@ footer a:hover { text-decoration: underline; }
 .mark { margin: 34px 0 -.17em -.045em; color: #0f463f; font: 700 clamp(4.4rem, 21.5vw, 17.4rem)/.86 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; letter-spacing: -.065em; user-select: none; }
 
 @media (max-width: 719px) {
+  .top nav .extra { display: none; }
+  .top nav { gap: 2px clamp(9px, 5.6vw - 9px, 24px); }
+  .top nav a { font-size: clamp(.86rem, 4.2vw, .97rem); }
   .cards li { min-height: 300px; padding: 24px; }
   .reads :is(tbody, tr, th, td) { display: block; width: 100%; }
   .reads th { padding: 18px 0 0; }
@@ -296,7 +314,7 @@ footer a:hover { text-decoration: underline; }
 @media (min-width: 960px) {
   .home .opening { grid-template-columns: 1.7fr 1fr; align-items: end; }
   .home h1 { grid-column: 1 / -1; }
-  .home .state { justify-self: end; }
+  .home :is(.state, .get) { justify-self: end; }
   .split { grid-template-columns: 5fr 7fr; gap: 80px; }
   .guide ol:not(:has(pre)) { grid-template-columns: 1fr 1fr; gap: 48px 80px; max-width: none; }
   .needs .facts { grid-template-columns: repeat(3, 1fr); gap: 44px; }

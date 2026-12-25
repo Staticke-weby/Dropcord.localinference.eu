@@ -2,6 +2,7 @@
 <html lang="en" class="no-script">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://navstevnost.pikapod.net; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dropcord files, backup and uninstalling</title>
 <meta name="description" content="Where Dropcord stores settings and keys, how to back them up, move sharing to a new computer, update and uninstall.">
@@ -18,13 +19,13 @@
 <link rel="apple-touch-icon" href="/img/icon.png">
 <link rel="stylesheet" href="/style.css">
 <meta name="theme-color" content="#175c54">
-<script defer src="https://navstevnost.pikapod.net/script.js" data-website-id="d68b87a9-bf73-49d9-a672-1badc4147e52" data-domains="dropcord.localinference.eu" data-exclude-hash="true"></script>
+<script defer src="/count.js" data-host-url="https://navstevnost.pikapod.net" data-website-id="d68b87a9-bf73-49d9-a672-1badc4147e52" data-domains="dropcord.localinference.eu" data-exclude-hash="true"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="wrap top">
 <a class="brand" href="/"><img src="/img/icon.svg" alt="" width="30" height="30">Dropcord</a>
-<nav aria-label="Main"><a href="/#uses">Uses</a><a href="/relay-server/">Relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/help/" aria-current="page">Help</a></nav>
+<nav aria-label="Main"><a href="/#uses">Uses</a><a href="/relay-server/">Relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/help/" aria-current="page">Help</a><a target="_blank" rel="noopener" class="extra" href="https://github.com/LOCALinference-eu/Dropcord">GitHub</a><a class="pill extra" href="/download/">Download</a></nav>
 </header>
 <main id="content">
 <div class="wrap page-top compact"><h1>Files, backup and removal</h1></div>
@@ -81,7 +82,7 @@
 <tr><th scope="row">Fedora, openSUSE</th><td data-label="Oldest version">releases with WebKitGTK 4.1</td><td data-label="Processor">Intel, AMD, ARM</td></tr>
 <tr><th scope="row">other Linux, command only</th><td data-label="Oldest version">any</td><td data-label="Processor">Intel, AMD, ARM</td></tr></tbody></table>
 <p>An old computer can use a model from a faster one, it needs no graphics card. To share a model from a Mac you need an Apple processor, because oMLX runs only there.</p>
-<p>There is no public download yet. The programs are not signed by a company that Windows and macOS know, so both ask before the first start. Download Dropcord only from our website or from our GitHub.</p>
+<p>All files are on the <a href="/download/">download page</a>. The programs are not signed by a company that Windows and macOS know, so both ask before the first start. Download Dropcord only from our website or from our GitHub.</p>
 <ul><li><strong>Windows:</strong> run the installer. If you see <strong>Windows protected your PC</strong>, click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
 <li><strong>Mac:</strong> open the downloaded file and drag Dropcord to Applications. Open it there. When macOS says that it could not verify it, click <strong>Done</strong>. Then go to <strong>System Settings</strong>, <strong>Privacy &amp; Security</strong>, scroll down, click <strong>Open Anyway</strong> and confirm with your password. macOS asks again after each new version you download.</li>
 <li><strong>Ubuntu and Debian:</strong> <code>sudo apt install ./dropcord_*.deb</code>.</li>
@@ -101,8 +102,8 @@
 </article></div>
 </main>
 <footer><div class="wrap">
-<nav aria-label="All pages"><a href="/remote-access/">Your own devices</a><a href="/share-with-friends/">Share with friends</a><a href="/coding-agents/">Coding agents</a><a href="/sandbox/">Agent sandboxes</a><a href="/team/">Companies</a><a href="/ai-sovereignty/">AI sovereignty</a><a href="/gpu-server/">GPU server or mini PC</a><a href="/relay-server/">How the relay works</a><a href="/self-hosted-relay/">Your own relay</a><a href="/open-relay/">Relay for everyone</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/relay-hosting/">Recommended services</a><a href="/become-a-partner/">Become a partner</a><a href="/help/">Help</a><a href="/docs/">Documentation</a></nav>
-<p>Dropcord is a project of <a target="_blank" rel="noopener" href="https://localinference.eu">localinference.eu</a>. This site uses no cookies.</p>
+<nav aria-label="All pages"><a href="/download/">Download</a><a href="/remote-access/">Your own devices</a><a href="/share-with-friends/">Share with friends</a><a href="/coding-agents/">Coding agents</a><a href="/sandbox/">Agent sandboxes</a><a href="/team/">Companies</a><a href="/ai-sovereignty/">AI sovereignty</a><a href="/gpu-server/">GPU server or mini PC</a><a href="/relay-server/">How the relay works</a><a href="/self-hosted-relay/">Your own relay</a><a href="/open-relay/">Relay for everyone</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/relay-hosting/">Recommended services</a><a href="/become-a-partner/">Become a partner</a><a href="/help/">Help</a><a href="/docs/">Documentation</a></nav>
+<p>Dropcord is a project of <a target="_blank" rel="noopener" href="https://localinference.eu">localinference.eu</a>, <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord">open source on GitHub</a> under the <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord/blob/main/LICENSE">MIT license</a>. This site uses no cookies.</p>
 <p class="mark" aria-hidden="true">Dropcord</p>
 </div></footer>
 </body>

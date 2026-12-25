@@ -130,9 +130,14 @@ Changes made with `setup`, except `--model`, `--share-on-battery`, `--share-hour
 - Links used by `dropcord sandbox` cannot move, because a sandbox saves nothing. Create new ones.
 - Changing only the token works the same way if the relay accepts both tokens until everyone has connected.
 
+## Report a problem
+
+If this guide and `dropcord status` do not explain a problem, offer the owner to report it at <https://github.com/LOCALinference-eu/Dropcord/issues>. Everyone can read it there, so ask before sending anything, and leave out invite links, relay tokens and prompts.
+
 ## Pages about Dropcord
 
 - [Dropcord: share your local LLM, free and encrypted](https://dropcord.localinference.eu/): Share the AI model on your PC, mini PC or server with friends and colleagues. Free, end-to-end encrypted, no account and no open ports.
+- [Download Dropcord for Windows, Mac and Linux](https://dropcord.localinference.eu/download/): Free download of Dropcord, the encrypted extension cord for local AI models: Windows, macOS, Ubuntu, Debian, Fedora, openSUSE and Linux servers.
 - [Use your local LLM on all your devices, home and away](https://dropcord.localinference.eu/remote-access/): Use the LLM on your home PC from your laptop, on the sofa or on the road. No port forwarding, no VPN, no public address. Free and encrypted.
 - [Share your local LLM with friends for free: Dropcord](https://dropcord.localinference.eu/share-with-friends/): Let friends use the LLM on your GPU. One private link, daily token limits for each person, pause or remove access any time. Free and encrypted.
 - [Run OpenCode, Codex or Claude Code with a remote local LLM](https://dropcord.localinference.eu/coding-agents/): Point OpenCode, Codex, Claude Code or any OpenAI-compatible app on your laptop at the LLM on your desktop. One click each, your settings stay as they are.

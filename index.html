@@ -2,6 +2,7 @@
 <html lang="en" class="no-script">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://navstevnost.pikapod.net; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dropcord: share your local LLM, free and encrypted</title>
 <meta name="description" content="Share the AI model on your PC, mini PC or server with friends and colleagues. Free, end-to-end encrypted, no account and no open ports.">
@@ -13,26 +14,26 @@
 <meta property="og:description" content="Share the AI model on your PC, mini PC or server with friends and colleagues. Free, end-to-end encrypted, no account and no open ports.">
 <meta property="og:image" content="https://dropcord.localinference.eu/img/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Dropcord","url":"https://dropcord.localinference.eu/"},{"@type":"SoftwareApplication","name":"Dropcord","url":"https://dropcord.localinference.eu/","description":"Share the AI model on your PC, mini PC or server with friends and colleagues. Free, end-to-end encrypted, no account and no open ports.","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows","image":"https://dropcord.localinference.eu/img/share.png","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Dropcord","url":"https://dropcord.localinference.eu/"},{"@type":"SoftwareApplication","name":"Dropcord","url":"https://dropcord.localinference.eu/","description":"Share the AI model on your PC, mini PC or server with friends and colleagues. Free, end-to-end encrypted, no account and no open ports.","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"0.1.0","downloadUrl":"https://dropcord.localinference.eu/download/","license":"https://opensource.org/license/mit","image":"https://dropcord.localinference.eu/img/share.png","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}]}</script>
 <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/icon.png">
 <link rel="stylesheet" href="/style.css">
 <meta name="theme-color" content="#175c54">
 <script type="module" src="/site.js"></script>
-<script defer src="https://navstevnost.pikapod.net/script.js" data-website-id="d68b87a9-bf73-49d9-a672-1badc4147e52" data-domains="dropcord.localinference.eu" data-exclude-hash="true"></script>
+<script defer src="/count.js" data-host-url="https://navstevnost.pikapod.net" data-website-id="d68b87a9-bf73-49d9-a672-1badc4147e52" data-domains="dropcord.localinference.eu" data-exclude-hash="true"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="wrap top">
 <a class="brand" href="/"><img src="/img/icon.svg" alt="" width="30" height="30">Dropcord</a>
-<nav aria-label="Main"><a href="/#uses">Uses</a><a href="/relay-server/">Relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/help/">Help</a></nav>
+<nav aria-label="Main"><a href="/#uses">Uses</a><a href="/relay-server/">Relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/help/">Help</a><a target="_blank" rel="noopener" class="extra" href="https://github.com/LOCALinference-eu/Dropcord">GitHub</a><a class="pill extra" href="/download/">Download</a></nav>
 </header>
 <main id="content">
 <div class="field home"><div class="wrap">
   <div class="opening">
     <h1>Share your local LLM, free and encrypted</h1>
     <p class="lead">Dropcord is an extension cord for AI models. Your computer or server runs the model, and friends, colleagues or your own laptop use it over the internet. You need no account and open no ports.</p>
-    <p class="state">In development, Windows first.<br>There is no public download yet.</p>
+    <p class="get"><a class="button" href="/download/">Download</a> <span>Free and <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord">open source</a>, MIT license.<br>Version 0.1.0 for Windows, Mac and Linux.</span></p>
   </div>
   <div class="stage">
     <figure class="giver"><figcaption>Your computer runs the model</figcaption>
@@ -125,7 +126,7 @@
 <div class="free"><div class="wrap">
   <h2 class="big">Free. No price per token.</h2>
   <div class="cols">
-    <p>The model runs on hardware you already have, so there is nothing to bill. The app is free, and so is the relay server you can pick in it. Its fair use limits slow you down after a lot of data instead of cutting you off.</p>
+    <p>The model runs on hardware you already have, so there is nothing to bill. The app is free and <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord">open source</a> under the MIT license, also for companies. It has no telemetry. The relay server you can pick in it is free too. Its fair use limits slow you down after a lot of data instead of cutting you off.</p>
     <p>Would you rather depend on nobody? <a href="/self-hosted-relay/">Run your own relay</a>. Not sure Dropcord is the right tool? <a href="/compare/">Compare it with Tailscale, ngrok, LM Link and port forwarding</a>.</p>
   </div>
 </div></div>
@@ -133,15 +134,15 @@
 <section class="wrap needs">
   <h2>What you need</h2>
   <dl class="facts">
-    <div><dt>To share</dt><dd>A Windows desktop, mini PC or server that already runs a model. We focus on three: <a target="_blank" rel="noopener" href="https://basaltllm.com">Basalt</a> for NVIDIA, <a target="_blank" rel="noopener" href="https://github.com/peonist-ai/halogen-flash-server">Halogen</a> for AMD Strix Halo and <a target="_blank" rel="noopener" href="https://github.com/jundot/omlx">oMLX</a> for Mac. So far only Basalt has been tested. It also looks for llama.cpp, vLLM, LM Studio and Ollama, but we have not tested those yet.</dd></div>
+    <div><dt>To share</dt><dd>A desktop, mini PC or server that already runs a model. We focus on three: <a target="_blank" rel="noopener" href="https://basaltllm.com">Basalt</a> for NVIDIA, <a target="_blank" rel="noopener" href="https://github.com/peonist-ai/halogen-flash-server">Halogen</a> for AMD Strix Halo and <a target="_blank" rel="noopener" href="https://github.com/jundot/omlx">oMLX</a> for Mac. So far only Basalt has been tested. It also looks for llama.cpp, vLLM, LM Studio and Ollama, but we have not tested those yet.</dd></div>
     <div><dt>To use a shared model</dt><dd>Any computer from the list below, even an old one. It needs no graphics card and no engine of its own.</dd></div>
     <div><dt>Systems</dt><dd>Windows 10 or newer, macOS 11 or newer with an Apple or Intel processor, Ubuntu, Debian, Fedora and openSUSE. Servers with any Linux can use the command without a window. So far only Windows was tested on a real computer, Linux in containers and Mac by an automatic test.</dd></div>
   </dl>
 </section>
 </main>
 <footer><div class="wrap">
-<nav aria-label="All pages"><a href="/remote-access/">Your own devices</a><a href="/share-with-friends/">Share with friends</a><a href="/coding-agents/">Coding agents</a><a href="/sandbox/">Agent sandboxes</a><a href="/team/">Companies</a><a href="/ai-sovereignty/">AI sovereignty</a><a href="/gpu-server/">GPU server or mini PC</a><a href="/relay-server/">How the relay works</a><a href="/self-hosted-relay/">Your own relay</a><a href="/open-relay/">Relay for everyone</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/relay-hosting/">Recommended services</a><a href="/become-a-partner/">Become a partner</a><a href="/help/">Help</a><a href="/docs/">Documentation</a></nav>
-<p>Dropcord is a project of <a target="_blank" rel="noopener" href="https://localinference.eu">localinference.eu</a>. This site uses no cookies.</p>
+<nav aria-label="All pages"><a href="/download/">Download</a><a href="/remote-access/">Your own devices</a><a href="/share-with-friends/">Share with friends</a><a href="/coding-agents/">Coding agents</a><a href="/sandbox/">Agent sandboxes</a><a href="/team/">Companies</a><a href="/ai-sovereignty/">AI sovereignty</a><a href="/gpu-server/">GPU server or mini PC</a><a href="/relay-server/">How the relay works</a><a href="/self-hosted-relay/">Your own relay</a><a href="/open-relay/">Relay for everyone</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/relay-hosting/">Recommended services</a><a href="/become-a-partner/">Become a partner</a><a href="/help/">Help</a><a href="/docs/">Documentation</a></nav>
+<p>Dropcord is a project of <a target="_blank" rel="noopener" href="https://localinference.eu">localinference.eu</a>, <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord">open source on GitHub</a> under the <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord/blob/main/LICENSE">MIT license</a>. This site uses no cookies.</p>
 <p class="mark" aria-hidden="true">Dropcord</p>
 </div></footer>
 </body>
