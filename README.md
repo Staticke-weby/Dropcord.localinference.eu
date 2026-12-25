@@ -15,6 +15,7 @@ Statický web projektu Dropcord, hostovaný na GitHub Pages.
 
 ## Úpravy
 
+- Každé nahrání do větve `main` web hned vystaví, postup je v `.github/workflows/pages.yml`.
 - Web je čisté HTML a CSS, jen úvodní stránka má malý skript `site.js`. Z cizí adresy se načítá jen měření návštěvnosti Umami (`navstevnost.pikapod.net`). Vkládá ho `web/build.mjs`, místní náhled se nepočítá a část adresy za `#` se neposílá.
 - **Stránky HTML, `sitemap.xml` a `robots.txt` neupravujte ručně.** Vytváří je `web/build.mjs` ve vývojovém repozitáři, příští sestavení by změny přepsalo. Ručně se upravuje jen `style.css`, `site.js` a `img`.
 - Obrázky v `img` ukazují skutečné okno aplikace s vymyšlenými daty.
