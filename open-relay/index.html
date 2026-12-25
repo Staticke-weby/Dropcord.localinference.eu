@@ -84,6 +84,16 @@
       <pre><code>apt-get update &amp;&amp; apt-get -y upgrade
 apt-get -y install --no-install-recommends docker.io docker-cli docker-compose iptables nftables vnstat python3 ca-certificates curl unattended-upgrades
 mkdir -p /opt/dropcord-relay</code></pre></li>
+    <li><h3>Turn on updates of the system</h3>
+      <p>Fixes for Debian and Docker are then installed every day. If a fix needs a restart, the server restarts at 4:00 in its own time zone. Everyone connected drops for a moment and reconnects.</p>
+      <pre><code>cat &gt; /etc/apt/apt.conf.d/20auto-upgrades &lt;&lt;'END'
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+END
+cat &gt; /etc/apt/apt.conf.d/52reboot &lt;&lt;'END'
+Unattended-Upgrade::Automatic-Reboot "true";
+Unattended-Upgrade::Automatic-Reboot-Time "04:00";
+END</code></pre></li>
     <li><h3>Save the settings of the relay</h3>
       <p>Two things differ from a relay with a token: <code>access = "everyone"</code> replaces the empty token, and <code>docker-compose.yml</code> has no <code>environment</code> part, so there is no <code>.env</code> file. Change <code>hostname</code> and <code>contact</code>, the e-mail address for the certificate authority.</p>
       <p class="file">/opt/dropcord-relay/config.toml</p>
@@ -497,7 +507,7 @@ curl http://relay.example.org:8080</code></pre>
     <div><dt>Blocking an address</dt><dd><code>nft add element inet guard blocked { 192.0.2.1 }</code> works at once, until the rules are loaded again. To make it permanent, add <code>elements = { 192.0.2.1 }</code> to the set <code>blocked</code> in <code>/etc/nftables.conf</code>.</dd></div>
     <div><dt>Changing a limit</dt><dd>Edit <code>/etc/nftables.conf</code>, check it with <code>nft -c -f /etc/nftables.conf</code> and load it with <code>systemctl reload nftables</code>. The counted data starts from zero again.</dd></div>
     <div><dt>Updating the relay</dt><dd>The image is fixed by its version and by its fingerprint after <code>@</code>, so nobody can swap it. Change both in <code>docker-compose.yml</code>, then run <code>docker compose pull</code> and <code>docker compose up -d</code>. Everyone connected drops for a moment and reconnects. <code>docker pull</code> prints the fingerprint of a new version as Digest. Take a version we have tested, it is always in the file above.</dd></div>
-    <div><dt>Updating the system</dt><dd>Turn on <code>unattended-upgrades</code> for security updates of Debian. It does not update the relay.</dd></div>
+    <div><dt>Updating the system</dt><dd>It runs by itself, including the restart at 4:00 when a fix needs one. The relay is not updated by it, see above. <code>shutdown --show</code> says whether a restart is planned and <code>shutdown -c</code> cancels it.</dd></div>
   </dl>
 </section>
 
