@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" class="no-script">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://navstevnost.pikapod.net; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codex and Claude Code with your own local LLM</title>
+<meta name="description" content="Run OpenAI Codex or Claude Code with a local LLM on your own computer or server. One extra command, your account and settings stay as they are.">
+<link rel="canonical" href="https://dropcord.localinference.eu/codex-claude-code-local-llm/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dropcord">
+<meta property="og:url" content="https://dropcord.localinference.eu/codex-claude-code-local-llm/">
+<meta property="og:title" content="Codex and Claude Code with your own local LLM">
+<meta property="og:description" content="Run OpenAI Codex or Claude Code with a local LLM on your own computer or server. One extra command, your account and settings stay as they are.">
+<meta property="og:image" content="https://dropcord.localinference.eu/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dropcord","item":"https://dropcord.localinference.eu/"},{"@type":"ListItem","position":2,"name":"Codex and Claude Code with your own model","item":"https://dropcord.localinference.eu/codex-claude-code-local-llm/"}]}]}</script>
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+<meta name="theme-color" content="#175c54">
+<script defer src="/count.js" data-host-url="https://navstevnost.pikapod.net" data-website-id="d68b87a9-bf73-49d9-a672-1badc4147e52" data-domains="dropcord.localinference.eu" data-exclude-hash="true"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="wrap top">
+<a class="brand" href="/"><img src="/img/icon.svg" alt="" width="30" height="30">Dropcord</a>
+<nav aria-label="Main"><a href="/#uses">Uses</a><a href="/relay-server/">Relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/help/">Help</a><a target="_blank" rel="noopener" class="extra" href="https://github.com/LOCALinference-eu/Dropcord">GitHub</a><a class="pill extra" href="/download/">Download</a></nav>
+</header>
+<main id="content">
+<div class="wrap page-top">
+  <h1>Codex and Claude Code with your own local LLM</h1>
+  <p class="lead">Keep the agent you know and let a model on your own computer do the work. Your account stays signed in, and one extra option in the command decides which model you use.</p>
+  <p class="get"><a class="button" href="/download/">Download</a> <span>Free and <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord">open source</a>, MIT license.<br>Version 0.1.0 for Windows, Mac and Linux.</span></p>
+</div>
+
+<section class="wrap first text">
+  <h2>One command for each</h2>
+  <p><a href="/remote-access/">Connect Dropcord</a> to the computer with the model, then click Connect next to the agent. Dropcord adds one separate file and shows you the command that uses it:</p>
+  <pre class="wraps"><code>codex --profile dropcord
+claude --settings "C:\Users\you\.claude\dropcord.json"</code></pre>
+  <p>Start <code>codex</code> or <code>claude</code> without the option and they work as before, with your account and its models. In a terminal, <code>dropcord configure codex</code> and <code>dropcord configure claude</code> do the same as the button.</p>
+</section>
+
+<section class="wrap">
+  <h2>What the engine has to support</h2>
+  <p class="after">Not every local engine has the interface these agents need, and Chat Completions, the most common one, is not enough for either of them. Dropcord does not translate between interfaces, so check your engine first:</p>
+  <table class="reads">
+    <tr><th scope="row">Codex</th><td>The Responses interface, <code>/v1/responses</code>. It is <a target="_blank" rel="noopener" href="https://learn.chatgpt.com/docs/config-file/config-reference">the only one Codex accepts</a> from other providers.</td></tr>
+    <tr><th scope="row">Claude Code</th><td>The Messages interface of Anthropic, <code>/v1/messages</code>, and a model with a context of at least 64K tokens.</td></tr>
+    <tr><th scope="row">Tested</th><td>Codex 0.180 and Claude Code 2.1 with the <a href="/basalt-remote-access/">Basalt</a> engine, which has both interfaces. Both read files, wrote a script, ran it and saved the result. Other engines have not been tried.</td></tr>
+    <tr><th scope="row">Only Chat Completions</th><td>Use <a href="/opencode-local-llm/">OpenCode</a>, it works with that.</td></tr>
+  </table>
+</section>
+
+<section class="wrap">
+  <h2>What Dropcord sets for you</h2>
+  <p class="after">Both agents can also be set up by hand, Codex with <code>model_providers</code> and Claude Code with <code>ANTHROPIC_BASE_URL</code>. These are the parts that are easy to miss:</p>
+  <dl class="facts wide">
+    <div><dt>Context length</dt><dd>An agent that does not know it shortens the conversation too early or too late. Dropcord takes it from the loaded model.</dd></div>
+    <div><dt>All the model names</dt><dd>Claude Code uses several models, also for its subagents. All of them lead to the one you have loaded.</dd></div>
+    <div><dt>Web search in Codex</dt><dd>It is off in this profile, because the engine would have to run it.</dd></div>
+    <div><dt>The way there</dt><dd>The address is on your own computer and works at home and away. The engine does not have to be open to the network.</dd></div>
+  </dl>
+</section>
+
+<section class="wrap text">
+  <h2>Good to know before you start</h2>
+  <ul class="plain">
+    <li><strong>Anthropic does not support this.</strong> Their documentation says that they <a target="_blank" rel="noopener" href="https://code.claude.com/docs/en/llm-gateway">do not support Claude Code with models from others</a>. It works in our tests, but an update may break it.</li>
+    <li><strong>The cost in Claude Code is made up.</strong> It uses the prices of Anthropic. Nobody bills you for your own model.</li>
+    <li><strong>Codex says it has no metadata for the model auto.</strong> That is expected, the context length is in the profile.</li>
+    <li><strong>A local model is not the cloud model.</strong> These agents are tuned for the models of their makers. Try yours on small tasks first and keep the approval of commands turned on.</li>
+    <li><strong>A subscription cannot be shared.</strong> Dropcord carries only models that run in your own engine.</li>
+  </ul>
+</section>
+
+<section class="wrap text">
+  <h2>When it makes sense</h2>
+  <dl class="qa">
+    <div><dt>The code must not go to a cloud</dt><dd>The model and the prompts stay on computers you control. The agent itself is still a program of its maker, so check in its settings what else it sends.</dd></div>
+    <div><dt>You have reached the limit of your plan</dt><dd>Start the agent with the extra option and go on with your own model.</dd></div>
+    <div><dt>The whole team shares one computer</dt><dd>Everyone gets their own link and limit. See <a href="/team/">Dropcord for a company</a>.</dd></div>
+    <div><dt>The agent runs in a container or in CI</dt><dd>One command connects it there, see <a href="/sandbox/">sandboxes</a>.</dd></div>
+  </dl>
+</section>
+<section class="wrap related"><h2>Read next</h2><ul class="uses">
+<li><a href="/opencode-local-llm/">OpenCode with your own model</a><p>Use OpenCode on your laptop with the local LLM on your desktop or server. No provider config to write, no open ports, and it follows the model you load.</p></li>
+<li><a href="/coding-agents/">Coding agents</a><p>Point OpenCode, Codex, Claude Code or any OpenAI-compatible app on your laptop at the LLM on your desktop. One click each, your settings stay as they are.</p></li>
+<li><a href="/basalt-remote-access/">Basalt from anywhere</a><p>Reach the model in your Basalt engine from a laptop, from home or on the road, and share it with friends. Without open ports, encrypted and free.</p></li>
+</ul></section>
+</main>
+<footer><div class="wrap">
+<nav aria-label="All pages"><a href="/download/">Download</a><a href="/remote-access/">Your own devices</a><a href="/share-with-friends/">Share with friends</a><a href="/coding-agents/">Coding agents</a><a href="/opencode-local-llm/">OpenCode with your own model</a><a href="/codex-claude-code-local-llm/">Codex and Claude Code with your own model</a><a href="/basalt-remote-access/">Basalt from anywhere</a><a href="/sandbox/">Agent sandboxes</a><a href="/team/">Companies</a><a href="/ai-sovereignty/">AI sovereignty</a><a href="/gpu-server/">GPU server or mini PC</a><a href="/relay-server/">How the relay works</a><a href="/self-hosted-relay/">Your own relay</a><a href="/open-relay/">Relay for everyone</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/relay-hosting/">Recommended services</a><a href="/become-a-partner/">Become a partner</a><a href="/help/">Help</a><a href="/docs/">Documentation</a></nav>
+<p>Dropcord is a project of <a target="_blank" rel="noopener" href="https://localinference.eu">localinference.eu</a>, <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord">open source on GitHub</a> under the <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord/blob/main/LICENSE">MIT license</a>. This site uses no cookies.</p>
+<p class="mark" aria-hidden="true">Dropcord</p>
+</div></footer>
+</body>
+</html>

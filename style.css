@@ -278,9 +278,17 @@ footer a:hover { text-decoration: underline; }
 .mark { margin: 34px 0 -.17em -.045em; color: #0f463f; font: 700 clamp(4.4rem, 21.5vw, 17.4rem)/.86 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; letter-spacing: -.065em; user-select: none; }
 
 @media (max-width: 719px) {
-  .top nav .extra { display: none; }
-  .top nav { gap: 2px clamp(9px, 5.6vw - 9px, 24px); }
-  .top nav a { font-size: clamp(.86rem, 4.2vw, .97rem); }
+  /* Nahoře logo, GitHub a Download, celá nabídka pod nimi. Zlom řádku dělá ::before. */
+  .top { gap: 10px clamp(9px, 5.6vw - 9px, 24px); }
+  .top nav { display: contents; }
+  .top::before { content: ""; order: 1; flex-basis: 100%; height: 0; margin-top: -10px; }
+  .top nav a { order: 2; font-size: clamp(.86rem, 4.2vw, .97rem); }
+  .top nav .extra { order: 0; }
+  .top nav .extra::after { content: none; }
+  .top nav .pill { padding: 4px clamp(10px, 3.4vw, 14px); }
+  .brand { gap: 9px; font-size: clamp(1rem, 4.6vw, 1.12rem); }
+  .brand img { width: 28px; height: 28px; }
+  .home { padding-top: 142px; }
   .cards li { min-height: 300px; padding: 24px; }
   .reads :is(tbody, tr, th, td) { display: block; width: 100%; }
   .reads th { padding: 18px 0 0; }

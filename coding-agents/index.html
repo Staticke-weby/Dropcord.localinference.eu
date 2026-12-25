@@ -40,7 +40,7 @@
 <section class="wrap text">
   <h2>OpenCode: click Connect</h2>
   <p>Dropcord adds one small file to OpenCode with the shared model. Your <code>opencode.json</code> stays untouched, and so do your other models. You need OpenCode 2, older versions are not supported. In OpenCode, type <code>/models</code> and choose <strong>auto</strong> from Dropcord. The real name of the model is in the brackets behind it.</p>
-  <p>Click Disconnect and the file is gone.</p>
+  <p>Click Disconnect and the file is gone. More in <a href="/opencode-local-llm/">OpenCode with a local LLM on another computer</a>.</p>
   <p>You do not write code and just want to chat with the model? OpenCode works for that too: open it, choose the model and start typing. That is why Dropcord has no chat of its own.</p>
 </section>
 
@@ -50,7 +50,7 @@
   <pre class="wraps"><code>codex --profile dropcord
 claude --settings "C:\Users\you\.claude\dropcord.json"</code></pre>
   <p>Start them without it and they work as before, with your own account and models. Dropcord also tells them how long the context of the loaded model is, so they shorten a long conversation in time.</p>
-  <p>The engine on the other computer has to support the interface they use: Responses for Codex, Messages for Claude Code. Basalt supports both.</p>
+  <p>The engine on the other computer has to support the interface they use: Responses for Codex, Messages for Claude Code. <a href="/basalt-remote-access/">Basalt</a> supports both. See <a href="/codex-claude-code-local-llm/">what to know before you start</a>.</p>
   <p><strong>Good to know about Claude Code:</strong> Anthropic <a target="_blank" rel="noopener" href="https://code.claude.com/docs/en/llm-gateway">does not support using it with other models</a>. It works in our tests, but an update may break it. The cost it shows is made up, nobody bills it.</p>
 </section>
 
@@ -95,13 +95,13 @@ Back up every settings file before you change it, keep my current default models
   </dl>
 </section>
 <section class="wrap related"><h2>Read next</h2><ul class="uses">
+<li><a href="/opencode-local-llm/">OpenCode with your own model</a><p>Use OpenCode on your laptop with the local LLM on your desktop or server. No provider config to write, no open ports, and it follows the model you load.</p></li>
+<li><a href="/codex-claude-code-local-llm/">Codex and Claude Code with your own model</a><p>Run OpenAI Codex or Claude Code with a local LLM on your own computer or server. One extra command, your account and settings stay as they are.</p></li>
 <li><a href="/remote-access/">Your own devices</a><p>Use the LLM on your home PC from your laptop, on the sofa or on the road. No port forwarding, no VPN, no public address. Free and encrypted.</p></li>
-<li><a href="/team/">Companies</a><p>Share one local LLM with colleagues, in the office and at home. Limits and token counts per device, your own relay server, no cloud AI. Free.</p></li>
-<li><a href="/compare/">Compare</a><p>A fair comparison of ways to reach or share a local LLM: port forwarding, ngrok, Cloudflare Tunnel, Tailscale, LM Link and Dropcord.</p></li>
 </ul></section>
 </main>
 <footer><div class="wrap">
-<nav aria-label="All pages"><a href="/download/">Download</a><a href="/remote-access/">Your own devices</a><a href="/share-with-friends/">Share with friends</a><a href="/coding-agents/">Coding agents</a><a href="/sandbox/">Agent sandboxes</a><a href="/team/">Companies</a><a href="/ai-sovereignty/">AI sovereignty</a><a href="/gpu-server/">GPU server or mini PC</a><a href="/relay-server/">How the relay works</a><a href="/self-hosted-relay/">Your own relay</a><a href="/open-relay/">Relay for everyone</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/relay-hosting/">Recommended services</a><a href="/become-a-partner/">Become a partner</a><a href="/help/">Help</a><a href="/docs/">Documentation</a></nav>
+<nav aria-label="All pages"><a href="/download/">Download</a><a href="/remote-access/">Your own devices</a><a href="/share-with-friends/">Share with friends</a><a href="/coding-agents/">Coding agents</a><a href="/opencode-local-llm/">OpenCode with your own model</a><a href="/codex-claude-code-local-llm/">Codex and Claude Code with your own model</a><a href="/basalt-remote-access/">Basalt from anywhere</a><a href="/sandbox/">Agent sandboxes</a><a href="/team/">Companies</a><a href="/ai-sovereignty/">AI sovereignty</a><a href="/gpu-server/">GPU server or mini PC</a><a href="/relay-server/">How the relay works</a><a href="/self-hosted-relay/">Your own relay</a><a href="/open-relay/">Relay for everyone</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/relay-hosting/">Recommended services</a><a href="/become-a-partner/">Become a partner</a><a href="/help/">Help</a><a href="/docs/">Documentation</a></nav>
 <p>Dropcord is a project of <a target="_blank" rel="noopener" href="https://localinference.eu">localinference.eu</a>, <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord">open source on GitHub</a> under the <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord/blob/main/LICENSE">MIT license</a>. This site uses no cookies.</p>
 <p class="mark" aria-hidden="true">Dropcord</p>
 </div></footer>
