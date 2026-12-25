@@ -78,7 +78,7 @@
 <li>The link contains the name of your computer, its public key, the address of the relay, a one-time secret and, for a private relay, its token. It does not contain your IP address.</li></ul>
 <p>The exception is a link used by <a href="/docs/commands/#dropcord-sandbox"><code>dropcord sandbox</code></a>. It works again in every fresh sandbox until you remove the device, because a sandbox saves nothing. Treat it like a password.</p>
 <h2 id="limits-of-a-device">Limits of a device</h2>
-<p>There are none by default, except for 4 requests at once.</p>
+<p>There are none by default, except for 2 requests at once. Devices you invited with an older version keep what they had.</p>
 <table class="table"><thead><tr><th scope="col">Limit</th><th scope="col">What exactly counts</th><th scope="col">When it is reached</th></tr></thead>
 <tbody><tr><th scope="row">Tokens per day</th><td data-label="What exactly counts">input and output tokens since midnight UTC</td><td data-label="When it is reached">new requests are refused until midnight UTC</td></tr>
 <tr><th scope="row">Requests per minute</th><td data-label="What exactly counts">requests in the last 60 seconds</td><td data-label="When it is reached">refused, the error says how long to wait</td></tr>

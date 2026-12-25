@@ -93,7 +93,7 @@ loginctl enable-linger</code></pre>
 <tr><th scope="row"><code>--tokens-per-day &lt;number&gt;</code></th><td data-label="Meaning">input and output together, since midnight UTC</td></tr>
 <tr><th scope="row"><code>--requests-per-minute &lt;number&gt;</code></th><td data-label="Meaning">requests in 60 seconds</td></tr>
 <tr><th scope="row"><code>--max-output-tokens &lt;number&gt;</code></th><td data-label="Meaning">longest answer</td></tr>
-<tr><th scope="row"><code>--max-concurrent &lt;number&gt;</code></th><td data-label="Meaning">requests at once, 4 by default</td></tr>
+<tr><th scope="row"><code>--max-concurrent &lt;number&gt;</code></th><td data-label="Meaning">requests at once, 2 by default</td></tr>
 <tr><th scope="row"><code>--model &lt;name&gt;</code></th><td data-label="Meaning"><a href="/docs/models/#exact-names">exact names</a>, can be repeated, <code class="whole">auto</code> by default</td></tr>
 <tr><th scope="row"><code class="whole">--all-models</code></th><td data-label="Meaning">every model you have loaded</td></tr></tbody></table>
 <p>For the first three limits, 0 means no limit.</p>
@@ -115,6 +115,7 @@ loginctl enable-linger</code></pre>
 <tr><th scope="row"><code>--listen &lt;ip:port&gt;</code></th><td data-label="Meaning">address for your apps, only on this computer</td></tr>
 <tr><th scope="row"><code class="whole">--relay-only</code></th><td data-label="Meaning">never connect directly</td></tr></tbody></table>
 <p><code class="whole">--listen</code> and <code class="whole">--relay-only</code> are saved when pairing. Without a link they apply to that run only.</p>
+<p>To keep the link out of the command line, put it in the variable <code class="whole">DROPCORD_LINK</code> and run <code>dropcord connect</code> alone. It pairs the first time and later connects to the same provider, so the variable can stay set. A link or name in the command takes precedence, and no other command except <code>dropcord sandbox</code> uses the variable.</p>
 <h3 id="dropcord-hosts">dropcord hosts</h3>
 <p>Lists the providers you use, the address of each, the backup order and, while it is connected, the limits they gave you and what you used today. <code>dropcord hosts --remove &lt;name&gt;</code> forgets one. If an agent still points to it, the command tells you how to disconnect it.</p>
 <h3 id="dropcord-backup">dropcord backup</h3>

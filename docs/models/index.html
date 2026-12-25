@@ -74,6 +74,7 @@ dropcord devices set &quot;Anna's laptop&quot; --all-models</code></pre>
 <ul><li>The device then sees <code class="whole">flash-next</code> next to <code class="whole">auto</code>, in OpenCode as <code class="whole">dropcord/flash-next</code>.</li>
 <li>An exact name works only while that model is loaded. Otherwise the request gets an error, it is never answered by a different model.</li>
 <li><code class="whole">--model</code> replaces the whole list. To keep <code class="whole">auto</code>, name it too.</li>
+<li>If the engine names a model by the path to its file, devices see and use only the last part, for example <code class="whole">model.gguf</code>. On your side, use the full name as the engine reports it.</li>
 <li><code class="whole">--all-models</code> covers every model loaded now or later, including <code class="whole">auto</code>.</li></ul>
 <p>Use an exact name when the answer must come from that model. Otherwise use <code class="whole">auto</code>.</p>
 <h2 id="which-model-counts-as-loaded">Which model counts as loaded</h2>

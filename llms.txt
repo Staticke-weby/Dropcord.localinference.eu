@@ -54,7 +54,7 @@ One link connects one device, once. Create a link for each device:
 
 This part runs on the computer that uses the model.
 
-1. `dropcord status --json` lists in `providers` who this computer is paired with, the `address` of each, whether something is `serving` it, the `model` offered right now, your `limits` and what you used `today`. If the model cannot be used, `problem` and `fix` say why. On a computer that does not share (`configured` is false), `ready` is true when at least one provider can be used. If the list is empty, ask the user for an invite link and run `dropcord connect "<link>"`. Pairing in the Dropcord window works too.
+1. `dropcord status --json` lists in `providers` who this computer is paired with, the `address` of each, whether something is `serving` it, the `model` offered right now, your `limits` and what you used `today`. If the model cannot be used, `problem` and `fix` say why. On a computer that does not share (`configured` is false), `ready` is true when at least one provider can be used. If the list is empty, ask the user for an invite link and run `dropcord connect "<link>"`, or `dropcord connect` with the link in the variable `DROPCORD_LINK`, which keeps it out of the process list. Pairing in the Dropcord window works too.
 2. The connection has to run. The Dropcord window keeps it running by itself, otherwise keep `dropcord connect` running in the background.
 3. Read `<address>/models`, usually `http://127.0.0.1:11435/v1/models`. It shows the real name of the model, `context_length`, whether it accepts images and its reasoning levels, as far as the engine reports them. An empty list means the provider has nothing loaded now.
 4. Set up each app the user asked for:

@@ -40,6 +40,7 @@
 <li><a href="#test-it">Test it</a></li>
 <li><a href="#what-dropcord-changes-in-a-request">What Dropcord changes in a request</a></li>
 <li><a href="#what-dropcord-refuses">What Dropcord refuses</a></li>
+<li><a href="#what-dropcord-changes-in-an-answer">What Dropcord changes in an answer</a></li>
 <li><a href="#streaming-and-cancelling">Streaming and cancelling</a></li>
 </ul></li>
 <li><a href="/docs/errors/">Error messages</a></li>
@@ -58,14 +59,15 @@
 <tr><th scope="row"><code class="whole">/v1/embeddings</code></th><td data-label="Method">POST</td><td data-label="Interface">OpenAI Embeddings</td></tr></tbody></table>
 <p>Everything else returns 404 and never reaches the engine. Dropcord does not translate one interface to another, so the provider's engine has to support the one your app uses.</p>
 <h2 id="the-list-of-models">The list of models</h2>
-<p><code>GET /v1/models</code> returns what the engine says about the model, with <code class="whole">auto</code> first:</p>
+<p><code>GET /v1/models</code> returns the loaded models, with <code class="whole">auto</code> first. Dropcord passes on only these fields, the engine may know more:</p>
 <table class="table"><thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead>
 <tbody><tr><th scope="row"><code class="whole">id</code></th><td data-label="Meaning">the name to use in requests, <code class="whole">auto</code></td></tr>
 <tr><th scope="row"><code class="whole">name</code></th><td data-label="Meaning">for <code class="whole">auto</code>, the name with the real one in brackets</td></tr>
-<tr><th scope="row"><code class="whole">root</code></th><td data-label="Meaning">the real name</td></tr>
+<tr><th scope="row"><code class="whole">root</code></th><td data-label="Meaning">the real name. If the engine uses a path to a file as the name, only the last part is shown and works in requests</td></tr>
 <tr><th scope="row"><code class="whole">context_length</code></th><td data-label="Meaning">context in tokens. Some engines use <code class="whole">meta.n_ctx</code> or <code class="whole">max_model_len</code> instead</td></tr>
 <tr><th scope="row"><code>architecture.input_modalities</code></th><td data-label="Meaning">whether it accepts images</td></tr>
-<tr><th scope="row"><code>reasoning.supported_efforts</code>, <code class="whole">reasoning.default_effort</code></th><td data-label="Meaning">reasoning levels</td></tr></tbody></table>
+<tr><th scope="row"><code>reasoning.supported_efforts</code>, <code class="whole">reasoning.default_effort</code></th><td data-label="Meaning">reasoning levels</td></tr>
+<tr><th scope="row"><code class="whole">created</code>, <code class="whole">owned_by</code></th><td data-label="Meaning">as the engine reports them</td></tr></tbody></table>
 <p>Fields the engine does not report are missing. An empty list means no model is loaded.</p>
 <h2 id="test-it">Test it</h2>
 <pre><code>curl http://127.0.0.1:11435/v1/chat/completions -H &quot;Content-Type: application/json&quot; -d '{&quot;model&quot;:&quot;auto&quot;,&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;Say hi&quot;}]}'</code></pre>
@@ -78,7 +80,7 @@
 <li><strong>Reasoning level:</strong> <a href="/docs/models/#reasoning-effort">adjusted to what the model has</a>.</li>
 <li><strong>Length of the answer:</strong> lowered to the limit of the device, if it has one.</li>
 <li><strong>Headers:</strong> only the type of the content is passed on. Keys and other headers stay on your computer.</li>
-<li><strong>Removed settings:</strong> those that would get around the limits or change the engine, for example <code class="whole">n</code>, <code class="whole">best_of</code>, <code class="whole">num_predict</code>, <code class="whole">ignore_eos</code>, <code class="whole">num_ctx</code>, <code class="whole">options</code>, <code class="whole">keep_alive</code>, <code class="whole">lora</code>, <code class="whole">priority</code>, <code class="whole">chat_template</code> and <code class="whole">background</code>.</li>
+<li><strong>Removed settings:</strong> those that would get around the limits or change the engine, for example <code class="whole">n</code>, <code class="whole">best_of</code>, <code class="whole">num_predict</code>, <code class="whole">ignore_eos</code>, <code class="whole">num_ctx</code>, <code class="whole">options</code>, <code class="whole">keep_alive</code>, <code class="whole">lora</code>, <code class="whole">priority</code>, <code class="whole">chat_template</code>, <code class="whole">background</code> and <code class="whole">request_id</code>.</li>
 <li><strong>Removed tools:</strong> those the engine would run itself, such as <code class="whole">web_search</code>, <code class="whole">web_fetch</code>, <code class="whole">code_interpreter</code>, <code class="whole">code_execution</code>, <code class="whole">file_search</code> and <code class="whole">image_generation</code>. They would run on the provider's computer. Tools that your app runs are not affected.</li></ul>
 <h2 id="what-dropcord-refuses">What Dropcord refuses</h2>
 <ul><li><strong>Links to images and files.</strong> Send the content directly as <code class="whole">data:</code>. Otherwise the provider's engine would open them from the provider's network.</li>
@@ -86,8 +88,12 @@
 <li><strong>Several prompts</strong> in one request to <code class="whole">/v1/completions</code>.</li>
 <li><strong>Requests over 32 MB</strong>, or with more than a million separate values.</li>
 <li><strong>Compressed requests.</strong></li></ul>
+<h2 id="what-dropcord-changes-in-an-answer">What Dropcord changes in an answer</h2>
+<ul><li><strong>Type of the content:</strong> always <code class="whole">application/json</code> or <code class="whole">text/event-stream</code>, so a browser never opens an answer as a page.</li>
+<li><strong>Errors of the engine:</strong> the status stays, the text is replaced with a <a href="/docs/errors/#errors-in-your-app">general one</a>. The original could describe the provider's computer. A prompt that is too long is still reported as such, because agents need to know when to shorten the conversation.</li>
+<li><strong>Name of the model:</strong> if it is a path to a file, only its last part stays.</li></ul>
 <h2 id="streaming-and-cancelling">Streaming and cancelling</h2>
-<p>Streaming works for all interfaces the engine supports. When your app cancels a request, Dropcord closes the connection to the engine too, so the engine can stop working on it.</p>
+<p>Streaming works for all interfaces the engine supports. When your app cancels a request, Dropcord closes the connection to the engine too, so the engine can stop working on it. The opposite works too: when an app stops reading an answer for a minute, Dropcord ends it, so it does not block the engine for others. A model that takes long to think is not affected.</p>
 <p class="next">Next: <a href="/docs/errors/">Error messages</a></p>
 </article></div>
 </main>
