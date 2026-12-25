@@ -53,6 +53,7 @@
 <li><a href="#clients">Models shared with you</a></li>
 <li><a href="#backup">Automatic switching</a></li>
 <li><a href="#updates">Check for new versions</a></li>
+<li><a href="#notices">Notifications</a></li>
 </ul></li>
 <li><a href="#using">Using a shared model</a><ul>
 <li><a href="#link">Invite link</a></li>
@@ -66,6 +67,8 @@
 <li><a href="#engine">Your model</a></li>
 <li><a href="#engine_key">Engine API key</a></li>
 <li><a href="#relay">Relay server</a></li>
+<li><a href="#moving">Moving to another relay</a></li>
+<li><a href="#slowed">When a relay slows down</a></li>
 <li><a href="#token">Access token</a></li>
 <li><a href="#relay_name">Display name</a></li>
 <li><a href="#relay_only">Hide my IP address</a></li>
@@ -77,6 +80,7 @@
 </ul></li>
 <li><a href="#inviting">Invites and limits</a><ul>
 <li><a href="#invite">Inviting a device</a></li>
+<li><a href="#ends">When the access ends</a></li>
 <li><a href="#limits">Limits</a></li>
 <li><a href="#tokens_per_day">Tokens per day</a></li>
 <li><a href="#requests_per_minute">Requests per minute</a></li>
@@ -154,7 +158,8 @@
 <div><dt>Their computer is off or not reachable</dt><dd>The computer with the model has to be on and sharing. You connect again by yourself once it is.</dd></div>
 <div><dt>They have no model loaded right now</dt><dd>Wait until they load one, or let them know.</dd></div>
 <div><dt>They removed your access</dt><dd>You need a new invite link.</dd></div>
-<div><dt>Answers are slow</dt><dd>Look at the milliseconds next to the model. If the number is low, the model itself is busy. If it is high and the data goes through the relay, a relay closer to you would help, which is for the other side to choose.</dd></div>
+<div><dt>Your access has ended</dt><dd>They gave it to you until a certain day. Ask them to extend it. It then works again without a new link.</dd></div>
+<div><dt>Answers are slow</dt><dd>If the main page says that <a href="#slowed">the relay server is slow</a>, that is the reason. Otherwise look at the milliseconds next to the model. If the number is low, the model itself is busy. If it is high and the data goes through the relay, a relay closer to you would help, which is for the other side to choose.</dd></div>
 </dl></article>
 <article class="topic"><h3 id="problems-apps">Messages in your apps</h3>
 <dl>
@@ -211,6 +216,11 @@
 <div><dt>When there is a new one</dt><dd>You see it at the top of this window. Nothing is downloaded or installed by itself.</dd></div>
 <div><dt>If it is off</dt><dd>Dropcord never asks. Then look at our website from time to time, a new version may fix a security problem.</dd></div>
 </dl></article>
+<article class="topic"><h3 id="notices">Notifications</h3><dl>
+<div><dt>What happens</dt><dd>The system shows a short message when a relay server slows you or the other side down. Click it to open this window.</dd></div>
+<div><dt>How often</dt><dd>Once a day for each server at most. The icon near the clock has an orange dot for as long as it lasts.</dd></div>
+<div><dt>If it is off</dt><dd>You still see it in this window and on the icon.</dd></div>
+</dl></article>
 </section>
 <section class="group">
 <h2 id="using">Using a shared model</h2>
@@ -262,15 +272,26 @@
 <article class="topic"><h3 id="relay">Relay server</h3><dl>
 <div><dt>Why it is needed</dt><dd>Home computers usually cannot be reached from the internet. The relay is a small server that helps your devices find each other.</dd></div>
 <div><dt>How it works</dt><dd>Devices then connect directly if they can. If not, the relay passes the encrypted data along. It sees who connects, when and how much, but not the content.</dd></div>
-<div><dt>Which one to choose</dt><dd>The one closest to where the model is used, so look at the flag and the milliseconds. Servers from the list are free and need no sign-up. After a lot of data in one day they only slow down. Your company or a friend may run their own, or you can run the free iroh-relay program yourself.</dd></div>
+<div><dt>Which one to choose</dt><dd>The one closest to where the model is used, so look at the flag and the milliseconds. Servers from the list are free and need no sign-up. After a lot of data in one day they only slow down, and you see it here. Your company or a friend may run their own, or you can run the free iroh-relay program yourself.</dd></div>
 <div><dt>Load and distance</dt><dd>The bar shows how much of its own capacity the server uses right now, so you can compare servers of any size. The milliseconds are the way from this computer to the server and back. It matters only for devices that cannot connect directly.</dd></div>
-<div><dt>When you change it</dt><dd>Devices you already invited lose the connection. Send them new invite links.</dd></div>
+<div><dt>When you change it</dt><dd>Devices you already invited learn the new server by themselves the next time they connect. Until then the old one has to keep running.</dd></div>
 </dl><div class="more"><p>Read <a href="/relay-server/">how the relay works</a> step by step, or <a href="/self-hosted-relay/">set up your own</a>. If you want to rent a server for it, look at the <a href="/relay-hosting/">recommended services</a>.</p></div></article>
+<article class="topic"><h3 id="moving">Moving to another relay</h3><dl>
+<div><dt>What happens</dt><dd>This computer can be reached through both servers. Each device gets the new address when it connects, checks that it works and switches. An answer in progress is not interrupted.</dd></div>
+<div><dt>How long it takes</dt><dd>Until the last device connects, 90 days at most. After that the ones that did not make it need a new link.</dd></div>
+<div><dt>Unused links</dt><dd>They work too. Whoever uses one moves to the new server right away.</dd></div>
+<div><dt>Older versions of Dropcord</dt><dd>They do not know how to move. The app on that device needs an update first.</dd></div>
+</dl><div class="more"><p>The main page says who has not moved yet. A sandbox saves nothing, so it cannot remember the new server and needs a new link. More about <a href="/docs/network/#changing-the-relay">changing the relay</a>.</p></div></article>
+<article class="topic"><h3 id="slowed">When a relay slows down</h3><dl>
+<div><dt>Why</dt><dd>Free servers are shared, so after a lot of data in 24 hours they slow one address down, and at the end of a monthly allowance everybody. They never cut anyone off.</dd></div>
+<div><dt>Whose connection it is</dt><dd>Both sides see it, because a slow connection on one side makes the answers slow on the other.</dd></div>
+<div><dt>What helps</dt><dd>It passes by itself. Devices connected directly are not affected, only those that go through the relay. If it happens often, run your own relay. A small server is enough.</dd></div>
+</dl><div class="more"><p>Our <a href="/self-hosted-relay/">guide to your own relay</a> takes you through it step by step, from the domain name to the check. If you do not have a server, look at the <a href="/relay-hosting/">recommended services</a>. The documentation says <a href="/docs/network/#when-a-relay-slows-down">what exactly is reported</a>.</p></div></article>
 <article class="topic"><h3 id="token">Access token</h3><dl>
 <div><dt>Why it is needed</dt><dd>It is the password of a private relay, so that strangers cannot use it. You get it from whoever runs the relay. Servers from the list do not need one.</dd></div>
 <div><dt>Who sees it</dt><dd>Your invite links contain it, so people you invite do not have to enter anything. Send the links privately.</dd></div>
-<div><dt>When you change it</dt><dd>Devices you already invited lose the connection. Send them new invite links.</dd></div>
-</dl></article>
+<div><dt>When you change it</dt><dd>Devices you already invited learn the new token by themselves when they connect. The relay has to accept the old one until then.</dd></div>
+</dl><div class="more"><p>The guide shows how a relay can <a href="/self-hosted-relay/#new-token">accept the old and the new token</a> for a while.</p></div></article>
 <article class="topic"><h3 id="relay_name">Display name</h3><dl>
 <div><dt>What it is for</dt><dd>People you invite see it next to the relay address, for example your company name. It changes nothing else.</dd></div>
 </dl></article>
@@ -305,9 +326,14 @@
 <article class="topic"><h3 id="invite">Inviting a device</h3><dl>
 <div><dt>How it works</dt><dd>You get a link that connects one device. For a second computer, create another link.</dd></div>
 <div><dt>How long the link works</dt><dd>You choose, up to 30 days. It stops working as soon as someone uses it, and you can cancel it before that. Choose a short time if other people could read the message with the link.</dd></div>
-<div><dt>What they get</dt><dd>The device can use your model until you remove it. It cannot do anything else on your computer.</dd></div>
+<div><dt>What they get</dt><dd>The device can use your model until you remove it, or until the day you choose. It cannot do anything else on your computer.</dd></div>
 <div><dt>What they need</dt><dd>Dropcord on their computer. They do not need an account or any settings.</dd></div>
 </dl><div class="more"><p>The link contains the name of your computer, its public key, the address of the relay and a one-time secret. For a private relay it also contains the access token. It does not contain your IP address. Dropcord keeps only a fingerprint of the secret, so it cannot show you the link again. If you lose it, cancel the invite and create a new one.</p></div></article>
+<article class="topic"><h3 id="ends">When the access ends</h3><dl>
+<div><dt>What happens</dt><dd>The device can use the model until the end of the day you choose. Then new requests get a message that the access has ended. An answer in progress finishes.</dd></div>
+<div><dt>If you want to extend it</dt><dd>Choose a later day, or none. It works again right away and the device does not need a new link.</dd></div>
+<div><dt>How long the link works is something else</dt><dd>That is the time in which the link has to be used for the first time.</dd></div>
+</dl><div class="more"><p>The command line can also count from now, for example 12 hours or 30 days. See <a href="/docs/sharing/#when-the-access-ends">the documentation</a>.</p></div></article>
 <article class="topic"><h3 id="limits">Limits</h3><dl>
 <div><dt>Why</dt><dd>So that one device cannot take the whole computer. For your own devices you usually do not need any.</dd></div>
 <div><dt>When a limit is reached</dt><dd>The device gets an error that says which limit it was. Nothing changes for the others.</dd></div>

@@ -42,6 +42,7 @@ One link connects one device, once. Create a link for each device:
 - `link` is what you hand over. It is shown only once.
 - `--valid-for` takes minutes, hours or days: `30m`, `24h`, `7d`. The default is `1d`, the most is `30d`. Choose a time in which the person will surely get to it.
 - Limits are optional: `--tokens-per-day`, `--requests-per-minute`, `--max-output-tokens`, `--max-concurrent`. Coding agents use millions of tokens a day.
+- `--ends 30d` or `--ends 2027-01-31` ends the access by itself, a date means until the end of that day. This is not `--valid-for`, which only limits how long the link waits for its first use. Without it the access lasts until the device is removed.
 - The person installs Dropcord, chooses "Use a shared model" and pastes the link. On the command line it is `dropcord connect "<link>"`.
 - When they have used it, the name moves from `invites` to `devices` in `dropcord devices --json`.
 - If the link was lost but still valid, run `dropcord devices remove "Anna's laptop"`, then create a new one. Links that expired unused are in `expired_invites` for 7 days. They do not work and their name is free, so just create a new one.
@@ -108,16 +109,26 @@ It connects, waits for the model, runs the command with `OPENAI_BASE_URL` and `O
 ## Look after it
 
 - `dropcord devices --json`: who has access, whether they are connected, their limits and today's use.
-- `dropcord devices set <name> --tokens-per-day 5000000`: change limits, 0 means no limit. Applies within a second.
+- `dropcord devices set <name> --tokens-per-day 5000000`: change limits, 0 means no limit. Applies within a second. `--ends <30d, 2027-01-31 or never>` changes when the access ends, also after it has ended. The device needs no new link.
 - `dropcord devices pause|resume|remove <name>`: one device.
 - `dropcord pause --minutes 60`, `dropcord pause`, `dropcord resume`: everyone.
 - `dropcord setup --share-hours 18:00-08:00 --share-days mon,tue --json`: share only at these times, by the clock of this computer. A range over midnight belongs to the day it starts. An empty value (`""`) removes the restriction. Outside these times `ready` is false.
 - `dropcord usage --days 30 --json`: tokens by model and device.
 
+- `relay_slowed` in `dropcord status --json`: the relay slows this computer (`who` is `null`) or somebody else down, because of a lot of data in 24 hours (`cause` is `address`) or because it used up its month (`server`). It passes by itself. If it happens often, offer the owner a relay of their own: https://dropcord.localinference.eu/self-hosted-relay/
 - `update` in `dropcord status --json`: `null`, or a newer `version` with `notes` that say what is new. Tell the owner, and if `safety` is `true`, say that it fixes a security problem. Dropcord never updates itself. If the owner agrees, replace the program with the new one and restart it. The settings, devices and links stay.
 - `dropcord updates --check false`: never ask the website about new versions.
 
-Changes made with `setup`, except `--model`, `--share-on-battery`, `--share-hours` and `--share-days`, need a restart of `serve`. Changing the relay disconnects everyone, so they need new links.
+Changes made with `setup`, except `--model`, `--share-on-battery`, `--share-hours` and `--share-days`, need a restart of `serve`.
+
+## Change the relay
+
+`dropcord setup --relay <new one> --json`, then restart `serve`. Paired devices need no new links: each learns the new relay when it connects. Until then this computer uses both.
+
+- `moving_from` in `dropcord status --json` lists the `devices` and the number of `unused_links` that still depend on the old relay, and `until` when it stops, 90 days at most. Tell the owner that the old relay has to run until the list is empty.
+- `dropcord setup --forget-old-relay` stops waiting. Devices that have not moved then need new links, so ask the owner first.
+- Links used by `dropcord sandbox` cannot move, because a sandbox saves nothing. Create new ones.
+- Changing only the token works the same way if the relay accepts both tokens until everyone has connected.
 
 ## Pages about Dropcord
 

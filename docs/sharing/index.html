@@ -37,6 +37,7 @@
 <li><a href="#finding-the-engine">Finding the engine</a></li>
 <li><a href="#invite-links">Invite links</a></li>
 <li><a href="#limits-of-a-device">Limits of a device</a></li>
+<li><a href="#when-the-access-ends">When the access ends</a></li>
 <li><a href="#the-queue">The queue</a></li>
 <li><a href="#pausing">Pausing</a></li>
 <li><a href="#share-only-at-certain-times">Share only at certain times</a></li>
@@ -55,14 +56,15 @@
 <tbody><tr><th scope="row">Engine address</th><td data-label="Default">found automatically</td><td data-label="Applies">when sharing starts again</td></tr>
 <tr><th scope="row">Engine API key</th><td data-label="Default">none</td><td data-label="Applies">when sharing starts again</td></tr>
 <tr><th scope="row">Model, only for engines that do not report it</th><td data-label="Default">none</td><td data-label="Applies">right away</td></tr>
-<tr><th scope="row">Relay server</th><td data-label="Default">you choose it at the start</td><td data-label="Applies">when sharing starts again, invited devices need new links</td></tr>
-<tr><th scope="row">Access token, only for a private relay</th><td data-label="Default">none</td><td data-label="Applies">when sharing starts again, invited devices need new links</td></tr>
+<tr><th scope="row">Relay server</th><td data-label="Default">you choose it at the start</td><td data-label="Applies">when sharing starts again, <a href="/docs/network/#changing-the-relay">invited devices move by themselves</a></td></tr>
+<tr><th scope="row">Access token, only for a private relay</th><td data-label="Default">none</td><td data-label="Applies">when sharing starts again, <a href="/docs/network/#a-new-token-of-a-private-relay">invited devices learn it</a></td></tr>
 <tr><th scope="row">Display name of your own relay</th><td data-label="Default">none</td><td data-label="Applies">only in new links</td></tr>
 <tr><th scope="row">Name of this computer</th><td data-label="Default">the computer name</td><td data-label="Applies">only in new links</td></tr>
 <tr><th scope="row">Requests at once from everyone</th><td data-label="Default">4</td><td data-label="Applies">when sharing starts again</td></tr>
 <tr><th scope="row">Hide my IP address</th><td data-label="Default">off</td><td data-label="Applies">when sharing starts again</td></tr>
 <tr><th scope="row">Share while on battery</th><td data-label="Default">off</td><td data-label="Applies">right away</td></tr>
 <tr><th scope="row">Share only at certain times</th><td data-label="Default">off, so any time</td><td data-label="Applies">right away</td></tr>
+<tr><th scope="row"><a href="/docs/network/#when-a-relay-slows-down">Show notifications</a> when a relay slows down</th><td data-label="Default">on</td><td data-label="Applies">right away</td></tr>
 <tr><th scope="row">Start when I sign in</th><td data-label="Default">off</td><td data-label="Applies">at the next sign-in</td></tr>
 <tr><th scope="row"><a href="/docs/network/#new-versions">Check for new versions</a></th><td data-label="Default">on</td><td data-label="Applies">right away</td></tr></tbody></table>
 <p>The window restarts sharing for you when you save. On the command line restart <code>dropcord serve</code>.</p>
@@ -72,7 +74,7 @@
 <ul><li>One link connects <strong>one device, once</strong>. For another computer create another link.</li>
 <li>It works for 10 minutes, 1 hour, 1 day, 7 days or 30 days. The command line accepts any time from <code class="whole">1m</code> to <code class="whole">30d</code>. The default is 1 day.</li>
 <li>It is <strong>shown only once</strong>. Dropcord keeps just a fingerprint of it.</li>
-<li>The time limits only how long the link can be used. After pairing, the device keeps its access until you remove it.</li>
+<li>The time limits only how long the link can be used. After pairing, the device keeps its access until you remove it, or until <a href="#when-the-access-ends">the day you choose</a>.</li>
 <li>A link nobody used in time stays in the list as <strong>expired</strong> for 7 days, then it disappears. It never works again. Its name is free, so you can create a new link for the same device. In the window, <strong>Create a new link</strong> keeps the name and the limits.</li>
 <li>Two devices cannot have the same name. A name can have up to 64 characters.</li>
 <li>The link contains the name of your computer, its public key, the address of the relay, a one-time secret and, for a private relay, its token. It does not contain your IP address.</li></ul>
@@ -88,6 +90,17 @@
 <li>A changed limit applies within a second. The device does not need a new link.</li>
 <li>The daily limit is checked <strong>before</strong> a request. An answer in progress finishes, so the total can end slightly above the limit.</li>
 <li>An agent sends the whole conversation with every step. One small task in OpenCode used 32 thousand tokens in our test. For a whole day of coding, allow millions.</li></ul>
+<h2 id="when-the-access-ends">When the access ends</h2>
+<p>You can give somebody access only for a time, for example for a month. Choose the day under <strong>Access ends</strong> when you create the link, or later in the limits of the device. On the command line:</p>
+<pre><code>dropcord pair &quot;Anna's laptop&quot; --ends 30d
+dropcord devices set &quot;Anna's laptop&quot; --ends 2027-01-31
+dropcord devices set &quot;Anna's laptop&quot; --ends never</code></pre>
+<ul><li>With a date, the access works <strong>until the end of that day</strong>, by the clock of the computer that shares. A time such as <code class="whole">12h</code> or <code class="whole">30d</code> is counted from now.</li>
+<li>After that, new requests get <a href="/docs/errors/#errors-in-your-app"><code class="whole">access_ended</code></a>. An answer in progress finishes.</li>
+<li>The device stays in the list. When you choose a later day or none, it works again right away without a new link.</li>
+<li>The device sees until when it has access.</li>
+<li>This is not the time in which the link has to be used. A link can work for a day and give access for a year.</li>
+<li>By default the access does not end.</li></ul>
 <h2 id="the-queue">The queue</h2>
 <p>The setting <strong>Requests at once from everyone</strong> says how many requests your engine gets at the same time. The others wait in the order they came, for up to 5 minutes. After that they get <a href="/docs/errors/#errors-in-your-app"><code class="whole">queue_timeout</code></a>.</p>
 <p>If your engine has its own setting for parallel requests, use the same number. Your own apps talk to the engine directly, so Dropcord does not see them and cannot give them priority. When you need the model for yourself, pause sharing.</p>

@@ -39,6 +39,7 @@
 <li><a href="#company-networks-and-proxies">Company networks and proxies</a></li>
 <li><a href="#new-versions">New versions</a></li>
 <li><a href="#limits-of-the-server-test">Limits of the server Test</a></li>
+<li><a href="#when-a-relay-slows-down">When a relay slows down</a></li>
 <li><a href="#changing-the-relay">Changing the relay</a></li>
 <li><a href="#times">Times</a></li>
 </ul></li>
@@ -78,8 +79,29 @@
 <li>In a company network, allow <code class="whole">dropcord.localinference.eu</code> with port 443, or turn the check off. The proxy settings above apply here too.</li></ul>
 <h2 id="limits-of-the-server-test">Limits of the server Test</h2>
 <p>After 5 GB in 24 hours from one address, the server slows that address down to 100 kB per second. It does not cut anybody off. The limits may change. If that is not enough, <a href="/self-hosted-relay/">run your own relay</a>.</p>
+<h2 id="when-a-relay-slows-down">When a relay slows down</h2>
+<p>Dropcord tells you when a server from the list slows somebody down. It never says so in advance or about a direct connection, which has no such limit.</p>
+<table class="table"><thead><tr><th scope="col">Cause</th><th scope="col">Who is slow</th><th scope="col">When it ends</th></tr></thead>
+<tbody><tr><th scope="row">a lot of data from one address in 24 hours</th><td data-label="Who is slow">everyone behind that address</td><td data-label="When it ends">by itself within a day</td></tr>
+<tr><th scope="row">the server used up its data for the month</th><td data-label="Who is slow">everyone who uses the server</td><td data-label="When it ends">when the next month starts</td></tr></tbody></table>
+<ul><li><strong>Both sides see it</strong>, because a slow connection of one side makes the answers slow on the other. The message says whose connection it is.</li>
+<li><strong>In the window</strong> there is a message on the main page, and the icon near the clock has an orange dot for as long as it lasts.</li>
+<li><strong>The system shows one notification</strong>, at most once a day for each server. To turn it off, clear <strong>Show notifications</strong> in Settings.</li>
+<li><strong>On the command line</strong> it is among the <code class="whole">warnings</code> of <code>dropcord status</code>. With <code class="whole">--json</code>, <code class="whole">relay_slowed</code> lists the <code class="whole">relay</code>, <code class="whole">who</code> (<code class="whole">null</code> means this computer) and the <code class="whole">cause</code>, <code class="whole">address</code> or <code class="whole">server</code>.</li></ul>
+<p>The two sides tell each other over their encrypted connection. Dropcord reads the state of a server from the list at the address where the server reports its load. Your own relay has no such limit, so nothing is asked there.</p>
 <h2 id="changing-the-relay">Changing the relay</h2>
-<p>Only the provider chooses the relay. Its address is part of the invite link, so after a change all devices need new links. Both sides have to use the same relay.</p>
+<p>Only the provider chooses the relay. You can change it at any time, and invited devices <strong>do not need new links</strong>:</p>
+<ol><li>Change the server in Settings, or run <code>dropcord setup --relay &lt;id or address&gt;</code> and restart <code>dropcord serve</code>.</li>
+<li>Your computer can now be reached through both servers. A device that connects gets the new address, checks that it works and saves it. An answer in progress is not interrupted.</li>
+<li>When the last device has moved, Dropcord stops using the old server by itself.</li></ol>
+<ul><li><strong>Keep the old server running until then</strong>, 90 days at most. The main page and <code>dropcord status</code> say who is still missing. A device that did not connect in that time needs a new link.</li>
+<li>An invite link nobody has used yet works too. The device moves right after pairing.</li>
+<li>If a device cannot reach the new server, it stays on the old one and tries again at the next connection.</li>
+<li><strong>Stop waiting</strong> in the window, or <code>dropcord setup --forget-old-relay</code>, ends the move at once. Whoever is still on the old server then needs a new link.</li>
+<li>A <a href="/docs/commands/#dropcord-sandbox">sandbox</a> saves nothing, so it cannot remember the new server. Create new links for sandboxes before the move ends.</li>
+<li>A device with an older version of Dropcord that cannot move yet needs an update first.</li></ul>
+<h3 id="a-new-token-of-a-private-relay">A new token of a private relay</h3>
+<p>It works the same way, as long as the relay accepts both tokens for a while. How to set that up is in the <a href="/self-hosted-relay/#new-token">guide to your own relay</a>. If the relay stops accepting the old token before a device connects, the device needs a new link.</p>
 <h2 id="times">Times</h2>
 <table class="table"><thead><tr><th scope="col">What</th><th scope="col">How long</th></tr></thead>
 <tbody><tr><th scope="row">An unresponsive other side counts as disconnected</th><td data-label="How long">15 seconds</td></tr>

@@ -311,7 +311,7 @@ WantedBy=timers.target</code></pre></details>
 systemctl daemon-reload
 systemctl enable --now vnstat relay-month.timer</code></pre></li>
     <li><h3>Tell the app how busy the server is</h3>
-      <p>The app shows the load next to every server, so people can pick one that is free. This small program answers on port 8080 with one number for the processor and the line, whichever is busier. It says nothing about the people who use the relay.</p>
+      <p>The app shows the load next to every server, so people can pick one that is free. This small program answers on port 8080 with one number for the processor and the line, whichever is busier. It also tells whoever asks whether the server slows them down, so the app can explain it. It says nothing about other people.</p>
       <details><summary class="file">/usr/local/sbin/relay-status.py</summary>
       <pre><code>#!/usr/bin/python3
 import asyncio
@@ -324,10 +324,18 @@ PORT = 8080
 LINK_MBIT = int(os.environ.get(&quot;LINK_MBIT&quot;, &quot;200&quot;))
 INTERVAL = 10
 SLOWED = &quot;/run/relay-slowed&quot;
+LIMITED = &quot;/run/relay-limited/addresses&quot;
 
 def card():
     with open(&quot;/proc/net/route&quot;) as routes:
         return next(line.split()[0] for line in list(routes)[1:] if line.split()[1] == &quot;00000000&quot;)
+
+def addresses():
+    try:
+        with open(LIMITED) as file:
+            return set(file.read().split())
+    except OSError:
+        return set()
 
 def measure(name):
     with open(&quot;/proc/stat&quot;) as stat:
@@ -345,6 +353,7 @@ def load(old, new):
 
 class Status:
     value = None
+    limited = set()
 
     async def watch(self):
         name = card()
@@ -353,11 +362,17 @@ class Status:
             await asyncio.sleep(INTERVAL if self.value is not None else 1)
             new = measure(name)
             self.value, old = load(old, new), new
+            self.limited = addresses()
 
     async def answer(self, reader, writer):
         try:
             await asyncio.wait_for(reader.readuntil(b&quot;\r\n\r\n&quot;), 3)
-            body = json.dumps({&quot;load&quot;: self.value, &quot;slowed&quot;: os.path.exists(SLOWED)}).encode()
+            address = writer.get_extra_info(&quot;peername&quot;)[0]
+            body = json.dumps({
+                &quot;load&quot;: self.value,
+                &quot;slowed&quot;: os.path.exists(SLOWED),
+                &quot;limited&quot;: address in self.limited,
+            }).encode()
             head = f&quot;HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {len(body)}\r\n&quot;
             writer.write(head.encode() + b&quot;Cache-Control: no-store\r\nConnection: close\r\n\r\n&quot; + body)
             await asyncio.wait_for(writer.drain(), 3)
@@ -398,17 +413,77 @@ LimitNOFILE=512
 
 [Install]
 WantedBy=multi-user.target</code></pre></details>
+      <p>Only the administrator can read the firewall, and a program that answers the internet should not be one. A second program therefore writes down which addresses are over the daily limit. It does not talk to the network and keeps the list only in memory.</p>
+      <details><summary class="file">/usr/local/sbin/relay-limited.py</summary>
+      <pre><code>#!/usr/bin/python3
+import json
+import os
+import subprocess
+import time
+
+INTERVAL = 20
+LIST = &quot;/run/relay-limited/addresses&quot;
+UNITS = {&quot;bytes&quot;: 1, &quot;kbytes&quot;: 1 &lt;&lt; 10, &quot;mbytes&quot;: 1 &lt;&lt; 20}
+
+def exceeded(quota):
+    used = quota.get(&quot;used&quot;, 0) * UNITS[quota.get(&quot;used_unit&quot;, &quot;bytes&quot;)]
+    return used &gt;= quota[&quot;val&quot;] * UNITS[quota[&quot;val_unit&quot;]]
+
+def limited():
+    command = [&quot;nft&quot;, &quot;-j&quot;, &quot;list&quot;, &quot;set&quot;, &quot;inet&quot;, &quot;guard&quot;, &quot;daily&quot;]
+    listing = json.loads(subprocess.run(command, check=True, capture_output=True, timeout=15).stdout)
+    known = next(entry[&quot;set&quot;] for entry in listing[&quot;nftables&quot;] if &quot;set&quot; in entry)
+    for item in known.get(&quot;elem&quot;, []):
+        entry = item[&quot;elem&quot;]
+        if exceeded(entry[&quot;quota&quot;]):
+            yield entry[&quot;val&quot;]
+
+while True:
+    try:
+        text = &quot;&quot;.join(f&quot;{address}\n&quot; for address in limited())
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError, StopIteration) as error:
+        print(&quot;cannot read the firewall:&quot;, repr(error), flush=True)
+        text = &quot;&quot;
+    with open(LIST + &quot;.new&quot;, &quot;w&quot;) as file:
+        file.write(text)
+    os.replace(LIST + &quot;.new&quot;, LIST)
+    time.sleep(INTERVAL)</code></pre></details>
+      <details><summary class="file">/etc/systemd/system/relay-limited.service</summary>
+      <pre><code>[Unit]
+Description=Addresses over the daily limit for the server status
+After=nftables.service
+
+[Service]
+ExecStart=/usr/local/sbin/relay-limited.py
+Restart=always
+RestartSec=20
+DynamicUser=yes
+AmbientCapabilities=CAP_NET_ADMIN
+CapabilityBoundingSet=CAP_NET_ADMIN
+RuntimeDirectory=relay-limited
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_NETLINK
+SystemCallFilter=@system-service
+MemoryMax=128M
+CPUQuota=10%
+
+[Install]
+WantedBy=multi-user.target</code></pre></details>
       <p>Set the real speed of your line in Mbit/s, here 1000. Without it the program counts with 200 and the load would be wrong.</p>
-      <pre><code>chmod 755 /usr/local/sbin/relay-status.py
+      <pre><code>chmod 755 /usr/local/sbin/relay-status.py /usr/local/sbin/relay-limited.py
 mkdir -p /etc/systemd/system/relay-status.service.d
 printf '[Service]\nEnvironment=LINK_MBIT=1000\n' &gt; /etc/systemd/system/relay-status.service.d/speed.conf
 systemctl daemon-reload
-systemctl enable --now relay-status</code></pre></li>
+systemctl enable --now relay-limited relay-status</code></pre></li>
     <li><h3>Check it from another computer</h3>
       <p>Not from the server itself, because the firewall treats it differently.</p>
       <pre><code>curl https://relay.example.org/healthz
 curl http://relay.example.org:8080</code></pre>
-      <p>The first command must end without a certificate error. The second one returns for example <code>{"load": 1, "slowed": false}</code>.</p>
+      <p>The first command must end without a certificate error. The second one returns for example <code>{"load": 1, "slowed": false, "limited": false}</code>. The last one is about the address that asks.</p>
       <p>Then open Dropcord, set Server to <strong>My own relay</strong>, enter the address and leave the token empty. Turn on <strong>Hide my IP address</strong>, so that the data really goes through the relay, invite a device and ask the model something.</p>
       <p>Last, restart the server and repeat the check. Everything should come back by itself.</p></li>
   </ol>
@@ -442,7 +517,7 @@ curl http://relay.example.org:8080</code></pre>
     <li><strong>On disk:</strong> the total of the whole server from <code>vnstat</code>, without addresses, and the technical log of the relay, at most 30 MB.</li>
     <li><strong>Never:</strong> prompts, answers, files or names of models. The relay has no key to read them.</li>
   </ul>
-  <p>The load report on port 8080 is not encrypted. It holds only the load and whether the monthly cap is used up.</p>
+  <p>The load report on port 8080 is not encrypted. It holds only the load, whether the monthly cap is used up and whether the address that asks is over its own limit. Nobody learns anything about another address.</p>
 </section>
 
 <section class="wrap text">

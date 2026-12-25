@@ -160,8 +160,14 @@ docker compose logs</code></pre>
   <dl class="qa">
     <div><dt>Security of the server</dt><dd>Log in with an SSH key and turn passwords off. Install <code>unattended-upgrades</code> for security updates of the system. A firewall with limits is part of the guide for an <a href="/open-relay/">open relay</a>. With a token you do not need it.</dd></div>
     <div><dt>Without Docker</dt><dd>The same program is on the <a target="_blank" rel="noopener" href="https://github.com/n0-computer/iroh/releases/tag/v1.7.0">release page of iroh</a>, for Linux, macOS and Windows. Start it with <code>--config-path config.toml</code> and the token in the variable <code>IROH_RELAY_ACCESS_TOKEN</code>. Running it as a service is then up to you.</dd></div>
-    <div><dt>Moving devices from another relay</dt><dd>Devices you already invited lose the connection when you change the relay. Send them new links.</dd></div>
-    <div><dt>When someone leaves</dt><dd>Removing the device ends its access to the model. It still knows the token of the relay. To shut it out of that too, create a new token and invite the others again.</dd></div>
+    <div><dt>Moving devices from another relay</dt><dd>Choose the new relay in Settings and leave the old one running. Devices you already invited learn the new address by themselves the next time they connect, so they need no new links. The main page says who is still missing. Dropcord waits 90 days at most. <a href="/docs/network/#changing-the-relay">How it works</a>.</dd></div>
+    <div><dt>When someone leaves</dt><dd>Removing the device ends its access to the model. It still knows the token of the relay. To shut it out of that too, change the token.</dd></div>
+    <div id="new-token"><dt>Changing the token</dt><dd>The relay has to accept both tokens for a while, so that the devices can learn the new one. A list in the file works only without the variable:
+      <ol>
+        <li>In <code>config.toml</code>, write both: <code>access.shared_token = ["the old one", "the new one"]</code>. In <code>docker-compose.yml</code>, put <code>#</code> in front of <code>environment:</code> and the line below it. Run <code>docker compose up -d --force-recreate</code>.</li>
+        <li>Enter the new token in Settings. Each device gets it when it connects. A removed device does not get it.</li>
+        <li>When all devices have connected, return both files to how they were, put the new token in <code>.env</code> and run the same command. The old token stops working, and with it links you created before the change.</li>
+      </ol></dd></div>
     <div><dt>Updates</dt><dd>The image is fixed by its version and by its fingerprint after <code>@</code>. When this page shows a newer one, copy that line into your file, run <code>docker compose pull</code> and <code>docker compose up -d</code>, and repeat the check of the lock.</dd></div>
     <div><dt>How much data to expect</dt><dd>Only what cannot go directly passes through the relay. Text is small, coding agents and images send much more.</dd></div>
   </dl>

@@ -62,7 +62,8 @@
 <h3 id="dropcord-setup">dropcord setup</h3>
 <p>Saves the settings and prints them. It changes only what you enter.</p>
 <table class="table"><thead><tr><th scope="col">Option</th><th scope="col">Meaning</th></tr></thead>
-<tbody><tr><th scope="row"><code>--relay &lt;id or address&gt;</code></th><td data-label="Meaning">a server from <code>dropcord relays</code>, or the <code class="whole">https://</code> address of your own</td></tr>
+<tbody><tr><th scope="row"><code>--relay &lt;id or address&gt;</code></th><td data-label="Meaning">a server from <code>dropcord relays</code>, or the <code class="whole">https://</code> address of your own. Invited devices <a href="/docs/network/#changing-the-relay">move by themselves</a></td></tr>
+<tr><th scope="row"><code class="whole">--forget-old-relay</code></th><td data-label="Meaning">stop waiting for devices that have not moved to the new relay yet</td></tr>
 <tr><th scope="row"><code>--relay-name &lt;name&gt;</code></th><td data-label="Meaning">name of your own relay shown to invited people</td></tr>
 <tr><th scope="row"><code>--relay-only true</code></th><td data-label="Meaning"><a href="/docs/network/#direct-or-through-the-relay">hide your IP address</a></td></tr>
 <tr><th scope="row"><code>--engine &lt;ip:port&gt;</code></th><td data-label="Meaning">address of the engine, found automatically the first time</td></tr>
@@ -81,7 +82,7 @@ systemctl --user daemon-reload &amp;&amp; systemctl --user enable --now dropcord
 loginctl enable-linger</code></pre>
 <p>The last line keeps it running when nobody is signed in. The output is in <code>journalctl --user -u dropcord</code>.</p>
 <h3 id="dropcord-status">dropcord status</h3>
-<p>Says whether sharing works. If not, it lists the problems and what to do. In <code class="whole">--json</code>, <code class="whole">ready</code> is <code class="whole">true</code> when everything works. <code class="whole">update</code> is <code class="whole">null</code>, or it describes <a href="#dropcord-updates">a newer version</a>. It does not change <code class="whole">ready</code>.</p>
+<p>Says whether sharing works. If not, it lists the problems and what to do. In <code class="whole">--json</code>, <code class="whole">ready</code> is <code class="whole">true</code> when everything works. <code class="whole">relay_slowed</code> says <a href="/docs/network/#when-a-relay-slows-down">whom a relay slows down</a> and <code class="whole">moving_from</code> which devices have not <a href="/docs/network/#changing-the-relay">moved to a new relay</a> yet. <code class="whole">update</code> is <code class="whole">null</code>, or it describes <a href="#dropcord-updates">a newer version</a>. It does not change <code class="whole">ready</code>.</p>
 <p>It also shows every provider you use: its address, whether the window or <code>dropcord connect</code> serves it, the model offered right now and your <a href="/docs/sharing/#limits-of-a-device">limits</a>. In <code class="whole">--json</code> they are in <code class="whole">providers</code>. The command only looks, it does not connect anything.</p>
 <p>On a computer that only uses models of others, <code class="whole">ready</code> is <code class="whole">true</code> when at least one of them can be used. On a computer that shares, <code class="whole">ready</code> speaks only about sharing.</p>
 <h3 id="dropcord-relays">dropcord relays</h3>
@@ -94,6 +95,7 @@ loginctl enable-linger</code></pre>
 <tr><th scope="row"><code>--requests-per-minute &lt;number&gt;</code></th><td data-label="Meaning">requests in 60 seconds</td></tr>
 <tr><th scope="row"><code>--max-output-tokens &lt;number&gt;</code></th><td data-label="Meaning">longest answer</td></tr>
 <tr><th scope="row"><code>--max-concurrent &lt;number&gt;</code></th><td data-label="Meaning">requests at once, 2 by default</td></tr>
+<tr><th scope="row"><code>--ends &lt;when&gt;</code></th><td data-label="Meaning"><a href="/docs/sharing/#when-the-access-ends">when the access ends</a>: <code class="whole">30d</code>, <code class="whole">12h</code>, a day like <code class="whole">2027-01-31</code>, or <code class="whole">never</code>, which is the default</td></tr>
 <tr><th scope="row"><code>--model &lt;name&gt;</code></th><td data-label="Meaning"><a href="/docs/models/#exact-names">exact names</a>, can be repeated, <code class="whole">auto</code> by default</td></tr>
 <tr><th scope="row"><code class="whole">--all-models</code></th><td data-label="Meaning">every model you have loaded</td></tr></tbody></table>
 <p>For the first three limits, 0 means no limit.</p>
