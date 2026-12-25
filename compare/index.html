@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" class="no-script">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remote LLM access: Tailscale, ngrok, LM Link or Dropcord?</title>
+<meta name="description" content="A fair comparison of ways to reach or share a local LLM: port forwarding, ngrok, Cloudflare Tunnel, Tailscale, LM Link and Dropcord.">
+<link rel="canonical" href="https://dropcord.localinference.eu/compare/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dropcord">
+<meta property="og:url" content="https://dropcord.localinference.eu/compare/">
+<meta property="og:title" content="Remote LLM access: Tailscale, ngrok, LM Link or Dropcord?">
+<meta property="og:description" content="A fair comparison of ways to reach or share a local LLM: port forwarding, ngrok, Cloudflare Tunnel, Tailscale, LM Link and Dropcord.">
+<meta property="og:image" content="https://dropcord.localinference.eu/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dropcord","item":"https://dropcord.localinference.eu/"},{"@type":"ListItem","position":2,"name":"Compare","item":"https://dropcord.localinference.eu/compare/"}]}]}</script>
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+<meta name="theme-color" content="#175c54">
+<script defer src="https://navstevnost.pikapod.net/script.js" data-website-id="d68b87a9-bf73-49d9-a672-1badc4147e52" data-domains="dropcord.localinference.eu" data-exclude-hash="true"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="wrap top">
+<a class="brand" href="/"><img src="/img/icon.svg" alt="" width="30" height="30">Dropcord</a>
+<nav aria-label="Main"><a href="/#uses">Uses</a><a href="/relay-server/">Relay</a><a href="/security/">Security</a><a href="/compare/" aria-current="page">Compare</a><a href="/help/">Help</a></nav>
+</header>
+<main id="content">
+<div class="wrap page-top">
+  <h1>Five ways to reach a local LLM from elsewhere</h1>
+  <p class="lead">Each of them works for someone. Here is what gets exposed, who carries your data, and when we would pick something other than Dropcord.</p>
+</div>
+
+<section class="wrap first">
+  <div class="scroll" tabindex="0" role="region" aria-label="Comparison table">
+  <table class="compare">
+    <thead><tr><td></td><th scope="col">What others can reach</th><th scope="col">Who carries the data</th><th scope="col">What the other person needs</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Port forwarding</th><td data-label="What others can reach">Your engine, open to the whole internet unless you add a login</td><td data-label="Who carries the data">Your internet provider. Encrypted only if you set up HTTPS</td><td data-label="What the other person needs">The address</td></tr>
+      <tr><th scope="row">Public tunnel<span>ngrok, Cloudflare Tunnel</span></th><td data-label="What others can reach">A public address. With ngrok it is <a href="https://ngrok.com/docs/universal-gateway/http/">open to everyone unless you secure it</a></td><td data-label="Who carries the data">The tunnel company. <a href="https://ngrok.com/docs/universal-gateway/http/">ngrok ends HTTPS in its own cloud</a> by default</td><td data-label="What the other person needs">The address and the login you set up</td></tr>
+      <tr><th scope="row">Private network<span>Tailscale</span></th><td data-label="What others can reach">The computer you share, narrowed down by rules you write</td><td data-label="Who carries the data">Goes directly or through a Tailscale server, <a href="https://tailscale.com/kb/1257/connection-types">end-to-end encrypted</a></td><td data-label="What the other person needs"><a href="https://tailscale.com/kb/1084/sharing">A Tailscale account</a> and the app</td></tr>
+      <tr><th scope="row">LM Link<span>LM Studio</span></th><td data-label="What others can reach">Models in LM Studio, <a href="https://lmstudio.ai/docs/lmlink">across devices you own</a></td><td data-label="Who carries the data"><a href="https://lmstudio.ai/docs/lmlink">End-to-end encrypted</a> through Tailscale</td><td data-label="What the other person needs">LM Studio or its server version running on each device</td></tr>
+      <tr class="ours"><th scope="row">Dropcord</th><td data-label="What others can reach">The one model you have loaded, only for devices you invited</td><td data-label="Who carries the data">Goes directly or through a relay, end-to-end encrypted. The relay can be your own</td><td data-label="What the other person needs">The app and your link</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="after muted">Checked in December 2026 against the documentation linked in the table. Products change, so look there for the current state.</p>
+</section>
+
+<section class="wrap">
+  <h2>When to pick something else</h2>
+  <dl class="facts wide">
+    <div><dt>You use LM Studio on all your own devices</dt><dd>Try LM Link first. It is built into the program you already have.</dd></div>
+    <div><dt>You need more than the model</dt><dd>Remote desktop, files, a home server: a private network such as Tailscale covers all of it at once.</dd></div>
+    <div><dt>You are building a public service</dt><dd>You want a public address with a proper login, so a tunnel or a server with a gateway.</dd></div>
+    <div><dt>You need a phone, a Mac or Linux today</dt><dd>Dropcord runs on Windows only for now.</dd></div>
+  </dl>
+</section>
+
+<section class="wrap text">
+  <h2>When Dropcord fits better</h2>
+  <p>You want to give the model to a person, not open your network to them. The friend or colleague needs no account, sees only the model you have loaded, and has a daily limit you can change while they work. You see how many tokens each device used.</p>
+  <p>It is also free, and you can <a href="/self-hosted-relay/">run the only server involved yourself</a>.</p>
+</section>
+<section class="wrap related"><h2>Read next</h2><ul class="uses">
+<li><a href="/remote-access/">Your own devices</a><p>Use the LLM on your home PC from your laptop, on the sofa or on the road. No port forwarding, no VPN, no public address. Free and encrypted.</p></li>
+<li><a href="/security/">Security</a><p>Who can read your prompts, what the relay server sees, what invited devices can do, and what Dropcord does not protect you from.</p></li>
+<li><a href="/self-hosted-relay/">Your own relay</a><p>Run your own relay for Dropcord on a small VPS with Docker. Complete configuration, access token, automatic HTTPS certificate. Free and open source.</p></li>
+</ul></section>
+</main>
+<footer><div class="wrap">
+<nav aria-label="All pages"><a href="/remote-access/">Your own devices</a><a href="/share-with-friends/">Share with friends</a><a href="/coding-agents/">Coding agents</a><a href="/team/">Companies</a><a href="/gpu-server/">GPU server or mini PC</a><a href="/relay-server/">How the relay works</a><a href="/self-hosted-relay/">Your own relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/help/">Help</a></nav>
+<p>Dropcord is a project of localinference.eu. This site uses no cookies. We count visits with Umami, which loads from navstevnost.pikapod.net.</p>
+<p class="mark" aria-hidden="true">Dropcord</p>
+</div></footer>
+</body>
+</html>

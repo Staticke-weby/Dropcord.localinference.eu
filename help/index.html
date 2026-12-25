@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en" class="no-script">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dropcord help: sharing and using a local LLM</title>
+<meta name="description" content="Everything about sharing an AI model with Dropcord and using one that somebody shares with you: invites, limits, relay, usage and app setup.">
+<link rel="canonical" href="https://dropcord.localinference.eu/help/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dropcord">
+<meta property="og:url" content="https://dropcord.localinference.eu/help/">
+<meta property="og:title" content="Dropcord help: sharing and using a local LLM">
+<meta property="og:description" content="Everything about sharing an AI model with Dropcord and using one that somebody shares with you: invites, limits, relay, usage and app setup.">
+<meta property="og:image" content="https://dropcord.localinference.eu/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dropcord","item":"https://dropcord.localinference.eu/"},{"@type":"ListItem","position":2,"name":"Help","item":"https://dropcord.localinference.eu/help/"}]}]}</script>
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+<meta name="theme-color" content="#175c54">
+<script defer src="https://navstevnost.pikapod.net/script.js" data-website-id="d68b87a9-bf73-49d9-a672-1badc4147e52" data-domains="dropcord.localinference.eu" data-exclude-hash="true"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="wrap top">
+<a class="brand" href="/"><img src="/img/icon.svg" alt="" width="30" height="30">Dropcord</a>
+<nav aria-label="Main"><a href="/#uses">Uses</a><a href="/relay-server/">Relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/help/" aria-current="page">Help</a></nav>
+</header>
+<main id="content">
+<div class="wrap page-top">
+  <h1>Help</h1>
+  <p class="lead">Set it up step by step, find out what a message means, or look up any setting. Question marks in the app lead here.</p>
+</div>
+<div class="wrap help">
+  <nav class="toc" aria-label="Topics"><ul>
+<li><a href="#guides">Step by step</a><ul>
+<li><a href="#share-model">Share your model</a></li>
+<li><a href="#use-model">Use a model shared with you</a></li>
+<li><a href="#connect-app">Connect your apps</a></li>
+<li><a href="#look-after">Look after sharing</a></li>
+<li><a href="#agent">Let an AI agent manage it</a></li>
+</ul></li>
+<li><a href="#problems">Something does not work</a><ul>
+<li><a href="#problems-sharing">When you share</a></li>
+<li><a href="#problems-using">When you use a shared model</a></li>
+<li><a href="#problems-apps">Messages in your apps</a></li>
+</ul></li>
+<li><a href="#start">The basics</a><ul>
+<li><a href="#about">What is Dropcord?</a></li>
+<li><a href="#sharing">Sharing</a></li>
+<li><a href="#model">Model you are sharing</a></li>
+<li><a href="#devices">Who can use it</a></li>
+<li><a href="#clients">Models shared with you</a></li>
+</ul></li>
+<li><a href="#using">Using a shared model</a><ul>
+<li><a href="#link">Invite link</a></li>
+<li><a href="#trust">Who can read what</a></li>
+<li><a href="#opencode">OpenCode</a></li>
+<li><a href="#other_app">Any other app</a></li>
+</ul></li>
+<li><a href="#setup">Setting up sharing</a><ul>
+<li><a href="#engine">Your model</a></li>
+<li><a href="#engine_key">Engine API key</a></li>
+<li><a href="#relay">Relay server</a></li>
+<li><a href="#token">Access token</a></li>
+<li><a href="#relay_name">Display name</a></li>
+<li><a href="#relay_only">Hide my IP address</a></li>
+<li><a href="#name">Name of this computer</a></li>
+<li><a href="#parallel">Requests at once from everyone</a></li>
+<li><a href="#autostart">Start when I sign in</a></li>
+<li><a href="#battery">Share while on battery</a></li>
+</ul></li>
+<li><a href="#inviting">Invites and limits</a><ul>
+<li><a href="#invite">Inviting a device</a></li>
+<li><a href="#limits">Limits</a></li>
+<li><a href="#tokens_per_day">Tokens per day</a></li>
+<li><a href="#requests_per_minute">Requests per minute</a></li>
+<li><a href="#max_output_tokens">Tokens per answer</a></li>
+<li><a href="#max_concurrent">Requests at once from one device</a></li>
+</ul></li>
+<li><a href="#usage">Usage</a><ul>
+<li><a href="#usage_shared">Used by your devices</a></li>
+<li><a href="#usage_used">Used from others</a></li>
+</ul></li>
+  </ul></nav>
+  <div>
+<section class="group guide">
+<h2 id="guides">Step by step</h2>
+<article class="topic"><h3 id="share-model">Share your model</h3>
+<ol>
+<li>Start your engine, for example Basalt, and load a model.</li>
+<li>Open Dropcord and choose <strong>Share a model from this computer</strong>.</li>
+<li>Check that it found your engine and its model. If not, enter the address the engine shows.</li>
+<li>Keep the offered relay server or choose another. The one closest to the people who will use the model is best.</li>
+<li>Click <strong>Start sharing</strong>. The top of the window says <strong>Sharing is on</strong>.</li>
+<li>Click <strong>Invite device</strong>, name the device and choose how long the link works. You can set limits now or later.</li>
+<li>Copy the link and send it privately. When the other side uses it, the device appears in your list.</li>
+</ol>
+<p>You can close the window. Sharing keeps running and has an icon near the clock.</p></article>
+<article class="topic"><h3 id="use-model">Use a model shared with you</h3>
+<ol>
+<li>Install Dropcord on the computer where your apps run. It needs no graphics card and no engine.</li>
+<li>Choose <strong>Use a shared model</strong> and paste the invite link.</li>
+<li>Check whose computer it is and click <strong>Connect</strong>. Whoever runs the model can read what you send.</li>
+<li>Connect your apps, as described below.</li>
+</ol>
+<p>It works the same for your own second computer. Share on the first one, use the link on the second.</p></article>
+<article class="topic"><h3 id="connect-app">Connect your apps</h3>
+<p>Next to the shared model, click <strong>Use in an app</strong>.</p>
+<dl>
+<div><dt>OpenCode</dt><dd>Click Connect. Then type <code>/models</code> in OpenCode and choose <strong>auto</strong> from Dropcord.</dd></div>
+<div><dt>Any other app</dt><dd>Add an OpenAI-compatible provider. Copy the Base URL and the model name <code>auto</code> from the window. If the app insists on an API key, type anything.</dd></div>
+<div><dt>Several shared models</dt><dd>Each has its own Base URL. The first is usually <code>http://127.0.0.1:11435/v1</code>, the next one ends with 11436.</dd></div>
+</dl></article>
+<article class="topic"><h3 id="look-after">Look after sharing</h3>
+<dl>
+<div><dt>You need the model for yourself</dt><dd>Click Pause and choose for how long. Answers in progress finish.</dd></div>
+<div><dt>One device uses too much</dt><dd>Open its menu and set limits. They apply right away.</dd></div>
+<div><dt>Somebody should no longer have access</dt><dd>Open the menu of the device and choose Remove. The others notice nothing.</dd></div>
+<div><dt>You want to see who used what</dt><dd>Click Usage. It keeps numbers for 90 days, never the text.</dd></div>
+<div><dt>You replaced the model</dt><dd>Nothing to do. Everyone gets the new one under the same name.</dd></div>
+</dl></article>
+<article class="topic"><h3 id="agent">Let an AI agent manage it</h3>
+<p>Everything also works from the command line. Tell your agent: &ldquo;Run <code>dropcord guide</code> and set up sharing.&rdquo; The guide is part of the program and explains all commands.</p>
+<dl>
+<div><dt><code>dropcord status --json</code></dt><dd>Says whether sharing works. For each problem it adds what to do.</dd></div>
+<div><dt><code>dropcord setup --relay test</code></dt><dd>Saves the settings and finds the engine.</dd></div>
+<div><dt><code>dropcord serve</code></dt><dd>Shares until you stop it. The open app does the same, so use one of them.</dd></div>
+<div><dt><code>dropcord pair "Anna" --valid-for 7d</code></dt><dd>Creates an invite link. The time can be from <code>1m</code> to <code>30d</code>, a day if you leave it out.</dd></div>
+<div><dt><code>dropcord devices</code></dt><dd>Lists devices and unused links, with <code>set</code>, <code>pause</code>, <code>resume</code> and <code>remove</code>.</dd></div>
+<div><dt><code>dropcord connect "&lt;link&gt;"</code></dt><dd>Uses a model shared with you, without the window.</dd></div>
+</dl></article>
+</section>
+<section class="group">
+<h2 id="problems">Something does not work</h2>
+<article class="topic"><h3 id="problems-sharing">When you share</h3>
+<dl>
+<div><dt>Your engine is not responding</dt><dd>Start the engine. If it runs, compare the address in Settings with the one the engine shows.</dd></div>
+<div><dt>No model is loaded, so nothing is shared</dt><dd>Load a model in the engine. Dropcord never does it for you.</dd></div>
+<div><dt>The relay is not reachable</dt><dd>Check the internet connection. Dropcord keeps trying by itself. If a company network blocks it, ask whether ordinary HTTPS connections to the relay address are allowed.</dd></div>
+<div><dt>The relay rejected your token</dt><dd>This concerns private relays only. Ask whoever runs it for the current token and enter it in Settings.</dd></div>
+<div><dt>Paused while on battery</dt><dd>Plug the computer in, or allow sharing on battery in Settings.</dd></div>
+</dl></article>
+<article class="topic"><h3 id="problems-using">When you use a shared model</h3>
+<dl>
+<div><dt>The invite link is no longer valid</dt><dd>Somebody already used it, it expired, or it was cancelled. Ask for a new one. If you did not use it yourself, tell the person who sent it, so they can check their list of devices.</dd></div>
+<div><dt>Their computer is off or not reachable</dt><dd>The computer with the model has to be on and sharing. You connect again by yourself once it is.</dd></div>
+<div><dt>They have no model loaded right now</dt><dd>Wait until they load one, or let them know.</dd></div>
+<div><dt>They removed your access</dt><dd>You need a new invite link.</dd></div>
+<div><dt>Answers are slow</dt><dd>Look at the milliseconds next to the model. If the number is low, the model itself is busy. If it is high and the data goes through the relay, a relay closer to you would help, which is for the other side to choose.</dd></div>
+</dl></article>
+<article class="topic"><h3 id="problems-apps">Messages in your apps</h3>
+<dl>
+<div><dt>The app cannot connect</dt><dd>Dropcord must be running on the same computer as the app. Look for its icon near the clock.</dd></div>
+<div><dt>The model is not offered</dt><dd>Set the model name to <code>auto</code>. Names of particular models work only if the other side shares them.</dd></div>
+<div><dt>A limit was reached</dt><dd>The message says which one. The daily limit starts again at midnight UTC.</dd></div>
+<div><dt>Sharing is paused</dt><dd>The other person needs the model or their computer is on battery. Try again later.</dd></div>
+<div><dt>Requests from web pages are not allowed</dt><dd>For your safety only programs can use the address, not pages open in a browser.</dd></div>
+</dl></article>
+</section>
+<section class="group">
+<h2 id="start">The basics</h2>
+<article class="topic"><h3 id="about">What is Dropcord?</h3><dl>
+<div><dt>The name</dt><dd>A drop cord is an extension cord. You run it to a friend, and they use your power. Here it is your AI model.</dd></div>
+<div><dt>What it does</dt><dd>It lets one computer use an AI model that runs on another one, for example your laptop using your desktop at home.</dd></div>
+<div><dt>Who can read it</dt><dd>Everything is encrypted between the two computers. Only the computer that runs the model can read the requests.</dd></div>
+<div><dt>Can I do both?</dt><dd>Yes. The same app can share your model and use someone else's.</dd></div>
+</dl></article>
+<article class="topic"><h3 id="sharing">Sharing</h3><dl>
+<div><dt>How it works</dt><dd>Devices you invited send requests to the model on this computer, and it sends the answers back.</dd></div>
+<div><dt>When you pause</dt><dd>Answers in progress finish. New requests get a message to try again later. Nobody loses access.</dd></div>
+<div><dt>When you close this window</dt><dd>Sharing keeps running. To stop it completely, right-click the icon near the clock and choose Quit and disconnect.</dd></div>
+<div><dt>When this computer sleeps or is off</dt><dd>Others cannot use the model until it is back on.</dd></div>
+</dl></article>
+<article class="topic"><h3 id="model">Model you are sharing</h3><dl>
+<div><dt>How it works</dt><dd>The model your engine has loaded right now is shared. Dropcord never loads or switches models, so nobody can change what runs on your computer.</dd></div>
+<div><dt>When you switch models</dt><dd>Everyone gets the new one automatically. Nothing needs to be set up again.</dd></div>
+<div><dt>When no model is loaded</dt><dd>Requests get an error until you load one.</dd></div>
+<div><dt>Context</dt><dd>How much text the model can work with at once, in tokens. 100K tokens is roughly a 300-page book.</dd></div>
+</dl><div class="more"><p>Engines such as Basalt report which model is loaded, so there is nothing to set. An engine started with a single model is recognized too. If an engine offers several models and does not say which one is loaded, you choose it in the window. Until you do, nothing is shared.</p></div></article>
+<article class="topic"><h3 id="devices">Who can use it</h3><dl>
+<div><dt>How it works</dt><dd>Only devices you invite can connect. Each one has its own link and its own limits.</dd></div>
+<div><dt>What they can do</dt><dd>Only send requests to the shared model. They cannot open your files or control your engine.</dd></div>
+<div><dt>What you see</dt><dd>Who is connected and how many tokens they used today. Dropcord does not save what they write, but your engine may keep its own log.</dd></div>
+<div><dt>Milliseconds</dt><dd>How long the way to the device and back takes, so how much the connection adds to every answer. Directly is usually faster than through the relay.</dd></div>
+<div><dt>Tokens</dt><dd>Models count text in tokens, small pieces of about 4 characters. Both requests and answers count.</dd></div>
+</dl><div class="more"><p>Access belongs to the device, not to a password. During pairing the device creates its own key and only that key is let in. If you remove a device, an answer in progress ends at once and the device needs a new link to return.</p></div></article>
+<article class="topic"><h3 id="clients">Models shared with you</h3><dl>
+<div><dt>How it works</dt><dd>Your apps talk to an address on this computer. Dropcord sends the requests, encrypted, to the computer with the model.</dd></div>
+<div><dt>Context</dt><dd>How much text the model can work with at once, in tokens. 100K tokens is roughly a 300-page book.</dd></div>
+<div><dt>When it is not available</dt><dd>Their computer is off or they paused sharing. It comes back by itself.</dd></div>
+<div><dt>Keep Dropcord running</dt><dd>Your apps need it. You can close this window, but do not quit from the icon near the clock.</dd></div>
+<div><dt>Milliseconds</dt><dd>The way to their computer and back. If it is low and answers are slow, the model itself is busy.</dd></div>
+</dl></article>
+</section>
+<section class="group">
+<h2 id="using">Using a shared model</h2>
+<article class="topic"><h3 id="link">Invite link</h3><dl>
+<div><dt>Where to get it</dt><dd>The person who shares the model creates it in their Dropcord and sends it to you. It starts with dropcord://pair.</dd></div>
+<div><dt>If it does not work</dt><dd>Each link works once and only for a limited time. Ask for a new one.</dd></div>
+<div><dt>What happens next</dt><dd>You will see whose model it is and confirm. Nothing connects before that.</dd></div>
+</dl></article>
+<article class="topic"><h3 id="trust">Who can read what</h3><dl>
+<div><dt>The person who runs the model</dt><dd>Can read everything you send, including files your apps attach. Their computer needs it to answer.</dd></div>
+<div><dt>The relay</dt><dd>Cannot read anything. It sees who connects, when and how much.</dd></div>
+<div><dt>Your computer</dt><dd>Stays closed. They cannot open your files or start anything on it.</dd></div>
+</dl></article>
+<article class="topic"><h3 id="opencode">OpenCode</h3><dl>
+<div><dt>What it is</dt><dd>An app that writes and edits code with an AI model.</dd></div>
+<div><dt>What Connect does</dt><dd>It adds one small file to OpenCode with the shared model. Your own settings and other models stay as they are.</dd></div>
+<div><dt>When you disconnect</dt><dd>The file is removed and OpenCode is as it was before.</dd></div>
+</dl><div class="more"><p>The file is a plugin called <code>dropcord.js</code> in the OpenCode settings folder. It asks Dropcord for the current model, so its name, context length and reasoning levels stay correct when the model changes. If you edit the file, Dropcord leaves it alone and tells you.</p></div></article>
+<article class="topic"><h3 id="other_app">Any other app</h3><dl>
+<div><dt>Which apps work</dt><dd>Most apps that let you add your own AI provider. Look for OpenAI-compatible, custom provider or base URL in their settings.</dd></div>
+<div><dt>Base URL</dt><dd>An address on this computer. It works only here and only while Dropcord is running.</dd></div>
+<div><dt>Why the model is called auto</dt><dd>It means the model they have loaded right now. When they switch models, you do not need to change anything.</dd></div>
+</dl><div class="more"><p>Dropcord passes on <code>/v1/models</code>, <code>/v1/chat/completions</code>, <code>/v1/completions</code>, <code>/v1/responses</code>, <code>/v1/messages</code> and <code>/v1/embeddings</code>, as long as the engine of the other person supports them. Web pages cannot use the address, only programs on your computer can. More in <a href="/coding-agents/">the page about coding agents</a>.</p></div></article>
+</section>
+<section class="group">
+<h2 id="setup">Setting up sharing</h2>
+<article class="topic"><h3 id="engine">Your model</h3><dl>
+<div><dt>What an engine is</dt><dd>The program that runs the model on this computer, for example Basalt, Halogen or oMLX. Dropcord does not run models itself.</dd></div>
+<div><dt>How it is found</dt><dd>Dropcord looks for a running engine on this computer. If yours is not found, enter the address shown in the engine.</dd></div>
+<div><dt>What happens</dt><dd>The model it has loaded is shared. Nothing in the engine changes.</dd></div>
+</dl><div class="more"><p>Dropcord looks at the usual local addresses of Basalt, Halogen, oMLX, llama.cpp, vLLM, LM Studio and Ollama. We focus on Basalt for NVIDIA, Halogen for AMD Strix Halo and oMLX for Mac. So far we have tested only Basalt. If the engine runs on another computer in your network, enter its address and port, for example <code>192.168.1.20:8000</code>. The way between those two computers is not encrypted by Dropcord.</p></div></article>
+<article class="topic"><h3 id="engine_key">Engine API key</h3><dl>
+<div><dt>When you need it</dt><dd>Only if you set a key in your engine. Otherwise leave it empty.</dd></div>
+<div><dt>Who sees it</dt><dd>It stays on this computer. Devices you invite never get it.</dd></div>
+</dl></article>
+<article class="topic"><h3 id="relay">Relay server</h3><dl>
+<div><dt>Why it is needed</dt><dd>Home computers usually cannot be reached from the internet. The relay is a small server that helps your devices find each other.</dd></div>
+<div><dt>How it works</dt><dd>Devices then connect directly if they can. If not, the relay passes the encrypted data along. It sees who connects, when and how much, but not the content.</dd></div>
+<div><dt>Which one to choose</dt><dd>The one closest to where the model is used, so look at the country. Servers from the list are free and need no sign-up. After a lot of data in one day they only slow down. Your company or a friend may run their own, or you can run the free iroh-relay program yourself.</dd></div>
+<div><dt>Load and distance</dt><dd>How much of its own capacity the server uses right now, so you can compare servers of any size. The milliseconds are the way from this computer to the server and back. It matters only for devices that cannot connect directly.</dd></div>
+<div><dt>When you change it</dt><dd>Devices you already invited lose the connection. Send them new invite links.</dd></div>
+</dl><div class="more"><p>Read <a href="/relay-server/">how the relay works</a> step by step, or <a href="/self-hosted-relay/">set up your own</a>.</p></div></article>
+<article class="topic"><h3 id="token">Access token</h3><dl>
+<div><dt>Why it is needed</dt><dd>It is the password of a private relay, so that strangers cannot use it. You get it from whoever runs the relay. Servers from the list do not need one.</dd></div>
+<div><dt>Who sees it</dt><dd>Your invite links contain it, so people you invite do not have to enter anything. Send the links privately.</dd></div>
+<div><dt>When you change it</dt><dd>Devices you already invited lose the connection. Send them new invite links.</dd></div>
+</dl></article>
+<article class="topic"><h3 id="relay_name">Display name</h3><dl>
+<div><dt>What it is for</dt><dd>People you invite see it next to the relay address, for example your company name. It changes nothing else.</dd></div>
+</dl></article>
+<article class="topic"><h3 id="relay_only">Hide my IP address</h3><dl>
+<div><dt>Why</dt><dd>Two devices normally connect directly, because it is faster. Each then sees the IP address of the other.</dd></div>
+<div><dt>What happens</dt><dd>With this on, everything goes through the relay. Others do not see your address, the relay still does. Answers may be slower.</dd></div>
+</dl><div class="more"><p>You can check it in the window: Dropcord always shows whether the data goes directly or through the relay.</p></div></article>
+<article class="topic"><h3 id="name">Name of this computer</h3><dl>
+<div><dt>What it is for</dt><dd>People see it when they open your invite link, so they know whose model it is. Choose something they will recognize.</dd></div>
+<div><dt>When you change it</dt><dd>Only new invite links use the new name. Devices you already invited keep the old one.</dd></div>
+</dl></article>
+<article class="topic"><h3 id="parallel">Requests at once from everyone</h3><dl>
+<div><dt>How it works</dt><dd>This many requests from all devices together run in your engine at the same time. The others wait in a queue for up to 5 minutes.</dd></div>
+<div><dt>What to choose</dt><dd>More at once means each answer is slower. If your engine has its own setting for this, use the same number.</dd></div>
+</dl><div class="more"><p>Engines such as llama.cpp and vLLM have their own setting for the number of parallel requests. If Dropcord sends more than the engine can handle, the rest waits inside the engine, where Dropcord cannot keep the order fair.</p></div></article>
+<article class="topic"><h3 id="autostart">Start when I sign in</h3><dl>
+<div><dt>What happens</dt><dd>After you restart the computer and sign in, sharing starts by itself without opening a window.</dd></div>
+<div><dt>If it is off</dt><dd>You need to open Dropcord after each restart. Until then nobody can use your model.</dd></div>
+</dl></article>
+<article class="topic"><h3 id="battery">Share while on battery</h3><dl>
+<div><dt>Why it is off</dt><dd>Running a model drains the battery quickly.</dd></div>
+<div><dt>What happens</dt><dd>When you unplug, answers in progress finish and new requests get a message to try again later. Sharing resumes when you plug in.</dd></div>
+</dl></article>
+</section>
+<section class="group">
+<h2 id="inviting">Invites and limits</h2>
+<article class="topic"><h3 id="invite">Inviting a device</h3><dl>
+<div><dt>How it works</dt><dd>You get a link that connects one device. For a second computer, create another link.</dd></div>
+<div><dt>How long the link works</dt><dd>You choose, up to 30 days. It stops working as soon as someone uses it, and you can cancel it before that. Choose a short time if other people could read the message with the link.</dd></div>
+<div><dt>What they get</dt><dd>The device can use your model until you remove it. It cannot do anything else on your computer.</dd></div>
+<div><dt>What they need</dt><dd>Dropcord on their computer. They do not need an account or any settings.</dd></div>
+</dl><div class="more"><p>The link contains the name of your computer, its public key, the address of the relay and a one-time secret. For a private relay it also contains the access token. It does not contain your IP address. Dropcord keeps only a fingerprint of the secret, so it cannot show you the link again. If you lose it, cancel the invite and create a new one.</p></div></article>
+<article class="topic"><h3 id="limits">Limits</h3><dl>
+<div><dt>Why</dt><dd>So that one device cannot take the whole computer. For your own devices you usually do not need any.</dd></div>
+<div><dt>When a limit is reached</dt><dd>The device gets an error that says which limit it was. Nothing changes for the others.</dd></div>
+<div><dt>When you change them</dt><dd>New limits apply right away. The device does not need a new link.</dd></div>
+</dl></article>
+<article class="topic"><h3 id="tokens_per_day">Tokens per day</h3><dl>
+<div><dt>What counts</dt><dd>Both requests and answers. A token is about 4 characters of text.</dd></div>
+<div><dt>How much to allow</dt><dd>Coding agents send the whole conversation again with each step, so they easily use millions a day.</dd></div>
+<div><dt>When it is used up</dt><dd>The answer in progress finishes, then the device waits until midnight UTC, when the count starts again.</dd></div>
+</dl><div class="more"><p>As a rough guide, a short chat takes a few thousand tokens. One small task in OpenCode took 32 thousand in our test, because every step sends the whole conversation again. Text that the engine still has in its cache counts as well. For a colleague who codes all day, start with several million and adjust it by what you see in Usage.</p></div></article>
+<article class="topic"><h3 id="requests_per_minute">Requests per minute</h3><dl>
+<div><dt>What it is for</dt><dd>It slows down a program that sends too many requests in a row. A coding agent sends one with each step.</dd></div>
+<div><dt>When it is reached</dt><dd>The device gets an error that says how long to wait.</dd></div>
+</dl></article>
+<article class="topic"><h3 id="max_output_tokens">Tokens per answer</h3><dl>
+<div><dt>What it is for</dt><dd>It stops very long answers, which would keep others waiting.</dd></div>
+<div><dt>When it is reached</dt><dd>The answer ends there, even in the middle of a sentence. If the model thinks before it answers, that usually counts too.</dd></div>
+</dl></article>
+<article class="topic"><h3 id="max_concurrent">Requests at once from one device</h3><dl>
+<div><dt>How it works</dt><dd>This many requests from this device can run or wait in the queue at the same time. Any more get an error to try again.</dd></div>
+<div><dt>What to choose</dt><dd>Coding agents may send several at once. 4 is usually enough.</dd></div>
+</dl></article>
+</section>
+<section class="group">
+<h2 id="usage">Usage</h2>
+<article class="topic"><h3 id="usage_shared">Used by your devices</h3><dl>
+<div><dt>What it shows</dt><dd>How many tokens each device you invited used, for each model you shared.</dd></div>
+<div><dt>Input and output</dt><dd>Input is what they sent, output is what the model wrote. Coding agents send the whole conversation again with every step, so input is usually much larger.</dd></div>
+<div><dt>Who sees it</dt><dd>You see all your devices. Each device sees only its own numbers. The relay and the authors of Dropcord see none of it.</dd></div>
+<div><dt>When a day starts</dt><dd>A new day starts at midnight UTC.</dd></div>
+</dl></article>
+<article class="topic"><h3 id="usage_used">Used from others</h3><dl>
+<div><dt>What it shows</dt><dd>How many tokens this computer used from people who share their model with you.</dd></div>
+<div><dt>Where it comes from</dt><dd>The computer that runs the model counts the tokens and tells you your part. The numbers update a few seconds after each answer.</dd></div>
+<div><dt>When they are offline</dt><dd>You still see the last numbers you received.</dd></div>
+</dl></article>
+</section>
+  </div>
+</div>
+</main>
+<footer><div class="wrap">
+<nav aria-label="All pages"><a href="/remote-access/">Your own devices</a><a href="/share-with-friends/">Share with friends</a><a href="/coding-agents/">Coding agents</a><a href="/team/">Companies</a><a href="/gpu-server/">GPU server or mini PC</a><a href="/relay-server/">How the relay works</a><a href="/self-hosted-relay/">Your own relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/help/">Help</a></nav>
+<p>Dropcord is a project of localinference.eu. This site uses no cookies. We count visits with Umami, which loads from navstevnost.pikapod.net.</p>
+<p class="mark" aria-hidden="true">Dropcord</p>
+</div></footer>
+</body>
+</html>

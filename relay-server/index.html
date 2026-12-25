@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" class="no-script">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the Dropcord relay server works and what it can see</title>
+<meta name="description" content="What a relay server does, how two computers behind home routers connect, what the relay can and cannot see, what it is built on and which country to choose.">
+<link rel="canonical" href="https://dropcord.localinference.eu/relay-server/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dropcord">
+<meta property="og:url" content="https://dropcord.localinference.eu/relay-server/">
+<meta property="og:title" content="How the Dropcord relay server works and what it can see">
+<meta property="og:description" content="What a relay server does, how two computers behind home routers connect, what the relay can and cannot see, what it is built on and which country to choose.">
+<meta property="og:image" content="https://dropcord.localinference.eu/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dropcord","item":"https://dropcord.localinference.eu/"},{"@type":"ListItem","position":2,"name":"How the relay works","item":"https://dropcord.localinference.eu/relay-server/"}]}]}</script>
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+<meta name="theme-color" content="#175c54">
+<script defer src="https://navstevnost.pikapod.net/script.js" data-website-id="d68b87a9-bf73-49d9-a672-1badc4147e52" data-domains="dropcord.localinference.eu" data-exclude-hash="true"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="wrap top">
+<a class="brand" href="/"><img src="/img/icon.svg" alt="" width="30" height="30">Dropcord</a>
+<nav aria-label="Main"><a href="/#uses">Uses</a><a href="/relay-server/" aria-current="page">Relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/help/">Help</a></nav>
+</header>
+<main id="content">
+<div class="wrap page-top">
+  <h1>What the relay server does</h1>
+  <p class="lead">Two computers behind home routers cannot simply call each other. The relay introduces them, steps aside when they connect directly, and carries sealed data when they cannot.</p>
+</div>
+
+<section class="wrap first">
+  <figure class="diagram">
+    <svg viewBox="0 0 440 330" role="img" aria-labelledby="path-title">
+      <title id="path-title">The laptop and the computer with the model both connect outwards to the relay server. Then they connect to each other directly. If that is not possible, encrypted data goes through the relay.</title>
+      <path class="through" d="M66 200C70 110 110 62 168 58M272 58C330 62 370 110 374 200"/>
+      <path class="edge" d="M130 250C170 278 270 278 310 250"/><path class="core" d="M130 250C170 278 270 278 310 250"/>
+      <g class="node"><rect x="168" y="24" width="104" height="68" rx="10"/><text x="220" y="54">Relay</text><text x="220" y="75">server</text></g>
+      <g class="node"><rect x="2" y="202" width="128" height="72" rx="10"/><text x="66" y="243">Your laptop</text></g>
+      <g class="node"><rect x="310" y="202" width="128" height="72" rx="10"/><text x="374" y="233">Computer</text><text x="374" y="254">with the model</text></g>
+      <text class="label" x="220" y="132">Through the relay, sealed,</text><text class="label" x="220" y="152">when there is no other way</text>
+      <text class="label" x="220" y="312">Direct, whenever it is possible</text>
+    </svg>
+  </figure>
+</section>
+
+<section class="wrap text guide">
+  <h2>Step by step</h2>
+  <ol>
+    <li><h3>Both computers call the relay</h3><p>Each opens an encrypted connection outwards, on the port that ordinary secure websites use. Routers and company networks usually allow it, so nobody has to open a port.</p></li>
+    <li><h3>The relay tells them where they are</h3><p>A computer at home does not know which address the internet sees. The relay tells each one its public address, and the two exchange these addresses.</p></li>
+    <li><h3>They try to reach each other</h3><p>Both send data to the other side at the same moment, and most home routers then let the answers in. This is known as hole punching.</p></li>
+    <li><h3>The data takes the shortest way</h3><p>In the same home or office network it goes from one computer to the other and never reaches the internet. Between two networks it goes directly if step 3 succeeds. Then the relay only stands by. If not, the relay keeps passing the encrypted data along. This can change during a conversation and your apps do not notice.</p></li>
+  </ol>
+  <p>The app always shows which way is in use, and how many milliseconds it takes.</p>
+</section>
+
+<section class="wrap">
+  <h2>What the relay sees</h2>
+  <table class="reads">
+    <tr><th scope="row">It sees</th><td>The IP addresses of both sides, the public keys of the devices, when they are connected and how much data passes.</td></tr>
+    <tr><th scope="row">It cannot see</th><td>Prompts, answers, attached files, the name of the model or your invite link. The two computers encrypt all of it for each other, and the relay has no key.</td></tr>
+    <tr><th scope="row">It could do</th><td>Delay the data or drop it. If it changed anything, the other side would notice and refuse it.</td></tr>
+    <tr><th scope="row">What our server keeps</th><td>Addresses and amounts of data in memory for up to 24 hours, only to apply the limits. It does not write them to disk.</td></tr>
+  </table>
+</section>
+
+<section class="wrap">
+  <h2>What it is built on</h2>
+  <dl class="facts wide">
+    <div><dt>iroh-relay</dt><dd>The server program is <a href="https://github.com/n0-computer/iroh">iroh-relay</a>, open source and written in Rust. We run it unchanged, so what you can run yourself is the same thing we run.</dd></div>
+    <div><dt>QUIC between the computers</dt><dd>The connection itself uses QUIC, the protocol behind HTTP/3, with encryption built in.</dd></div>
+    <div><dt>HTTPS to the relay</dt><dd>On the way to the relay the sealed data travels inside a normal HTTPS connection with a Let&rsquo;s Encrypt certificate. That is a second layer of encryption.</dd></div>
+    <div><dt>A small Linux server</dt><dd>The relay does no computing for the model. Ours takes 12 MB of memory, and only the line and its data allowance set the limits.</dd></div>
+  </dl>
+</section>
+
+<section class="wrap" id="servers">
+  <h2>Servers you can choose, by country</h2>
+  <p class="after">Choose the one closest to where the model is used. Data that goes through a relay travels to it and back out again, so a server on another continent adds a delay to every answer. The app shows the country, the current load and the distance in milliseconds.</p>
+<ul class="servers">
+<li><strong>Germany</strong><span>Test, run by localinference.eu</span><span class="muted">Free, no sign-up</span></li>
+</ul>
+  <p class="after muted">Fair use: after 5 GB in 24 hours from one address, the server slows that address down to 100 kB per second. Chatting still works at that speed. The limits may change as we learn how people use it.</p>
+</section>
+
+<section class="wrap text">
+  <h2>What it costs you</h2>
+  <p>Nothing. We run the first server and we would like to add more countries. The app always says who runs a server before you choose it, and it does not report your choice to anyone.</p>
+  <p>If you would rather depend on nobody, <a href="/self-hosted-relay/">run your own relay</a>. It takes a small server and two files.</p>
+</section>
+<section class="wrap related"><h2>Read next</h2><ul class="uses">
+<li><a href="/self-hosted-relay/">Your own relay</a><p>Run your own relay for Dropcord on a small VPS with Docker. Complete configuration, access token, automatic HTTPS certificate. Free and open source.</p></li>
+<li><a href="/security/">Security</a><p>Who can read your prompts, what the relay server sees, what invited devices can do, and what Dropcord does not protect you from.</p></li>
+<li><a href="/remote-access/">Your own devices</a><p>Use the LLM on your home PC from your laptop, on the sofa or on the road. No port forwarding, no VPN, no public address. Free and encrypted.</p></li>
+</ul></section>
+</main>
+<footer><div class="wrap">
+<nav aria-label="All pages"><a href="/remote-access/">Your own devices</a><a href="/share-with-friends/">Share with friends</a><a href="/coding-agents/">Coding agents</a><a href="/team/">Companies</a><a href="/gpu-server/">GPU server or mini PC</a><a href="/relay-server/">How the relay works</a><a href="/self-hosted-relay/">Your own relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/help/">Help</a></nav>
+<p>Dropcord is a project of localinference.eu. This site uses no cookies. We count visits with Umami, which loads from navstevnost.pikapod.net.</p>
+<p class="mark" aria-hidden="true">Dropcord</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" class="no-script">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share an LLM from a GPU server or mini PC: Dropcord</title>
+<meta name="description" content="Give friends or colleagues access to the LLM on your mini PC, workstation or GPU server. No open ports, limits for each device, free and encrypted.">
+<link rel="canonical" href="https://dropcord.localinference.eu/gpu-server/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dropcord">
+<meta property="og:url" content="https://dropcord.localinference.eu/gpu-server/">
+<meta property="og:title" content="Share an LLM from a GPU server or mini PC: Dropcord">
+<meta property="og:description" content="Give friends or colleagues access to the LLM on your mini PC, workstation or GPU server. No open ports, limits for each device, free and encrypted.">
+<meta property="og:image" content="https://dropcord.localinference.eu/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dropcord","item":"https://dropcord.localinference.eu/"},{"@type":"ListItem","position":2,"name":"GPU server or mini PC","item":"https://dropcord.localinference.eu/gpu-server/"}]}]}</script>
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+<meta name="theme-color" content="#175c54">
+<script defer src="https://navstevnost.pikapod.net/script.js" data-website-id="d68b87a9-bf73-49d9-a672-1badc4147e52" data-domains="dropcord.localinference.eu" data-exclude-hash="true"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="wrap top">
+<a class="brand" href="/"><img src="/img/icon.svg" alt="" width="30" height="30">Dropcord</a>
+<nav aria-label="Main"><a href="/#uses">Uses</a><a href="/relay-server/">Relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/help/">Help</a></nav>
+</header>
+<main id="content">
+<div class="wrap hero">
+  <div>
+    <h1>Share the model on your mini PC or GPU server</h1>
+    <p class="lead">The model does not have to run on the computer you work at. A quiet mini PC on a shelf or a server in the office can compute for everyone you invite.</p>
+    <p class="state">Free. In development, Windows first. There is no public download yet.</p>
+  </div>
+  <figure class="shot"><svg class="cord drop" viewBox="0 0 400 110" aria-hidden="true"><path class="edge" d="M2400 30C1500 -40 1000 120 640 30C420 -20 200 -20 200 66"/><path class="core" d="M2400 30C1500 -40 1000 120 640 30C420 -20 200 -20 200 66"/><path class="light" pathLength="300" d="M2400 30C1500 -40 1000 120 640 30C420 -20 200 -20 200 66"/><rect class="body" x="184" y="62" width="32" height="38" rx="8"/><path class="grip" d="M191 74h18M191 81h18M191 88h18"/><rect class="plate" x="170" y="98" width="60" height="13" rx="4"/></svg><picture><source srcset="/img/share-dark.webp" media="(prefers-color-scheme: dark)"><img src="/img/share-light.webp" width="940" height="1010" alt="Dropcord window: the model is available and two invited devices are connected."></picture></figure>
+</div>
+
+<section class="wrap">
+  <h2>Which computer should run the model</h2>
+  <dl class="facts wide">
+    <div><dt>The desktop you already have</dt><dd>Costs nothing extra. You share its graphics card with your own work and games, so pause sharing when you need it for yourself.</dd></div>
+    <div><dt>A mini PC with a strong GPU</dt><dd>Small, quiet and always on. Machines with a lot of shared memory can load larger models than most graphics cards.</dd></div>
+    <div><dt>A workstation or server at work</dt><dd>The best choice for colleagues. It runs all day, and the prompts stay on a computer that belongs to the company.</dd></div>
+    <div><dt>A rented GPU server</dt><dd>No hardware to buy, but you pay for the time, and the hosting company runs the computer that reads the prompts.</dd></div>
+  </dl>
+</section>
+
+<section class="wrap text">
+  <h2>Two ways to connect it</h2>
+  <dl class="qa">
+    <div><dt>Dropcord on the same computer</dt><dd>The simplest way if the mini PC or server runs Windows. Install Dropcord there and invite devices. The engine stays closed even inside your own network.</dd></div>
+    <div><dt>Dropcord on a computer next to it</dt><dd>If the model runs on a Linux machine, use Dropcord on a Windows computer in the same network and enter the address of the engine, for example <code>192.168.1.20:8000</code>. That computer has to stay on too. The engine has to accept connections from your network, and this short part of the way is not encrypted, so do it only in a network you trust.</dd></div>
+  </dl>
+</section>
+
+<section class="wrap split">
+  <div>
+    <h2>Let your AI agent run it</h2>
+    <p class="after">A server often has no screen, and you may prefer not to learn another set of commands. Dropcord also works entirely from the command line, and it brings its own instructions for AI agents such as OpenCode, Claude Code or Codex.</p>
+    <dl class="facts">
+      <div><dt>It knows what is wrong</dt><dd>One command says whether sharing works. For every problem it adds what to do.</dd></div>
+      <div><dt>Links that wait for people</dt><dd>The agent creates a link for each colleague, valid for minutes or up to 30 days, with limits if you want them.</dd></div>
+      <div><dt>Answers a program can read</dt><dd>Add <code>--json</code> and the agent gets exact data instead of guessing from text.</dd></div>
+    </dl>
+  </div>
+  <div class="talk">
+    <p class="ask">Run <code>dropcord guide</code>, share the model on this server and create links for Anna and Tom. They need a week to get to it.</p>
+<pre><code>dropcord status --json
+dropcord setup --relay test --json
+dropcord serve
+dropcord pair "Anna" --valid-for 7d --json
+dropcord pair "Tom" --valid-for 7d --json</code></pre>
+    <p class="muted">An invite link gives access to the model, and the agent sees the links it creates. Each one stops working once it is used.</p>
+  </div>
+</section>
+
+<section class="wrap text">
+  <h2>Why not give people the address of the engine</h2>
+  <p>Inside one office that can be enough. It stops being enough when someone works from home, when one person uses up the whole GPU, or when somebody leaves. With Dropcord each device has its own access, its own limits and its own token count, and the engine is never open to the internet.</p>
+</section>
+
+<section class="wrap text">
+  <h2>What is still coming for servers</h2>
+  <ul class="plain">
+    <li><strong>Dropcord for Linux.</strong> Most GPU servers run Linux, so this comes first.</li>
+    <li><strong>Running as a service.</strong> Today somebody has to be signed in to Windows. It should start with the computer.</li>
+    <li><strong>Several computers behind one link,</strong> so that another one takes over when the first is busy or off.</li>
+  </ul>
+</section>
+<section class="wrap related"><h2>Read next</h2><ul class="uses">
+<li><a href="/team/">Companies</a><p>Share one local LLM with colleagues, in the office and at home. Limits and token counts per device, your own relay server, no cloud AI. Free.</p></li>
+<li><a href="/self-hosted-relay/">Your own relay</a><p>Run your own relay for Dropcord on a small VPS with Docker. Complete configuration, access token, automatic HTTPS certificate. Free and open source.</p></li>
+<li><a href="/coding-agents/">Coding agents</a><p>Point OpenCode or any OpenAI-compatible app on your laptop at the LLM on your desktop. One click for OpenCode, a local base URL for the rest.</p></li>
+</ul></section>
+</main>
+<footer><div class="wrap">
+<nav aria-label="All pages"><a href="/remote-access/">Your own devices</a><a href="/share-with-friends/">Share with friends</a><a href="/coding-agents/">Coding agents</a><a href="/team/">Companies</a><a href="/gpu-server/">GPU server or mini PC</a><a href="/relay-server/">How the relay works</a><a href="/self-hosted-relay/">Your own relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/help/">Help</a></nav>
+<p>Dropcord is a project of localinference.eu. This site uses no cookies. We count visits with Umami, which loads from navstevnost.pikapod.net.</p>
+<p class="mark" aria-hidden="true">Dropcord</p>
+</div></footer>
+</body>
+</html>
