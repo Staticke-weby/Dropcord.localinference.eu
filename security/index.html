@@ -38,17 +38,18 @@
     <tr><th scope="row">The computer that runs the model</th><td>Everything you send to it. It has to, or it could not answer. Connect only to people you trust.</td></tr>
     <tr><th scope="row">The relay server</th><td>The IP addresses of both sides, when they connect and how much they send. Never the content.</td></tr>
     <tr><th scope="row">Other people you invite</th><td>Only their own requests and their own usage.</td></tr>
-    <tr><th scope="row">The authors of Dropcord</th><td>Nothing from your conversations or your usage. We run the relay offered in the app, so for that one the row about the relay applies to us.</td></tr>
+    <tr><th scope="row">The authors of Dropcord</th><td>Nothing from your conversations or your usage. For a relay that we run ourselves, the row about the relay applies to us. The app always says who runs which. The app also asks our website for the number of the newest version when it starts and once a day, which shows the website your IP address and nothing else, and you can <a href="/docs/network/#new-versions">turn that off</a>.</td></tr>
   </table>
 </section>
 
 <section class="wrap">
   <h2>What protects you</h2>
   <dl class="facts wide">
-    <div><dt>End-to-end encryption</dt><dd>The two computers verify each other by their keys and encrypt everything between them. It is built on <a href="https://github.com/n0-computer/iroh">iroh</a>, an open source library that uses the QUIC protocol. The relay forwards data it cannot read or change.</dd></div>
+    <div><dt>End-to-end encryption</dt><dd>The two computers verify each other by their keys and encrypt everything between them. It is built on <a target="_blank" rel="noopener" href="https://github.com/n0-computer/iroh">iroh</a>, an open source library that uses the QUIC protocol. The relay forwards data it cannot read or change.</dd></div>
     <div><dt>No open ports</dt><dd>Your engine stays closed to the internet. Both sides connect outwards.</dd></div>
-    <div><dt>Links that expire</dt><dd>An invite works once and only for the time you choose, from minutes to 30 days. You can cancel it. After that the access belongs to the key of that one device.</dd></div>
-    <div><dt>A narrow door</dt><dd>Invited devices reach only the model requests. Managing models, settings of the engine and files are out of reach. Links to images or remote tools inside a request are refused, so nobody can use your engine to look around your network.</dd></div>
+    <div><dt>Links that expire</dt><dd>An invite works once and only for the time you choose, from minutes to 30 days. You can cancel it. After that the access belongs to the key of that one device. The exception is <a href="/sandbox/">an agent sandbox</a>, where the link keeps working until you remove the device.</dd></div>
+    <div><dt>A narrow door</dt><dd>Invited devices reach only the model requests. Managing models, settings of the engine and files are out of reach. Links to images and remote tools inside a request are refused, so nobody can use your engine to look around your network.</dd></div>
+    <div><dt>Your other keys stay home</dt><dd>Apps sometimes send a key for another service along with a request. Dropcord removes it before anything leaves your computer.</dd></div>
     <div><dt>Limits</dt><dd>Every device can have its own limit on tokens and requests.</dd></div>
     <div><dt>Instant removal</dt><dd>Remove a device and its access ends at once, even in the middle of an answer.</dd></div>
   </dl>
@@ -58,6 +59,7 @@
   <h2>What it does not protect</h2>
   <ul class="plain">
     <li><strong>Your prompts from the person who runs the model.</strong> Dropcord does not save them, but the owner of that computer could.</li>
+    <li><strong>Your computer from a bad answer.</strong> A coding agent opens files and runs commands the model asks for. Whoever runs the model controls what it asks for, so connect an agent only to people you trust and let it ask you before it runs anything.</li>
     <li><strong>Your IP address in a direct connection.</strong> The other side can see it. The Hide my IP address setting sends everything through the relay.</li>
     <li><strong>A computer that is already compromised.</strong> The keys are stored in files on your computer, not in a hardware vault.</li>
     <li><strong>The local address from other programs.</strong> Anything running on your laptop can use the shared model too. Web pages cannot, those are blocked.</li>
@@ -67,7 +69,7 @@
 
 <section class="wrap text">
   <h2>Why not just open the port?</h2>
-  <p>Many engines ask for no password. The local API of Ollama, for example, <a href="https://docs.ollama.com/api/authentication">needs no authentication</a>. Behind a forwarded port or a public tunnel without a login, anyone who finds the address can use your GPU and sometimes manage your models. <a href="/compare/">Compare the other options</a>.</p>
+  <p>Many engines ask for no password. The local API of Ollama, for example, <a target="_blank" rel="noopener" href="https://docs.ollama.com/api/authentication">needs no authentication</a>. Behind a forwarded port or a public tunnel without a login, anyone who finds the address can use your GPU and sometimes manage your models. <a href="/compare/">Compare the other options</a>.</p>
 </section>
 <section class="wrap related"><h2>Read next</h2><ul class="uses">
 <li><a href="/relay-server/">How the relay works</a><p>What a relay server does, how two computers behind home routers connect, what the relay can and cannot see, what it is built on and which country to choose.</p></li>
@@ -76,8 +78,8 @@
 </ul></section>
 </main>
 <footer><div class="wrap">
-<nav aria-label="All pages"><a href="/remote-access/">Your own devices</a><a href="/share-with-friends/">Share with friends</a><a href="/coding-agents/">Coding agents</a><a href="/team/">Companies</a><a href="/gpu-server/">GPU server or mini PC</a><a href="/relay-server/">How the relay works</a><a href="/self-hosted-relay/">Your own relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/help/">Help</a></nav>
-<p>Dropcord is a project of localinference.eu. This site uses no cookies. We count visits with Umami, which loads from navstevnost.pikapod.net.</p>
+<nav aria-label="All pages"><a href="/remote-access/">Your own devices</a><a href="/share-with-friends/">Share with friends</a><a href="/coding-agents/">Coding agents</a><a href="/sandbox/">Agent sandboxes</a><a href="/team/">Companies</a><a href="/gpu-server/">GPU server or mini PC</a><a href="/relay-server/">How the relay works</a><a href="/self-hosted-relay/">Your own relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/relay-hosting/">Recommended services</a><a href="/become-a-partner/">Become a partner</a><a href="/help/">Help</a><a href="/docs/">Documentation</a></nav>
+<p>Dropcord is a project of localinference.eu. This site uses no cookies.</p>
 <p class="mark" aria-hidden="true">Dropcord</p>
 </div></footer>
 </body>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" class="no-script">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dropcord command line reference</title>
+<meta name="description" content="All commands and options of the Dropcord command line: setup, serve, pair, devices, connect, configure, sandbox, status and usage.">
+<link rel="canonical" href="https://dropcord.localinference.eu/docs/commands/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dropcord">
+<meta property="og:url" content="https://dropcord.localinference.eu/docs/commands/">
+<meta property="og:title" content="Dropcord command line reference">
+<meta property="og:description" content="All commands and options of the Dropcord command line: setup, serve, pair, devices, connect, configure, sandbox, status and usage.">
+<meta property="og:image" content="https://dropcord.localinference.eu/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dropcord","item":"https://dropcord.localinference.eu/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://dropcord.localinference.eu/docs/"},{"@type":"ListItem","position":3,"name":"Commands","item":"https://dropcord.localinference.eu/docs/commands/"}]}]}</script>
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+<meta name="theme-color" content="#175c54">
+<script defer src="https://navstevnost.pikapod.net/script.js" data-website-id="d68b87a9-bf73-49d9-a672-1badc4147e52" data-domains="dropcord.localinference.eu" data-exclude-hash="true"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="wrap top">
+<a class="brand" href="/"><img src="/img/icon.svg" alt="" width="30" height="30">Dropcord</a>
+<nav aria-label="Main"><a href="/#uses">Uses</a><a href="/relay-server/">Relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/help/" aria-current="page">Help</a></nav>
+</header>
+<main id="content">
+<div class="wrap page-top compact"><h1>Commands</h1></div>
+<div class="wrap help"><nav class="toc" aria-label="Documentation"><ul><li><a href="/docs/">Documentation</a><ul>
+<li><a href="/docs/models/">Models and names</a></li>
+<li><a href="/docs/apps/">Apps and agents</a></li>
+<li><a href="/docs/providers/">Several providers</a></li>
+<li><a href="/docs/sharing/">Sharing, invites and limits</a></li>
+<li><a href="/docs/network/">Network</a></li>
+<li><a href="/docs/api/">API</a></li>
+<li><a href="/docs/errors/">Error messages</a></li>
+<li><a href="/docs/files/">Files, backup and removal</a></li>
+<li><a href="/docs/commands/" aria-current="page">Commands</a><ul>
+<li><a href="#for-every-command">For every command</a></li>
+<li><a href="#sharing-a-model">Sharing a model</a></li>
+<li><a href="#using-a-shared-model">Using a shared model</a></li>
+<li><a href="#both-sides">Both sides</a></li>
+</ul></li>
+</ul></li><li><a href="/help/">Help, step by step</a></li></ul></nav>
+<article class="manual">
+<p>Everything the window does also works on the command line, and both share the same settings. AI agents should start with <code>dropcord guide</code>.</p>
+<h2 id="for-every-command">For every command</h2>
+<table class="table"><thead><tr><th scope="col">Option</th><th scope="col">Meaning</th></tr></thead>
+<tbody><tr><th scope="row"><code class="whole">--json</code></th><td data-label="Meaning">print one JSON object, for scripts and agents. Not for <code class="whole">serve</code> and <code class="whole">connect</code></td></tr>
+<tr><th scope="row"><code>--data-dir &lt;folder&gt;</code></th><td data-label="Meaning">use other <a href="/docs/files/">settings</a>, also <code class="whole">DROPCORD_DATA_DIR</code></td></tr>
+<tr><th scope="row"><code class="whole">--help</code></th><td data-label="Meaning">describe the command</td></tr></tbody></table>
+<p>A command that succeeds ends with code 0, a failure with 1 and a wrong option with 2. With <code class="whole">--json</code>, a failure prints <code>{&quot;error&quot;: &quot;…&quot;}</code> to the standard error output. If the result contains <code class="whole">warnings</code>, read them.</p>
+<p>Pass secrets in variables, because other users of the computer can see the command line: <code class="whole">RELAY_TOKEN</code>, <code class="whole">ENGINE_API_KEY</code>, <code class="whole">DROPCORD_LINK</code>.</p>
+<h3 id="rarely-needed">Rarely needed</h3>
+<table class="table"><thead><tr><th scope="col">Option</th><th scope="col">For</th><th scope="col">Meaning</th></tr></thead>
+<tbody><tr><th scope="row"><code class="whole">--relay-token</code>, <code class="whole">--engine-key</code></th><td data-label="For"><code class="whole">setup</code></td><td data-label="Meaning">the same as <code class="whole">RELAY_TOKEN</code> and <code class="whole">ENGINE_API_KEY</code>, but visible to other users of the computer</td></tr>
+<tr><th scope="row"><code>--bind &lt;ip:port&gt;</code></th><td data-label="For"><code class="whole">serve</code>, <code class="whole">connect</code>, <code class="whole">sandbox</code></td><td data-label="Meaning">local UDP address for direct connections, all by default</td></tr>
+<tr><th scope="row"><code>--relay-ca &lt;file&gt;</code></th><td data-label="For"><code class="whole">serve</code>, <code class="whole">connect</code>, <code class="whole">sandbox</code></td><td data-label="Meaning">certificate authority of a relay for testing</td></tr></tbody></table>
+<h2 id="sharing-a-model">Sharing a model</h2>
+<h3 id="dropcord-setup">dropcord setup</h3>
+<p>Saves the settings and prints them. It changes only what you enter.</p>
+<table class="table"><thead><tr><th scope="col">Option</th><th scope="col">Meaning</th></tr></thead>
+<tbody><tr><th scope="row"><code>--relay &lt;id or address&gt;</code></th><td data-label="Meaning">a server from <code>dropcord relays</code>, or the <code class="whole">https://</code> address of your own</td></tr>
+<tr><th scope="row"><code>--relay-name &lt;name&gt;</code></th><td data-label="Meaning">name of your own relay shown to invited people</td></tr>
+<tr><th scope="row"><code>--relay-only true</code></th><td data-label="Meaning"><a href="/docs/network/#direct-or-through-the-relay">hide your IP address</a></td></tr>
+<tr><th scope="row"><code>--engine &lt;ip:port&gt;</code></th><td data-label="Meaning">address of the engine, found automatically the first time</td></tr>
+<tr><th scope="row"><code>--model &lt;name&gt;</code></th><td data-label="Meaning">model to share if the engine does not report it, an empty value clears it</td></tr>
+<tr><th scope="row"><code>--parallel &lt;number&gt;</code></th><td data-label="Meaning">requests the engine handles at once, 4 by default</td></tr>
+<tr><th scope="row"><code>--share-on-battery true</code></th><td data-label="Meaning">share on battery too</td></tr>
+<tr><th scope="row"><code>--share-hours &lt;from-to&gt;</code></th><td data-label="Meaning">share only at <a href="/docs/sharing/#share-only-at-certain-times">this time of day</a>, for example <code class="whole">18:00-08:00</code>, an empty value means all day</td></tr>
+<tr><th scope="row"><code>--share-days &lt;days&gt;</code></th><td data-label="Meaning">share only on these days, for example <code class="whole">mon,tue</code>, an empty value means every day</td></tr>
+<tr><th scope="row"><code>--name &lt;name&gt;</code></th><td data-label="Meaning">name of this computer shown to others</td></tr></tbody></table>
+<p><code class="whole">--model</code>, <code class="whole">--share-on-battery</code>, <code class="whole">--share-hours</code> and <code class="whole">--share-days</code> apply right away, the rest after a restart of <code class="whole">serve</code>. The variables <code class="whole">RELAY_TOKEN</code> and <code class="whole">ENGINE_API_KEY</code> set the token of a private relay and the key of the engine.</p>
+<h3 id="dropcord-serve">dropcord serve</h3>
+<p>Shares until you stop it. If the Dropcord window is running, it shares by itself and you do not need this command. On Linux, run it as a service with the file <code class="whole">dropcord.service</code> from the download:</p>
+<pre><code>mkdir -p ~/.local/bin ~/.config/systemd/user
+cp dropcord ~/.local/bin/ &amp;&amp; cp dropcord.service ~/.config/systemd/user/
+systemctl --user daemon-reload &amp;&amp; systemctl --user enable --now dropcord
+loginctl enable-linger</code></pre>
+<p>The last line keeps it running when nobody is signed in. The output is in <code>journalctl --user -u dropcord</code>.</p>
+<h3 id="dropcord-status">dropcord status</h3>
+<p>Says whether sharing works. If not, it lists the problems and what to do. In <code class="whole">--json</code>, <code class="whole">ready</code> is <code class="whole">true</code> when everything works. <code class="whole">update</code> is <code class="whole">null</code>, or it describes <a href="#dropcord-updates">a newer version</a>. It does not change <code class="whole">ready</code>.</p>
+<p>It also shows every provider you use: its address, whether the window or <code>dropcord connect</code> serves it, the model offered right now and your <a href="/docs/sharing/#limits-of-a-device">limits</a>. In <code class="whole">--json</code> they are in <code class="whole">providers</code>. The command only looks, it does not connect anything.</p>
+<p>On a computer that only uses models of others, <code class="whole">ready</code> is <code class="whole">true</code> when at least one of them can be used. On a computer that shares, <code class="whole">ready</code> speaks only about sharing.</p>
+<h3 id="dropcord-relays">dropcord relays</h3>
+<p>Lists the relay servers you can choose from, with their countries, and the address of <a href="/relay-hosting/">recommended services for your own relay</a>.</p>
+<h3 id="dropcord-pair">dropcord pair</h3>
+<p><code>dropcord pair &quot;Anna's laptop&quot;</code> creates an invite link for one device.</p>
+<table class="table"><thead><tr><th scope="col">Option</th><th scope="col">Meaning</th></tr></thead>
+<tbody><tr><th scope="row"><code>--valid-for &lt;time&gt;</code></th><td data-label="Meaning"><code class="whole">30m</code>, <code class="whole">24h</code> or <code class="whole">7d</code>, 1 day by default, at most <code class="whole">30d</code></td></tr>
+<tr><th scope="row"><code>--tokens-per-day &lt;number&gt;</code></th><td data-label="Meaning">input and output together, since midnight UTC</td></tr>
+<tr><th scope="row"><code>--requests-per-minute &lt;number&gt;</code></th><td data-label="Meaning">requests in 60 seconds</td></tr>
+<tr><th scope="row"><code>--max-output-tokens &lt;number&gt;</code></th><td data-label="Meaning">longest answer</td></tr>
+<tr><th scope="row"><code>--max-concurrent &lt;number&gt;</code></th><td data-label="Meaning">requests at once, 4 by default</td></tr>
+<tr><th scope="row"><code>--model &lt;name&gt;</code></th><td data-label="Meaning"><a href="/docs/models/#exact-names">exact names</a>, can be repeated, <code class="whole">auto</code> by default</td></tr>
+<tr><th scope="row"><code class="whole">--all-models</code></th><td data-label="Meaning">every model you have loaded</td></tr></tbody></table>
+<p>For the first three limits, 0 means no limit.</p>
+<h3 id="dropcord-devices">dropcord devices</h3>
+<table class="table"><thead><tr><th scope="col">Command</th><th scope="col">Meaning</th></tr></thead>
+<tbody><tr><th scope="row"><code>dropcord devices</code></th><td data-label="Meaning">list devices, limits, today's use, unused links and links that expired in the last 7 days</td></tr>
+<tr><th scope="row"><code>dropcord devices set &lt;name&gt;</code></th><td data-label="Meaning">change models and limits, with the same options as <code class="whole">pair</code></td></tr>
+<tr><th scope="row"><code>dropcord devices pause &lt;name&gt;</code></th><td data-label="Meaning">stop one device, it stays paired</td></tr>
+<tr><th scope="row"><code>dropcord devices resume &lt;name&gt;</code></th><td data-label="Meaning">let it continue</td></tr>
+<tr><th scope="row"><code>dropcord devices remove &lt;name&gt;</code></th><td data-label="Meaning">remove the device or cancel its unused link</td></tr></tbody></table>
+<p>Changes apply within a second.</p>
+<h3 id="dropcord-pause-and-resume">dropcord pause and resume</h3>
+<p><code>dropcord pause</code> stops sharing for everyone until <code>dropcord resume</code>. <code>dropcord pause --minutes 60</code> ends by itself.</p>
+<h2 id="using-a-shared-model">Using a shared model</h2>
+<h3 id="dropcord-connect">dropcord connect</h3>
+<p><code>dropcord connect &quot;&lt;link&gt;&quot;</code> pairs with a provider and stays connected until you stop it. Next time run it without the link. If you have several providers, add the name, or set the order with <a href="#dropcord-backup"><code>dropcord backup</code></a> and connect to all of them at once. If the Dropcord window is running, it connects by itself.</p>
+<table class="table"><thead><tr><th scope="col">Option</th><th scope="col">Meaning</th></tr></thead>
+<tbody><tr><th scope="row"><code>--name &lt;name&gt;</code></th><td data-label="Meaning">save the provider under your own name</td></tr>
+<tr><th scope="row"><code>--listen &lt;ip:port&gt;</code></th><td data-label="Meaning">address for your apps, only on this computer</td></tr>
+<tr><th scope="row"><code class="whole">--relay-only</code></th><td data-label="Meaning">never connect directly</td></tr></tbody></table>
+<p><code class="whole">--listen</code> and <code class="whole">--relay-only</code> are saved when pairing. Without a link they apply to that run only.</p>
+<h3 id="dropcord-hosts">dropcord hosts</h3>
+<p>Lists the providers you use, the address of each, the backup order and, while it is connected, the limits they gave you and what you used today. <code>dropcord hosts --remove &lt;name&gt;</code> forgets one. If an agent still points to it, the command tells you how to disconnect it.</p>
+<h3 id="dropcord-backup">dropcord backup</h3>
+<p>Sets up <a href="/docs/providers/#automatic-switching">automatic switching</a>.</p>
+<table class="table"><thead><tr><th scope="col">Command</th><th scope="col">Meaning</th></tr></thead>
+<tbody><tr><th scope="row"><code>dropcord backup</code></th><td data-label="Meaning">show the order and the common address</td></tr>
+<tr><th scope="row"><code>dropcord backup &quot;Office&quot; &quot;Home&quot;</code></th><td data-label="Meaning">requests go to Office, and to Home when Office cannot answer. At least two names</td></tr>
+<tr><th scope="row"><code>dropcord backup --off</code></th><td data-label="Meaning">turn it off, connected agents stay with the first provider</td></tr></tbody></table>
+<p>If <code>dropcord connect</code> is running, start it again after a change. The window takes the change over by itself.</p>
+<h3 id="dropcord-configure-and-unconfigure">dropcord configure and unconfigure</h3>
+<p><code>dropcord configure opencode</code>, <code class="whole">codex</code> or <code class="whole">claude</code> <a href="/docs/apps/">connects an agent</a>. If you have several providers, add the name: <code>dropcord configure codex tom</code>. Without it, the agent gets the common address from <code>dropcord backup</code>, if you set one. <code>dropcord unconfigure codex</code> undoes it. The context length is filled in within a few seconds while <code>dropcord connect</code> or the window is running. The agent has to be started at least once before, so that its settings folder exists.</p>
+<h3 id="dropcord-sandbox">dropcord sandbox</h3>
+<p>For a container, cloud sandbox or CI job. It connects, waits for the model, runs your command and ends with the same code. It saves no keys.</p>
+<pre><code>dropcord sandbox --app opencode -- opencode run -m dropcord/auto &quot;&lt;task&gt;&quot;</code></pre>
+<table class="table"><thead><tr><th scope="col">Option</th><th scope="col">Meaning</th></tr></thead>
+<tbody><tr><th scope="row"><code class="whole">DROPCORD_LINK</code></th><td data-label="Meaning">variable with the invite link</td></tr>
+<tr><th scope="row"><code>--app &lt;app&gt;</code></th><td data-label="Meaning">connect <code class="whole">opencode</code>, <code class="whole">codex</code> or <code class="whole">claude</code>, can be repeated</td></tr>
+<tr><th scope="row"><code>--wait &lt;seconds&gt;</code></th><td data-label="Meaning">how long to wait for the model, 60 by default</td></tr>
+<tr><th scope="row"><code>--listen &lt;ip:port&gt;</code></th><td data-label="Meaning">local address, <code class="whole">127.0.0.1:11435</code> by default</td></tr></tbody></table>
+<p>The command gets <code class="whole">OPENAI_BASE_URL</code> and <code class="whole">OPENAI_API_KEY</code>, but not the link. Without a command, Dropcord stays connected. Use one link for one running sandbox. More on <a href="/sandbox/">sandboxes</a>.</p>
+<h2 id="both-sides">Both sides</h2>
+<h3 id="dropcord-usage">dropcord usage</h3>
+<p>Shows requests, input and output tokens by model and device or provider. <code>--days 7</code> limits it to a week, the default is 30 and the history has 90 days.</p>
+<h3 id="dropcord-updates">dropcord updates</h3>
+<p>Says whether there is a newer version than yours. Nothing is downloaded or installed.</p>
+<table class="table"><thead><tr><th scope="col">Option</th><th scope="col">Meaning</th></tr></thead>
+<tbody><tr><th scope="row"><code>--check false</code></th><td data-label="Meaning">never <a href="/docs/network/#new-versions">ask our website</a>, also in the window</td></tr>
+<tr><th scope="row"><code>--check true</code></th><td data-label="Meaning">ask again, this is the default</td></tr></tbody></table>
+<p><code>dropcord serve</code> prints the same line after it starts and then once a day. In <code class="whole">--json</code>, <code class="whole">update</code> has the <code class="whole">version</code>, the address of the <code class="whole">notes</code> that say what is new, and <code class="whole">safety</code>, which is <code class="whole">true</code> when the new version fixes a security problem in yours.</p>
+<h3 id="dropcord-guide">dropcord guide</h3>
+<p>Prints instructions for an AI agent that sets up sharing or connects apps. It works without the internet.</p>
+
+</article></div>
+</main>
+<footer><div class="wrap">
+<nav aria-label="All pages"><a href="/remote-access/">Your own devices</a><a href="/share-with-friends/">Share with friends</a><a href="/coding-agents/">Coding agents</a><a href="/sandbox/">Agent sandboxes</a><a href="/team/">Companies</a><a href="/gpu-server/">GPU server or mini PC</a><a href="/relay-server/">How the relay works</a><a href="/self-hosted-relay/">Your own relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/relay-hosting/">Recommended services</a><a href="/become-a-partner/">Become a partner</a><a href="/help/">Help</a><a href="/docs/">Documentation</a></nav>
+<p>Dropcord is a project of localinference.eu. This site uses no cookies.</p>
+<p class="mark" aria-hidden="true">Dropcord</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" class="no-script">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dropcord error messages and what to do</title>
+<meta name="description" content="Every Dropcord error with its status code, meaning and solution: provider_unreachable, model_not_loaded, rate_limit_exceeded and others.">
+<link rel="canonical" href="https://dropcord.localinference.eu/docs/errors/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dropcord">
+<meta property="og:url" content="https://dropcord.localinference.eu/docs/errors/">
+<meta property="og:title" content="Dropcord error messages and what to do">
+<meta property="og:description" content="Every Dropcord error with its status code, meaning and solution: provider_unreachable, model_not_loaded, rate_limit_exceeded and others.">
+<meta property="og:image" content="https://dropcord.localinference.eu/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dropcord","item":"https://dropcord.localinference.eu/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://dropcord.localinference.eu/docs/"},{"@type":"ListItem","position":3,"name":"Error messages","item":"https://dropcord.localinference.eu/docs/errors/"}]}]}</script>
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+<meta name="theme-color" content="#175c54">
+<script defer src="https://navstevnost.pikapod.net/script.js" data-website-id="d68b87a9-bf73-49d9-a672-1badc4147e52" data-domains="dropcord.localinference.eu" data-exclude-hash="true"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="wrap top">
+<a class="brand" href="/"><img src="/img/icon.svg" alt="" width="30" height="30">Dropcord</a>
+<nav aria-label="Main"><a href="/#uses">Uses</a><a href="/relay-server/">Relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/help/" aria-current="page">Help</a></nav>
+</header>
+<main id="content">
+<div class="wrap page-top compact"><h1>Error messages</h1></div>
+<div class="wrap help"><nav class="toc" aria-label="Documentation"><ul><li><a href="/docs/">Documentation</a><ul>
+<li><a href="/docs/models/">Models and names</a></li>
+<li><a href="/docs/apps/">Apps and agents</a></li>
+<li><a href="/docs/providers/">Several providers</a></li>
+<li><a href="/docs/sharing/">Sharing, invites and limits</a></li>
+<li><a href="/docs/network/">Network</a></li>
+<li><a href="/docs/api/">API</a></li>
+<li><a href="/docs/errors/" aria-current="page">Error messages</a><ul>
+<li><a href="#errors-in-your-app">Errors in your app</a></li>
+<li><a href="#when-you-use-an-invite-link">When you use an invite link</a></li>
+<li><a href="#when-you-share">When you share</a></li>
+<li><a href="#when-you-use-a-shared-model">When you use a shared model</a></li>
+<li><a href="#when-you-connect-an-agent">When you connect an agent</a></li>
+</ul></li>
+<li><a href="/docs/files/">Files, backup and removal</a></li>
+<li><a href="/docs/commands/">Commands</a></li>
+</ul></li><li><a href="/help/">Help, step by step</a></li></ul></nav>
+<article class="manual">
+<h2 id="errors-in-your-app">Errors in your app</h2>
+<p>Errors have the same shape as those from OpenAI and Anthropic, so apps can show them. <code class="whole">Retry-After</code> says in how many seconds it makes sense to try again.</p>
+<table class="table"><thead><tr><th scope="col">Status</th><th scope="col">Code</th><th scope="col">Message</th><th scope="col">What to do</th></tr></thead>
+<tbody><tr><th scope="row">400</th><td data-label="Code"><code class="whole">invalid_request</code></td><td data-label="Message">the field model is missing</td><td data-label="What to do">set the model to <code class="whole">auto</code></td></tr>
+<tr><th scope="row">400</th><td data-label="Code"><code class="whole">invalid_request</code></td><td data-label="Message">links to files are not allowed, send the content directly as data:</td><td data-label="What to do">attach the image itself, not its address</td></tr>
+<tr><th scope="row">400</th><td data-label="Code"><code class="whole">invalid_request</code></td><td data-label="Message">remote MCP servers are not allowed</td><td data-label="What to do">configure the MCP server in your agent, not in the request</td></tr>
+<tr><th scope="row">400</th><td data-label="Code"><code class="whole">invalid_request</code></td><td data-label="Message">a request can contain only one prompt</td><td data-label="What to do">send the prompts one by one</td></tr>
+<tr><th scope="row">403</th><td data-label="Code"><code class="whole">browser_refused</code></td><td data-label="Message">requests from web pages are not allowed</td><td data-label="What to do">use a desktop app, or a web app whose server part sends the requests. The address has to be <code class="whole">127.0.0.1</code> or <code class="whole">localhost</code>, another name is refused too</td></tr>
+<tr><th scope="row">403</th><td data-label="Code"><code class="whole">device_not_allowed</code></td><td data-label="Message">this device is not allowed</td><td data-label="What to do">the provider removed your access, ask for a new link</td></tr>
+<tr><th scope="row">403</th><td data-label="Code"><code class="whole">device_paused</code></td><td data-label="Message">the provider paused access for this device</td><td data-label="What to do">ask the provider</td></tr>
+<tr><th scope="row">404</th><td data-label="Code"><code class="whole">model_not_found</code></td><td data-label="Message">the model … is not offered, see /v1/models for the list</td><td data-label="What to do">set the model to <code class="whole">auto</code>, or ask the provider to share that name</td></tr>
+<tr><th scope="row">404</th><td data-label="Code"><code class="whole">not_found</code></td><td data-label="Message">… is not available</td><td data-label="What to do">the app uses a <a href="/docs/api/#supported-paths">path that Dropcord does not pass on</a>, check whether the Base URL contains <code class="whole">/v1</code> exactly once</td></tr>
+<tr><th scope="row">408</th><td data-label="Code"><code class="whole">request_timeout</code></td><td data-label="Message">the request body did not arrive in time</td><td data-label="What to do">send it again</td></tr>
+<tr><th scope="row">413</th><td data-label="Code"><code class="whole">body_too_large</code></td><td data-label="Message">the request is larger than 32 MB</td><td data-label="What to do">send fewer or smaller attachments</td></tr>
+<tr><th scope="row">415</th><td data-label="Code"><code class="whole">invalid_request</code></td><td data-label="Message">the body must be uncompressed application/json</td><td data-label="What to do">the app has to send JSON with the header <code>Content-Type: application/json</code></td></tr>
+<tr><th scope="row">429</th><td data-label="Code"><code class="whole">rate_limit_exceeded</code></td><td data-label="Message">the daily token limit is used up</td><td data-label="What to do">wait until midnight UTC, or ask for a higher limit</td></tr>
+<tr><th scope="row">429</th><td data-label="Code"><code class="whole">rate_limit_exceeded</code></td><td data-label="Message">too many requests per minute</td><td data-label="What to do">wait as long as <code class="whole">Retry-After</code> says</td></tr>
+<tr><th scope="row">429</th><td data-label="Code"><code class="whole">rate_limit_exceeded</code></td><td data-label="Message">too many requests at the same time</td><td data-label="What to do">run fewer agents at once, or ask for a higher limit</td></tr>
+<tr><th scope="row">502</th><td data-label="Code"><code class="whole">provider_unreachable</code></td><td data-label="Message">the provider is not connected right now, try again later</td><td data-label="What to do">their computer is off or offline, see <a href="/docs/providers/#when-a-provider-is-not-available">several providers</a></td></tr>
+<tr><th scope="row">502</th><td data-label="Code"><code class="whole">engine_unavailable</code></td><td data-label="Message">the provider's engine is not responding correctly</td><td data-label="What to do">the provider has to start or check the engine</td></tr>
+<tr><th scope="row">503</th><td data-label="Code"><code class="whole">model_not_loaded</code></td><td data-label="Message">the provider has no model loaded right now</td><td data-label="What to do">wait until they load one</td></tr>
+<tr><th scope="row">503</th><td data-label="Code"><code class="whole">model_not_loaded</code></td><td data-label="Message">the provider has not chosen a model to share yet</td><td data-label="What to do">they have to choose the model in Dropcord</td></tr>
+<tr><th scope="row">503</th><td data-label="Code"><code class="whole">model_not_loaded</code></td><td data-label="Message">the provider does not have the model … loaded right now</td><td data-label="What to do">use <code class="whole">auto</code></td></tr>
+<tr><th scope="row">503</th><td data-label="Code"><code class="whole">sharing_paused</code></td><td data-label="Message">the provider paused sharing, try again later</td><td data-label="What to do">they need the model, are on battery or share only at certain times</td></tr>
+<tr><th scope="row">503</th><td data-label="Code"><code class="whole">no_provider_available</code></td><td data-label="Message">no provider can answer right now (…)</td><td data-label="What to do">with <a href="/docs/providers/#automatic-switching">automatic switching</a>, nobody in the order could answer. The brackets say why for each of them</td></tr>
+<tr><th scope="row">503</th><td data-label="Code"><code class="whole">queue_timeout</code></td><td data-label="Message">the engine is busy, try again later</td><td data-label="What to do">too many people use it at once</td></tr></tbody></table>
+<p>Any other message comes from the provider's engine and Dropcord passes it on unchanged. A typical one says that the prompt is longer than the context.</p>
+<p><strong>Connection refused</strong> means that nothing listens at the address. Start Dropcord on the same computer as the app and compare the number at the end of the address.</p>
+<h2 id="when-you-use-an-invite-link">When you use an invite link</h2>
+<table class="table"><thead><tr><th scope="col">Message</th><th scope="col">What to do</th></tr></thead>
+<tbody><tr><th scope="row">the invite link is no longer valid, ask for a new one</th><td data-label="What to do">It was already used, expired or was cancelled. If you did not use it, tell the person who sent it</td></tr>
+<tr><th scope="row">the provider is not reachable, sharing must be running on their computer</th><td data-label="What to do">They have to turn sharing on. The link is not used up, try it again</td></tr>
+<tr><th scope="row">cannot reach the relay server …</th><td data-label="What to do">Check the internet connection. A firewall has to allow <a href="/docs/network/#what-has-to-be-allowed">HTTPS to that address</a></td></tr>
+<tr><th scope="row">the relay rejected the token</th><td data-label="What to do">The private relay changed its token. Ask for a new link</td></tr></tbody></table>
+<h2 id="when-you-share">When you share</h2>
+<p><code>dropcord status</code> lists every problem with a solution. The window shows the same in plain words.</p>
+<table class="table"><thead><tr><th scope="col">Problem</th><th scope="col">What to do</th></tr></thead>
+<tbody><tr><th scope="row">sharing is not set up</th><td data-label="What to do"><code>dropcord setup</code>, or choose Share a model in the window</td></tr>
+<tr><th scope="row">sharing is not running</th><td data-label="What to do"><code>dropcord serve</code>, or open the window</td></tr>
+<tr><th scope="row">the engine at … is not responding correctly</th><td data-label="What to do">start the engine, or correct its address</td></tr>
+<tr><th scope="row">no model is loaded</th><td data-label="What to do">load a model in the engine</td></tr>
+<tr><th scope="row">the engine does not say which model is loaded</th><td data-label="What to do">choose it in the window or with <code>dropcord setup --model &lt;name&gt;</code></td></tr>
+<tr><th scope="row">the relay is not reachable</th><td data-label="What to do">check the internet connection, Dropcord keeps trying</td></tr>
+<tr><th scope="row">the relay rejected the token</th><td data-label="What to do">enter the current token of the private relay</td></tr>
+<tr><th scope="row">sharing is paused</th><td data-label="What to do">click the play button, or <code>dropcord resume</code></td></tr>
+<tr><th scope="row">the computer is on battery</th><td data-label="What to do">plug it in, or allow sharing on battery</td></tr>
+<tr><th scope="row">sharing is allowed only …</th><td data-label="What to do">wait, or change the <a href="/docs/sharing/#share-only-at-certain-times">schedule</a> in Settings or with <code>dropcord setup --share-hours</code></td></tr>
+<tr><th scope="row">sharing with these settings is already running</th><td data-label="What to do">the window and <code>dropcord serve</code> do the same, use only one of them</td></tr></tbody></table>
+<h2 id="when-you-use-a-shared-model">When you use a shared model</h2>
+<p><code>dropcord status</code> lists these for each provider.</p>
+<table class="table"><thead><tr><th scope="col">Problem</th><th scope="col">What to do</th></tr></thead>
+<tbody><tr><th scope="row">not connected, nothing is running at its address</th><td data-label="What to do">open the Dropcord window, or run <code>dropcord connect</code></td></tr>
+<tr><th scope="row">the provider does not answer</th><td data-label="What to do">sharing must be running on their computer, Dropcord keeps trying</td></tr>
+<tr><th scope="row">the provider has no model loaded</th><td data-label="What to do">wait until they load one</td></tr></tbody></table>
+<h2 id="when-you-connect-an-agent">When you connect an agent</h2>
+<table class="table"><thead><tr><th scope="col">Message</th><th scope="col">What to do</th></tr></thead>
+<tbody><tr><th scope="row">this needs OpenCode 2, you have version …</th><td data-label="What to do">update OpenCode</td></tr>
+<tr><th scope="row">… has no settings folder here, start it once first</th><td data-label="What to do">start the agent once, it creates the folder, then connect again</td></tr>
+<tr><th scope="row">choose a provider: …</th><td data-label="What to do">you have several, add the name at the end of the command</td></tr>
+<tr><th scope="row">… was not created by Dropcord or was edited, so it was left unchanged</th><td data-label="What to do">delete that file if you do not need it, then connect again</td></tr>
+<tr><th scope="row">a backup needs at least two different providers</th><td data-label="What to do">name two or more saved providers, each only once</td></tr>
+<tr><th scope="row">cannot listen on 127.0.0.1:…</th><td data-label="What to do">another program uses the port, or Dropcord already runs in a window. Close one of them</td></tr></tbody></table>
+<p class="next">Next: <a href="/docs/files/">Files, backup and removal</a></p>
+</article></div>
+</main>
+<footer><div class="wrap">
+<nav aria-label="All pages"><a href="/remote-access/">Your own devices</a><a href="/share-with-friends/">Share with friends</a><a href="/coding-agents/">Coding agents</a><a href="/sandbox/">Agent sandboxes</a><a href="/team/">Companies</a><a href="/gpu-server/">GPU server or mini PC</a><a href="/relay-server/">How the relay works</a><a href="/self-hosted-relay/">Your own relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/relay-hosting/">Recommended services</a><a href="/become-a-partner/">Become a partner</a><a href="/help/">Help</a><a href="/docs/">Documentation</a></nav>
+<p>Dropcord is a project of localinference.eu. This site uses no cookies.</p>
+<p class="mark" aria-hidden="true">Dropcord</p>
+</div></footer>
+</body>
+</html>

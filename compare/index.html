@@ -38,9 +38,9 @@
     <thead><tr><td></td><th scope="col">What others can reach</th><th scope="col">Who carries the data</th><th scope="col">What the other person needs</th></tr></thead>
     <tbody>
       <tr><th scope="row">Port forwarding</th><td data-label="What others can reach">Your engine, open to the whole internet unless you add a login</td><td data-label="Who carries the data">Your internet provider. Encrypted only if you set up HTTPS</td><td data-label="What the other person needs">The address</td></tr>
-      <tr><th scope="row">Public tunnel<span>ngrok, Cloudflare Tunnel</span></th><td data-label="What others can reach">A public address. With ngrok it is <a href="https://ngrok.com/docs/universal-gateway/http/">open to everyone unless you secure it</a></td><td data-label="Who carries the data">The tunnel company. <a href="https://ngrok.com/docs/universal-gateway/http/">ngrok ends HTTPS in its own cloud</a> by default</td><td data-label="What the other person needs">The address and the login you set up</td></tr>
-      <tr><th scope="row">Private network<span>Tailscale</span></th><td data-label="What others can reach">The computer you share, narrowed down by rules you write</td><td data-label="Who carries the data">Goes directly or through a Tailscale server, <a href="https://tailscale.com/kb/1257/connection-types">end-to-end encrypted</a></td><td data-label="What the other person needs"><a href="https://tailscale.com/kb/1084/sharing">A Tailscale account</a> and the app</td></tr>
-      <tr><th scope="row">LM Link<span>LM Studio</span></th><td data-label="What others can reach">Models in LM Studio, <a href="https://lmstudio.ai/docs/lmlink">across devices you own</a></td><td data-label="Who carries the data"><a href="https://lmstudio.ai/docs/lmlink">End-to-end encrypted</a> through Tailscale</td><td data-label="What the other person needs">LM Studio or its server version running on each device</td></tr>
+      <tr><th scope="row">Public tunnel<span>ngrok, Cloudflare Tunnel</span></th><td data-label="What others can reach">A public address. With ngrok it is <a target="_blank" rel="noopener" href="https://ngrok.com/docs/universal-gateway/http/">open to everyone unless you secure it</a></td><td data-label="Who carries the data">The tunnel company. <a target="_blank" rel="noopener" href="https://ngrok.com/docs/universal-gateway/http/">ngrok ends HTTPS in its own cloud</a> by default</td><td data-label="What the other person needs">The address and the login you set up</td></tr>
+      <tr><th scope="row">Private network<span>Tailscale</span></th><td data-label="What others can reach">The computer you share, narrowed down by rules you write</td><td data-label="Who carries the data">Goes directly or through a Tailscale server, <a target="_blank" rel="noopener" href="https://tailscale.com/kb/1257/connection-types">end-to-end encrypted</a></td><td data-label="What the other person needs"><a target="_blank" rel="noopener" href="https://tailscale.com/kb/1084/sharing">A Tailscale account</a> and the app</td></tr>
+      <tr><th scope="row">LM Link<span>LM Studio</span></th><td data-label="What others can reach">Models in LM Studio, <a target="_blank" rel="noopener" href="https://lmstudio.ai/docs/lmlink">across devices you own</a></td><td data-label="Who carries the data"><a target="_blank" rel="noopener" href="https://lmstudio.ai/docs/lmlink">End-to-end encrypted</a> through Tailscale</td><td data-label="What the other person needs">LM Studio or its server version running on each device</td></tr>
       <tr class="ours"><th scope="row">Dropcord</th><td data-label="What others can reach">The one model you have loaded, only for devices you invited</td><td data-label="Who carries the data">Goes directly or through a relay, end-to-end encrypted. The relay can be your own</td><td data-label="What the other person needs">The app and your link</td></tr>
     </tbody>
   </table>
@@ -54,7 +54,7 @@
     <div><dt>You use LM Studio on all your own devices</dt><dd>Try LM Link first. It is built into the program you already have.</dd></div>
     <div><dt>You need more than the model</dt><dd>Remote desktop, files, a home server: a private network such as Tailscale covers all of it at once.</dd></div>
     <div><dt>You are building a public service</dt><dd>You want a public address with a proper login, so a tunnel or a server with a gateway.</dd></div>
-    <div><dt>You need a phone, a Mac or Linux today</dt><dd>Dropcord runs on Windows only for now.</dd></div>
+    <div><dt>You need a phone or a Mac</dt><dd>Dropcord has no phone app and none is planned. A Mac version is not ready yet.</dd></div>
   </dl>
 </section>
 
@@ -70,8 +70,8 @@
 </ul></section>
 </main>
 <footer><div class="wrap">
-<nav aria-label="All pages"><a href="/remote-access/">Your own devices</a><a href="/share-with-friends/">Share with friends</a><a href="/coding-agents/">Coding agents</a><a href="/team/">Companies</a><a href="/gpu-server/">GPU server or mini PC</a><a href="/relay-server/">How the relay works</a><a href="/self-hosted-relay/">Your own relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/help/">Help</a></nav>
-<p>Dropcord is a project of localinference.eu. This site uses no cookies. We count visits with Umami, which loads from navstevnost.pikapod.net.</p>
+<nav aria-label="All pages"><a href="/remote-access/">Your own devices</a><a href="/share-with-friends/">Share with friends</a><a href="/coding-agents/">Coding agents</a><a href="/sandbox/">Agent sandboxes</a><a href="/team/">Companies</a><a href="/gpu-server/">GPU server or mini PC</a><a href="/relay-server/">How the relay works</a><a href="/self-hosted-relay/">Your own relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/relay-hosting/">Recommended services</a><a href="/become-a-partner/">Become a partner</a><a href="/help/">Help</a><a href="/docs/">Documentation</a></nav>
+<p>Dropcord is a project of localinference.eu. This site uses no cookies.</p>
 <p class="mark" aria-hidden="true">Dropcord</p>
 </div></footer>
 </body>

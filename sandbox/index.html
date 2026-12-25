@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" class="no-script">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use your local LLM from an agent sandbox or container</title>
+<meta name="description" content="Give a coding agent in a Docker container, cloud sandbox or CI job your own local LLM. One command, no open ports, works through an HTTPS proxy.">
+<link rel="canonical" href="https://dropcord.localinference.eu/sandbox/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dropcord">
+<meta property="og:url" content="https://dropcord.localinference.eu/sandbox/">
+<meta property="og:title" content="Use your local LLM from an agent sandbox or container">
+<meta property="og:description" content="Give a coding agent in a Docker container, cloud sandbox or CI job your own local LLM. One command, no open ports, works through an HTTPS proxy.">
+<meta property="og:image" content="https://dropcord.localinference.eu/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dropcord","item":"https://dropcord.localinference.eu/"},{"@type":"ListItem","position":2,"name":"Agent sandboxes","item":"https://dropcord.localinference.eu/sandbox/"}]}]}</script>
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+<meta name="theme-color" content="#175c54">
+<script defer src="https://navstevnost.pikapod.net/script.js" data-website-id="d68b87a9-bf73-49d9-a672-1badc4147e52" data-domains="dropcord.localinference.eu" data-exclude-hash="true"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="wrap top">
+<a class="brand" href="/"><img src="/img/icon.svg" alt="" width="30" height="30">Dropcord</a>
+<nav aria-label="Main"><a href="/#uses">Uses</a><a href="/relay-server/">Relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/help/">Help</a></nav>
+</header>
+<main id="content">
+<div class="wrap page-top">
+  <h1>Your local LLM inside any agent sandbox</h1>
+  <p class="lead">Sandboxes keep a coding agent away from your files. They also keep it away from the model on your graphics card. Dropcord runs a cord into the sandbox, wherever it is: a container on your laptop, a rented cloud machine or a CI job.</p>
+  <p class="state">Free. In development. There is no public download yet.</p>
+</div>
+
+<section class="wrap text first">
+  <h2>One command starts the agent with your model</h2>
+  <p>Create a link for the sandbox, store it there as the secret <code>DROPCORD_LINK</code> and start the agent through Dropcord:</p>
+  <pre><code>dropcord sandbox --app opencode -- opencode run -m dropcord/auto "Fix the failing test"</code></pre>
+  <p>Dropcord connects to your computer, waits until the model is ready, runs the agent and ends with the same exit code. It needs OpenCode 2. Codex and Claude Code work the same way:</p>
+  <pre><code>dropcord sandbox --app codex -- codex exec --profile dropcord "Fix the failing test"
+dropcord sandbox --app claude -- sh -c 'claude --settings ~/.claude/dropcord.json -p "Fix the failing test"'</code></pre>
+  <p>For any other program that reads <code>OPENAI_BASE_URL</code>, leave out <code>--app</code> and put its command after the two dashes. The model is always called <code>auto</code>.</p>
+</section>
+
+<section class="wrap">
+  <h2>Made for places with hardly any rights</h2>
+  <dl class="facts wide">
+    <div><dt>One file</dt><dd>The Linux program has no dependencies and starts in minimal images such as Alpine. It runs without root, and it does not need a writable disk.</dd></div>
+    <div><dt>One address to allow</dt><dd>A sandbox often blocks almost everything. Dropcord needs only HTTPS to the relay server. It does not need UDP, open ports, a VPN or a network device.</dd></div>
+    <div><dt>Works through a proxy</dt><dd>It follows <code>HTTPS_PROXY</code> and <code>NO_PROXY</code>. If the proxy opens HTTPS traffic to inspect it, it still sees only encrypted data from Dropcord.</dd></div>
+    <div><dt>Ready for throwaway machines</dt><dd>Nothing is saved in the sandbox. The next fresh one connects with the same link and you see it as the same device.</dd></div>
+  </dl>
+</section>
+
+<section class="wrap text">
+  <h2>Why not open a port to the engine?</h2>
+  <p>A sandbox in the cloud cannot reach <code>127.0.0.1</code> on your computer. A public tunnel would solve that, but then anyone who finds the address can try your engine. With Dropcord the sandbox gets one narrow way to the model and nothing else in your network. You can limit its tokens per day, watch its use and remove it while it runs.</p>
+</section>
+
+<section class="wrap text">
+  <h2>What to keep in mind</h2>
+  <ul class="plain">
+    <li><strong>The link is a password here.</strong> A normal invite works once. A link used by a sandbox works again until you remove the device, so keep it among the secrets, never in the repository.</li>
+    <li><strong>One link, one sandbox at a time.</strong> For sandboxes that run side by side, create a link for each.</li>
+    <li><strong>Set a daily limit.</strong> An agent that nobody watches can run in circles for hours.</li>
+    <li><strong>The code goes to the computer with the model.</strong> If it is yours, the model side stays with you. Whoever runs the sandbox can still see what is inside it.</li>
+  </ul>
+</section>
+<section class="wrap related"><h2>Read next</h2><ul class="uses">
+<li><a href="/coding-agents/">Coding agents</a><p>Point OpenCode, Codex, Claude Code or any OpenAI-compatible app on your laptop at the LLM on your desktop. One click each, your settings stay as they are.</p></li>
+<li><a href="/gpu-server/">GPU server or mini PC</a><p>Give friends or colleagues access to the LLM on your mini PC, workstation or GPU server. No open ports, limits for each device, free and encrypted.</p></li>
+<li><a href="/security/">Security</a><p>Who can read your prompts, what the relay server sees, what invited devices can do, and what Dropcord does not protect you from.</p></li>
+</ul></section>
+</main>
+<footer><div class="wrap">
+<nav aria-label="All pages"><a href="/remote-access/">Your own devices</a><a href="/share-with-friends/">Share with friends</a><a href="/coding-agents/">Coding agents</a><a href="/sandbox/">Agent sandboxes</a><a href="/team/">Companies</a><a href="/gpu-server/">GPU server or mini PC</a><a href="/relay-server/">How the relay works</a><a href="/self-hosted-relay/">Your own relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/relay-hosting/">Recommended services</a><a href="/become-a-partner/">Become a partner</a><a href="/help/">Help</a><a href="/docs/">Documentation</a></nav>
+<p>Dropcord is a project of localinference.eu. This site uses no cookies.</p>
+<p class="mark" aria-hidden="true">Dropcord</p>
+</div></footer>
+</body>
+</html>

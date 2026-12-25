@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" class="no-script">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dropcord with OpenCode, Codex and Claude Code</title>
+<meta name="description" content="How a shared local LLM appears in OpenCode, Codex, Claude Code and other apps, which files Dropcord adds and how to undo it.">
+<link rel="canonical" href="https://dropcord.localinference.eu/docs/apps/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dropcord">
+<meta property="og:url" content="https://dropcord.localinference.eu/docs/apps/">
+<meta property="og:title" content="Dropcord with OpenCode, Codex and Claude Code">
+<meta property="og:description" content="How a shared local LLM appears in OpenCode, Codex, Claude Code and other apps, which files Dropcord adds and how to undo it.">
+<meta property="og:image" content="https://dropcord.localinference.eu/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dropcord","item":"https://dropcord.localinference.eu/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://dropcord.localinference.eu/docs/"},{"@type":"ListItem","position":3,"name":"Apps and agents","item":"https://dropcord.localinference.eu/docs/apps/"}]}]}</script>
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+<meta name="theme-color" content="#175c54">
+<script defer src="https://navstevnost.pikapod.net/script.js" data-website-id="d68b87a9-bf73-49d9-a672-1badc4147e52" data-domains="dropcord.localinference.eu" data-exclude-hash="true"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="wrap top">
+<a class="brand" href="/"><img src="/img/icon.svg" alt="" width="30" height="30">Dropcord</a>
+<nav aria-label="Main"><a href="/#uses">Uses</a><a href="/relay-server/">Relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/help/" aria-current="page">Help</a></nav>
+</header>
+<main id="content">
+<div class="wrap page-top compact"><h1>Apps and agents</h1></div>
+<div class="wrap help"><nav class="toc" aria-label="Documentation"><ul><li><a href="/docs/">Documentation</a><ul>
+<li><a href="/docs/models/">Models and names</a></li>
+<li><a href="/docs/apps/" aria-current="page">Apps and agents</a><ul>
+<li><a href="#what-connect-changes">What Connect changes</a></li>
+<li><a href="#opencode">OpenCode</a></li>
+<li><a href="#codex">Codex</a></li>
+<li><a href="#claude-code">Claude Code</a></li>
+<li><a href="#any-other-app">Any other app</a></li>
+<li><a href="#agents-and-safety">Agents and safety</a></li>
+</ul></li>
+<li><a href="/docs/providers/">Several providers</a></li>
+<li><a href="/docs/sharing/">Sharing, invites and limits</a></li>
+<li><a href="/docs/network/">Network</a></li>
+<li><a href="/docs/api/">API</a></li>
+<li><a href="/docs/errors/">Error messages</a></li>
+<li><a href="/docs/files/">Files, backup and removal</a></li>
+<li><a href="/docs/commands/">Commands</a></li>
+</ul></li><li><a href="/help/">Help, step by step</a></li></ul></nav>
+<article class="manual">
+<p>Every app talks to an address on its own computer, usually <code class="whole">http://127.0.0.1:11435/v1</code>. Dropcord carries the requests to the provider. It must be running on the client, but its window can be closed.</p>
+<h2 id="what-connect-changes">What Connect changes</h2>
+<table class="table"><thead><tr><th scope="col">Agent</th><th scope="col">File Dropcord adds</th><th scope="col">How you use the model</th></tr></thead>
+<tbody><tr><th scope="row">OpenCode 2</th><td data-label="File Dropcord adds"><code class="whole">plugins/dropcord.js</code></td><td data-label="How you use the model"><code class="whole">/models</code>, then <strong>auto</strong> from Dropcord</td></tr>
+<tr><th scope="row">Codex</th><td data-label="File Dropcord adds"><code class="whole">dropcord.config.toml</code></td><td data-label="How you use the model"><code>codex --profile dropcord</code></td></tr>
+<tr><th scope="row">Claude Code</th><td data-label="File Dropcord adds"><code class="whole">dropcord.json</code></td><td data-label="How you use the model"><code>claude --settings &quot;&lt;path to the file&gt;&quot;</code></td></tr></tbody></table>
+<p>It is always one new file. Your own settings, accounts and other models are not touched. Disconnect deletes the file.</p>
+<p>The file goes to the settings folder of the agent:</p>
+<table class="table"><thead><tr><th scope="col">Agent</th><th scope="col">Folder</th><th scope="col">Different if you set</th></tr></thead>
+<tbody><tr><th scope="row">OpenCode</th><td data-label="Folder"><code class="whole">.config/opencode</code> in your home folder</td><td data-label="Different if you set"><code class="whole">XDG_CONFIG_HOME</code></td></tr>
+<tr><th scope="row">Codex</th><td data-label="Folder"><code class="whole">.codex</code> in your home folder</td><td data-label="Different if you set"><code class="whole">CODEX_HOME</code></td></tr>
+<tr><th scope="row">Claude Code</th><td data-label="Folder"><code class="whole">.claude</code> in your home folder</td><td data-label="Different if you set"><code class="whole">CLAUDE_CONFIG_DIR</code></td></tr></tbody></table>
+<ul><li><strong>If you edit the file</strong>, Dropcord no longer changes or deletes it and tells you. Delete it yourself and connect again.</li>
+<li><strong>If a file of that name already exists</strong> and is not from Dropcord, it is left alone.</li>
+<li>On Linux and Mac these folders are in the same place, in your home folder.</li></ul>
+<h2 id="opencode">OpenCode</h2>
+<ul><li><strong>Provider:</strong> Dropcord, in settings <code class="whole">dropcord</code>.</li>
+<li><strong>Model:</strong> <code class="whole">auto</code> with the real name in brackets, in settings and commands <code class="whole">dropcord/auto</code>.</li>
+<li><strong>Before the first connection</strong> only <code class="whole">auto</code> is shown. During an outage the last known name stays.</li>
+<li><strong>Default model:</strong> Dropcord does not change it. To start with the shared model, choose it in <code class="whole">/models</code> or run <code>opencode run -m dropcord/auto &quot;&lt;task&gt;&quot;</code>.</li>
+<li><strong>Versions:</strong> OpenCode 2 is required. Version 1 would stop working with the file, so Dropcord refuses to connect it.</li>
+<li><strong>If the model is not in the list,</strong> restart OpenCode after connecting.</li></ul>
+<h2 id="codex">Codex</h2>
+<ul><li>The file is a separate profile. Plain <code class="whole">codex</code> works as before, with your account.</li>
+<li>Codex says it has <strong>no metadata for the model auto</strong>. That is expected, the context length is in the profile.</li>
+<li>Web search is off in this profile, because it would have to run on the provider's computer.</li>
+<li>It needs a Codex version that knows profile files, at least 0.134. If it does not know the profile, update it.</li>
+<li>The provider's engine has to support the Responses interface.</li></ul>
+<h2 id="claude-code">Claude Code</h2>
+<ul><li>The file is used only with <code class="whole">--settings</code>. Plain <code class="whole">claude</code> works as before, with your account.</li>
+<li>All model choices inside it (Opus, Sonnet, Haiku and subagents) lead to <code class="whole">auto</code>.</li>
+<li>The <strong>cost it shows is not real</strong>. Nobody bills you for a shared model.</li>
+<li>Anthropic <a target="_blank" rel="noopener" href="https://code.claude.com/docs/en/llm-gateway">does not support</a> Claude Code with other models. It works in our tests, but an update may break it.</li>
+<li>It needs a model with a context of at least 64K tokens and an engine that supports the Messages interface.</li>
+<li>Dropcord cannot share a Claude subscription. It shares only models that run in an engine.</li></ul>
+<h2 id="any-other-app">Any other app</h2>
+<p>Look for a provider called OpenAI-compatible, custom or local.</p>
+<table class="table"><thead><tr><th scope="col">Setting</th><th scope="col">Value</th></tr></thead>
+<tbody><tr><th scope="row">Base URL</th><td data-label="Value">the address from the window. If the app adds <code class="whole">/v1</code> itself, leave it out</td></tr>
+<tr><th scope="row">Model</th><td data-label="Value"><code class="whole">auto</code></td></tr>
+<tr><th scope="row">API key</th><td data-label="Value">any text, it is not checked and never leaves your computer</td></tr>
+<tr><th scope="row">Context length</th><td data-label="Value">the number shown next to the model</td></tr></tbody></table>
+<ul><li><strong>Web pages</strong> cannot use the address, not even local ones opened in a browser. A desktop or server app can. A web interface works if its server part sends the requests.</li>
+<li><strong>Apps that send requests through their own servers</strong> cannot reach an address on your computer.</li>
+<li><strong>A container on your computer</strong> has its own <code class="whole">127.0.0.1</code>, so it cannot reach Dropcord outside. Run <a href="/docs/commands/#dropcord-sandbox"><code>dropcord sandbox</code></a> inside it.</li>
+<li><strong>If you use a proxy</strong> (<code class="whole">HTTP_PROXY</code>), add <code class="whole">127.0.0.1</code> to <code class="whole">NO_PROXY</code>.</li></ul>
+<h2 id="agents-and-safety">Agents and safety</h2>
+<p>An agent opens files and runs commands the model asks for. Whoever runs the model controls what it asks for. Connect an agent only to a provider you trust and let it ask you before it runs anything.</p>
+<p class="next">Next: <a href="/docs/providers/">Several providers</a></p>
+</article></div>
+</main>
+<footer><div class="wrap">
+<nav aria-label="All pages"><a href="/remote-access/">Your own devices</a><a href="/share-with-friends/">Share with friends</a><a href="/coding-agents/">Coding agents</a><a href="/sandbox/">Agent sandboxes</a><a href="/team/">Companies</a><a href="/gpu-server/">GPU server or mini PC</a><a href="/relay-server/">How the relay works</a><a href="/self-hosted-relay/">Your own relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/relay-hosting/">Recommended services</a><a href="/become-a-partner/">Become a partner</a><a href="/help/">Help</a><a href="/docs/">Documentation</a></nav>
+<p>Dropcord is a project of localinference.eu. This site uses no cookies.</p>
+<p class="mark" aria-hidden="true">Dropcord</p>
+</div></footer>
+</body>
+</html>

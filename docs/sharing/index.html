@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" class="no-script">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sharing settings, invite links and limits</title>
+<meta name="description" content="All sharing settings of Dropcord with defaults, how invite links and device limits work, the request queue, pausing and token counting.">
+<link rel="canonical" href="https://dropcord.localinference.eu/docs/sharing/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dropcord">
+<meta property="og:url" content="https://dropcord.localinference.eu/docs/sharing/">
+<meta property="og:title" content="Sharing settings, invite links and limits">
+<meta property="og:description" content="All sharing settings of Dropcord with defaults, how invite links and device limits work, the request queue, pausing and token counting.">
+<meta property="og:image" content="https://dropcord.localinference.eu/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dropcord","item":"https://dropcord.localinference.eu/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://dropcord.localinference.eu/docs/"},{"@type":"ListItem","position":3,"name":"Sharing, invites and limits","item":"https://dropcord.localinference.eu/docs/sharing/"}]}]}</script>
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+<meta name="theme-color" content="#175c54">
+<script defer src="https://navstevnost.pikapod.net/script.js" data-website-id="d68b87a9-bf73-49d9-a672-1badc4147e52" data-domains="dropcord.localinference.eu" data-exclude-hash="true"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="wrap top">
+<a class="brand" href="/"><img src="/img/icon.svg" alt="" width="30" height="30">Dropcord</a>
+<nav aria-label="Main"><a href="/#uses">Uses</a><a href="/relay-server/">Relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/help/" aria-current="page">Help</a></nav>
+</header>
+<main id="content">
+<div class="wrap page-top compact"><h1>Sharing, invites and limits</h1></div>
+<div class="wrap help"><nav class="toc" aria-label="Documentation"><ul><li><a href="/docs/">Documentation</a><ul>
+<li><a href="/docs/models/">Models and names</a></li>
+<li><a href="/docs/apps/">Apps and agents</a></li>
+<li><a href="/docs/providers/">Several providers</a></li>
+<li><a href="/docs/sharing/" aria-current="page">Sharing, invites and limits</a><ul>
+<li><a href="#settings">Settings</a></li>
+<li><a href="#finding-the-engine">Finding the engine</a></li>
+<li><a href="#invite-links">Invite links</a></li>
+<li><a href="#limits-of-a-device">Limits of a device</a></li>
+<li><a href="#the-queue">The queue</a></li>
+<li><a href="#pausing">Pausing</a></li>
+<li><a href="#share-only-at-certain-times">Share only at certain times</a></li>
+<li><a href="#how-tokens-are-counted">How tokens are counted</a></li>
+<li><a href="#when-sharing-runs">When sharing runs</a></li>
+</ul></li>
+<li><a href="/docs/network/">Network</a></li>
+<li><a href="/docs/api/">API</a></li>
+<li><a href="/docs/errors/">Error messages</a></li>
+<li><a href="/docs/files/">Files, backup and removal</a></li>
+<li><a href="/docs/commands/">Commands</a></li>
+</ul></li><li><a href="/help/">Help, step by step</a></li></ul></nav>
+<article class="manual">
+<h2 id="settings">Settings</h2>
+<table class="table"><thead><tr><th scope="col">Setting</th><th scope="col">Default</th><th scope="col">Applies</th></tr></thead>
+<tbody><tr><th scope="row">Engine address</th><td data-label="Default">found automatically</td><td data-label="Applies">when sharing starts again</td></tr>
+<tr><th scope="row">Engine API key</th><td data-label="Default">none</td><td data-label="Applies">when sharing starts again</td></tr>
+<tr><th scope="row">Model, only for engines that do not report it</th><td data-label="Default">none</td><td data-label="Applies">right away</td></tr>
+<tr><th scope="row">Relay server</th><td data-label="Default">you choose it at the start</td><td data-label="Applies">when sharing starts again, invited devices need new links</td></tr>
+<tr><th scope="row">Access token, only for a private relay</th><td data-label="Default">none</td><td data-label="Applies">when sharing starts again, invited devices need new links</td></tr>
+<tr><th scope="row">Display name of your own relay</th><td data-label="Default">none</td><td data-label="Applies">only in new links</td></tr>
+<tr><th scope="row">Name of this computer</th><td data-label="Default">the computer name</td><td data-label="Applies">only in new links</td></tr>
+<tr><th scope="row">Requests at once from everyone</th><td data-label="Default">4</td><td data-label="Applies">when sharing starts again</td></tr>
+<tr><th scope="row">Hide my IP address</th><td data-label="Default">off</td><td data-label="Applies">when sharing starts again</td></tr>
+<tr><th scope="row">Share while on battery</th><td data-label="Default">off</td><td data-label="Applies">right away</td></tr>
+<tr><th scope="row">Share only at certain times</th><td data-label="Default">off, so any time</td><td data-label="Applies">right away</td></tr>
+<tr><th scope="row">Start when I sign in</th><td data-label="Default">off</td><td data-label="Applies">at the next sign-in</td></tr>
+<tr><th scope="row"><a href="/docs/network/#new-versions">Check for new versions</a></th><td data-label="Default">on</td><td data-label="Applies">right away</td></tr></tbody></table>
+<p>The window restarts sharing for you when you save. On the command line restart <code>dropcord serve</code>.</p>
+<h2 id="finding-the-engine">Finding the engine</h2>
+<p>Dropcord looks at these ports on the same computer: 8080 (Basalt, llama.cpp), 8000 (vLLM, oMLX), 8731 (Halogen), 1234 (LM Studio) and 11434 (Ollama). It asks only for the list of models. If your engine runs elsewhere, enter its address, for example <code class="whole">192.168.1.20:8000</code>. Dropcord does not encrypt the way between those two computers.</p>
+<h2 id="invite-links">Invite links</h2>
+<ul><li>One link connects <strong>one device, once</strong>. For another computer create another link.</li>
+<li>It works for 10 minutes, 1 hour, 1 day, 7 days or 30 days. The command line accepts any time from <code class="whole">1m</code> to <code class="whole">30d</code>. The default is 1 day.</li>
+<li>It is <strong>shown only once</strong>. Dropcord keeps just a fingerprint of it.</li>
+<li>The time limits only how long the link can be used. After pairing, the device keeps its access until you remove it.</li>
+<li>A link nobody used in time stays in the list as <strong>expired</strong> for 7 days, then it disappears. It never works again. Its name is free, so you can create a new link for the same device. In the window, <strong>Create a new link</strong> keeps the name and the limits.</li>
+<li>Two devices cannot have the same name. A name can have up to 64 characters.</li>
+<li>The link contains the name of your computer, its public key, the address of the relay, a one-time secret and, for a private relay, its token. It does not contain your IP address.</li></ul>
+<p>The exception is a link used by <a href="/docs/commands/#dropcord-sandbox"><code>dropcord sandbox</code></a>. It works again in every fresh sandbox until you remove the device, because a sandbox saves nothing. Treat it like a password.</p>
+<h2 id="limits-of-a-device">Limits of a device</h2>
+<p>There are none by default, except for 4 requests at once.</p>
+<table class="table"><thead><tr><th scope="col">Limit</th><th scope="col">What exactly counts</th><th scope="col">When it is reached</th></tr></thead>
+<tbody><tr><th scope="row">Tokens per day</th><td data-label="What exactly counts">input and output tokens since midnight UTC</td><td data-label="When it is reached">new requests are refused until midnight UTC</td></tr>
+<tr><th scope="row">Requests per minute</th><td data-label="What exactly counts">requests in the last 60 seconds</td><td data-label="When it is reached">refused, the error says how long to wait</td></tr>
+<tr><th scope="row">Tokens per answer</th><td data-label="What exactly counts">output tokens of one answer, usually including thinking</td><td data-label="When it is reached">the engine ends the answer there</td></tr>
+<tr><th scope="row">Requests at once</th><td data-label="What exactly counts">running and waiting requests of the device</td><td data-label="When it is reached">refused, try again in a second</td></tr></tbody></table>
+<ul><li>The device sees its own limits and what it used today, not those of others.</li>
+<li>A changed limit applies within a second. The device does not need a new link.</li>
+<li>The daily limit is checked <strong>before</strong> a request. An answer in progress finishes, so the total can end slightly above the limit.</li>
+<li>An agent sends the whole conversation with every step. One small task in OpenCode used 32 thousand tokens in our test. For a whole day of coding, allow millions.</li></ul>
+<h2 id="the-queue">The queue</h2>
+<p>The setting <strong>Requests at once from everyone</strong> says how many requests your engine gets at the same time. The others wait in the order they came, for up to 5 minutes. After that they get <a href="/docs/errors/#errors-in-your-app"><code class="whole">queue_timeout</code></a>.</p>
+<p>If your engine has its own setting for parallel requests, use the same number. Your own apps talk to the engine directly, so Dropcord does not see them and cannot give them priority. When you need the model for yourself, pause sharing.</p>
+<h2 id="pausing">Pausing</h2>
+<table class="table"><thead><tr><td></td><th scope="col">Answers in progress</th><th scope="col">New and waiting requests</th><th scope="col">Access</th></tr></thead>
+<tbody><tr><th scope="row">Pause everyone</th><td data-label="Answers in progress">finish</td><td data-label="New and waiting requests">refused with <code class="whole">sharing_paused</code></td><td data-label="Access">stays</td></tr>
+<tr><th scope="row">Pause one device</th><td data-label="Answers in progress">finish</td><td data-label="New and waiting requests">refused with <code class="whole">device_paused</code></td><td data-label="Access">stays</td></tr>
+<tr><th scope="row">On battery</th><td data-label="Answers in progress">finish</td><td data-label="New and waiting requests">refused with <code class="whole">sharing_paused</code></td><td data-label="Access">stays</td></tr>
+<tr><th scope="row">Outside the <a href="#share-only-at-certain-times">set times</a></th><td data-label="Answers in progress">finish</td><td data-label="New and waiting requests">refused with <code class="whole">sharing_paused</code></td><td data-label="Access">stays</td></tr>
+<tr><th scope="row">Remove a device</th><td data-label="Answers in progress">end at once</td><td data-label="New and waiting requests">refused</td><td data-label="Access">gone, a new link is needed</td></tr></tbody></table>
+<p>Reasons apply together: plugging the computer in does not cancel a pause you made yourself. The others learn that sharing is paused, not why.</p>
+<h2 id="share-only-at-certain-times">Share only at certain times</h2>
+<p>In Settings, turn on <strong>Share only at certain times</strong> and choose one time range and the days. On the command line:</p>
+<pre><code>dropcord setup --share-hours 18:00-08:00 --share-days mon,tue,wed,thu,fri</code></pre>
+<ul><li>The times follow the clock of the computer that shares, including summer time. Check the time zone on a server, it is often UTC.</li>
+<li>A range over midnight belongs to the day when it <strong>starts</strong>. Friday from 18:00 to 08:00 ends on Saturday morning.</li>
+<li>The same start and end means 24 hours. Only days without hours mean whole days, so <code>--share-days sat,sun</code> shares all weekend.</li>
+<li>Sharing starts and ends by itself, <code class="whole">serve</code> or the window just has to be running. At the end, answers in progress finish.</li>
+<li>To share outside these times, turn the schedule off. <strong>Resume</strong> ends only a pause you made yourself. An empty value clears the setting: <code>--share-hours &quot;&quot; --share-days &quot;&quot;</code>.</li></ul>
+<h2 id="how-tokens-are-counted">How tokens are counted</h2>
+<ul><li>The numbers come from your engine. Text it still has in its cache counts as input too, although it costs almost no work.</li>
+<li>If an answer is interrupted before the engine reports the numbers, Dropcord estimates them.</li>
+<li>Requests refused by Dropcord or by the engine do not count.</li>
+<li>The history covers 90 days, for each device and model. It contains only numbers, never text.</li>
+<li>Each device sees only its own numbers. The relay and the authors of Dropcord see none.</li>
+<li>A day starts at midnight UTC.</li></ul>
+<h2 id="when-sharing-runs">When sharing runs</h2>
+<ul><li>Closing the window does not stop it. To open it again, start Dropcord again or use its icon near the clock, if your system shows one. <strong>Quit and disconnect</strong> in Settings or in the menu of the icon ends it.</li>
+<li>When the computer sleeps, sharing sleeps too. Set Windows not to sleep if others depend on it.</li>
+<li>After a restart it runs again only with <strong>Start when I sign in</strong> turned on, and after you sign in. On a server, run it as <a href="/docs/commands/#dropcord-serve">a service</a>.</li></ul>
+<p class="next">Next: <a href="/docs/network/">Network</a></p>
+</article></div>
+</main>
+<footer><div class="wrap">
+<nav aria-label="All pages"><a href="/remote-access/">Your own devices</a><a href="/share-with-friends/">Share with friends</a><a href="/coding-agents/">Coding agents</a><a href="/sandbox/">Agent sandboxes</a><a href="/team/">Companies</a><a href="/gpu-server/">GPU server or mini PC</a><a href="/relay-server/">How the relay works</a><a href="/self-hosted-relay/">Your own relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/relay-hosting/">Recommended services</a><a href="/become-a-partner/">Become a partner</a><a href="/help/">Help</a><a href="/docs/">Documentation</a></nav>
+<p>Dropcord is a project of localinference.eu. This site uses no cookies.</p>
+<p class="mark" aria-hidden="true">Dropcord</p>
+</div></footer>
+</body>
+</html>

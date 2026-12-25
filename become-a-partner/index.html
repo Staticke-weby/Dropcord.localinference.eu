@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" class="no-script">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Become a Dropcord partner: relay servers and promo codes</title>
+<meta name="description" content="Offer a relay server or a promo code to people who share local AI models. What you give, what you get, what the server sees and the conditions.">
+<link rel="canonical" href="https://dropcord.localinference.eu/become-a-partner/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dropcord">
+<meta property="og:url" content="https://dropcord.localinference.eu/become-a-partner/">
+<meta property="og:title" content="Become a Dropcord partner: relay servers and promo codes">
+<meta property="og:description" content="Offer a relay server or a promo code to people who share local AI models. What you give, what you get, what the server sees and the conditions.">
+<meta property="og:image" content="https://dropcord.localinference.eu/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dropcord","item":"https://dropcord.localinference.eu/"},{"@type":"ListItem","position":2,"name":"Become a partner","item":"https://dropcord.localinference.eu/become-a-partner/"}]}]}</script>
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+<meta name="theme-color" content="#175c54">
+<script defer src="https://navstevnost.pikapod.net/script.js" data-website-id="d68b87a9-bf73-49d9-a672-1badc4147e52" data-domains="dropcord.localinference.eu" data-exclude-hash="true"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="wrap top">
+<a class="brand" href="/"><img src="/img/icon.svg" alt="" width="30" height="30">Dropcord</a>
+<nav aria-label="Main"><a href="/#uses">Uses</a><a href="/relay-server/">Relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/help/">Help</a></nav>
+</header>
+<main id="content">
+<div class="wrap page-top">
+  <h1>Become a Dropcord partner</h1>
+  <p class="lead">Dropcord is free for everyone. Partners give it a relay server, a promo code, or both. In return, people see their name where they choose a server or look for one of their own.</p>
+  <p class="state">In development. There is no public download yet, and we do not know how many people will use it.</p>
+</div>
+
+<section class="wrap first">
+  <h2>What you give</h2>
+  <dl class="facts wide">
+    <div><dt>A relay server</dt><dd>A Linux server that people can choose in the app. They use it for free, with no account and no token. It runs the open source program from <a href="/self-hosted-relay/">our guide</a>, with limits instead of a token.</dd></div>
+    <div><dt>A promo code</dt><dd>A discount for people who want to rent a server of their own, and a link to your offer. You can give a code without running a relay for us.</dd></div>
+  </dl>
+  <p class="after">Partners are also the only way this project can earn anything. What it gets when someone buys with your link or code is something we agree on with you. There is no partner yet. The only server in the app is our own.</p>
+</section>
+
+<section class="wrap">
+  <h2>What you get</h2>
+  <table class="reads">
+    <tr><th scope="row">With a relay server</th><td>Your name and country in the app, in the list where people choose a server. On this website, the same in the <a href="/relay-server/#servers">list of servers</a> and on the home page.</td></tr>
+    <tr><th scope="row">With a promo code</th><td>Your name, code and link in the <a href="/self-hosted-relay/">guide to running your own relay</a>. The same among the <a href="/relay-hosting/">recommended services</a>, which the app links to where people choose a relay.</td></tr>
+    <tr><th scope="row">With both</th><td>All of this, and the code and the link are next to your server too.</td></tr>
+    <tr><th scope="row">How it is labelled</th><td>As a partner, always. We also say that the project gets something in return.</td></tr>
+  </table>
+</section>
+
+<section class="wrap">
+  <h2>What helps the most</h2>
+  <p class="after">Every server helps, from a single VPS to machines in several countries. When two computers cannot connect directly, all their data goes through the relay. The more capacity it has, the more people it can serve well.</p>
+  <table class="reads">
+    <tr><th scope="row">A fast line</th><td>It matters more than anything else. Ideally 1 Gbit/s or more, not shared with other heavy traffic.</td></tr>
+    <tr><th scope="row">Plenty of data</th><td>As much as you can give, best without a monthly cap. Everything that comes in also goes out, so count both directions.</td></tr>
+    <tr><th scope="row">A good place</th><td>A data center with good connections to the networks people use at home. The closer the server, the faster every answer.</td></tr>
+    <tr><th scope="row">More countries</th><td>Several servers in different countries are better than one, and people can choose the closest. You will be listed with each of them.</td></tr>
+    <tr><th scope="row">Processor and memory</th><td>The relay only passes data along and does no computing for the model, so the line fills up first.</td></tr>
+  </table>
+  <p class="after">You set the limits: how much one address can use in a day and how much the server gives in a month. Above them it slows people down instead of cutting them off.</p>
+  <p class="after">The server needs a public IPv4 address, a domain name and the open ports 80, 443 and 8080/TCP and 7842/UDP. Port 8080 tells the app how busy the server is. We will give you the files for the limits and the load.</p>
+</section>
+
+<section class="wrap">
+  <h2>What your server sees</h2>
+  <table class="reads">
+    <tr><th scope="row">It sees</th><td>The IP addresses of both sides, the public keys of the devices, when they are connected and how much data passes.</td></tr>
+    <tr><th scope="row">It cannot see</th><td>Prompts, answers, attached files or the name of the model. The two computers encrypt all of it for each other, and the relay has no key.</td></tr>
+    <tr><th scope="row">Who else can use it</th><td>The relay is open, so other programs built on <a target="_blank" rel="noopener" href="https://github.com/n0-computer/iroh">iroh</a> can connect to it too. The same limits apply to them, and you can block an address.</td></tr>
+  </table>
+</section>
+
+<section class="wrap text">
+  <h2>Conditions</h2>
+  <ul class="plain">
+    <li><strong>Keep as little as you can.</strong> Our server keeps addresses and amounts of data in memory for up to 24 hours, only to apply the limits, and writes neither to disk. We ask the same of you. If you have to keep more, tell us what and for how long, and we will say so on this website.</li>
+    <li><strong>Give a contact for abuse.</strong> An address that somebody reads.</li>
+    <li><strong>Tell us before you stop.</strong> Devices remember the relay from their invite link. When a server ends, people have to send new links, so they need time. We agree on the notice before we start. Moving to another address is easier: paired devices find the server again after an update of the app.</li>
+    <li><strong>Show the real capacity.</strong> The app shows how busy your server is, and that depends on the line speed you set. We also check which country the server is in.</li>
+    <li><strong>Keep it up to date.</strong> Run the relay program unchanged and install security updates.</li>
+  </ul>
+</section>
+
+<section class="wrap text">
+  <h2>What we do not do</h2>
+  <ul class="plain">
+    <li><strong>Sell a better place in the list.</strong> People should choose a server that is close and not busy. Payment does not change the order.</li>
+    <li><strong>Interrupt people.</strong> No pop-ups and no notifications about partners.</li>
+    <li><strong>Report who chose your server.</strong> The app does not tell us or you. You see the interest only when someone uses your code or link.</li>
+    <li><strong>Advertise to people who only use a link.</strong> Someone who was invited does not choose a server, so the app shows them no codes and no offers.</li>
+    <li><strong>Promise numbers.</strong> We do not have any yet.</li>
+  </ul>
+</section>
+
+<section class="wrap text">
+  <h2>Get in touch</h2>
+  <p>Open <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord/issues">an issue on GitHub</a>. Write what you would like to offer: a server, a code, or both. For a server, add the country, the line speed and how much data a month you can give.</p>
+  <p><strong>Everything there is public.</strong> Do not post private contacts, passwords, tokens or terms that should stay between us. If you need to discuss something in private, just say so in the issue.</p>
+</section>
+<section class="wrap related"><h2>Read next</h2><ul class="uses">
+<li><a href="/relay-hosting/">Recommended services</a><p>Where to rent a server for your own Dropcord relay, with promo codes from our partners. What the server needs and what the project gets from it.</p></li>
+<li><a href="/relay-server/">How the relay works</a><p>What a relay server does, how two computers behind home routers connect, what the relay can and cannot see, what it is built on and which country to choose.</p></li>
+<li><a href="/self-hosted-relay/">Your own relay</a><p>Run your own relay for Dropcord on a small VPS with Docker. Complete configuration, access token, automatic HTTPS certificate. Free and open source.</p></li>
+</ul></section>
+</main>
+<footer><div class="wrap">
+<nav aria-label="All pages"><a href="/remote-access/">Your own devices</a><a href="/share-with-friends/">Share with friends</a><a href="/coding-agents/">Coding agents</a><a href="/sandbox/">Agent sandboxes</a><a href="/team/">Companies</a><a href="/gpu-server/">GPU server or mini PC</a><a href="/relay-server/">How the relay works</a><a href="/self-hosted-relay/">Your own relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/relay-hosting/">Recommended services</a><a href="/become-a-partner/">Become a partner</a><a href="/help/">Help</a><a href="/docs/">Documentation</a></nav>
+<p>Dropcord is a project of localinference.eu. This site uses no cookies.</p>
+<p class="mark" aria-hidden="true">Dropcord</p>
+</div></footer>
+</body>
+</html>

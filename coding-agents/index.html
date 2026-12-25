@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Run OpenCode with a local LLM on another computer</title>
-<meta name="description" content="Point OpenCode or any OpenAI-compatible app on your laptop at the LLM on your desktop. One click for OpenCode, a local base URL for the rest.">
+<title>Run OpenCode, Codex or Claude Code with a remote local LLM</title>
+<meta name="description" content="Point OpenCode, Codex, Claude Code or any OpenAI-compatible app on your laptop at the LLM on your desktop. One click each, your settings stay as they are.">
 <link rel="canonical" href="https://dropcord.localinference.eu/coding-agents/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dropcord">
 <meta property="og:url" content="https://dropcord.localinference.eu/coding-agents/">
-<meta property="og:title" content="Run OpenCode with a local LLM on another computer">
-<meta property="og:description" content="Point OpenCode or any OpenAI-compatible app on your laptop at the LLM on your desktop. One click for OpenCode, a local base URL for the rest.">
+<meta property="og:title" content="Run OpenCode, Codex or Claude Code with a remote local LLM">
+<meta property="og:description" content="Point OpenCode, Codex, Claude Code or any OpenAI-compatible app on your laptop at the LLM on your desktop. One click each, your settings stay as they are.">
 <meta property="og:image" content="https://dropcord.localinference.eu/img/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dropcord","item":"https://dropcord.localinference.eu/"},{"@type":"ListItem","position":2,"name":"Coding agents","item":"https://dropcord.localinference.eu/coding-agents/"}]}]}</script>
@@ -30,16 +30,27 @@
 <div class="wrap hero">
   <div>
     <h1>Code on the laptop, compute on the desktop</h1>
-    <p class="lead">Good coding models need more memory than a laptop has. Dropcord connects OpenCode on your laptop to the local LLM on a stronger computer, at home or in the office.</p>
+    <p class="lead">Good coding models need more memory than a laptop has. Dropcord connects OpenCode, Codex or Claude Code on your laptop to the local LLM on a stronger computer, at home or in the office.</p>
     <p class="state">Free. In development, Windows first. There is no public download yet.</p>
   </div>
-  <figure class="shot narrow"><svg class="cord drop" viewBox="0 0 400 110" aria-hidden="true"><path class="edge" d="M2400 30C1500 -40 1000 120 640 30C420 -20 200 -20 200 66"/><path class="core" d="M2400 30C1500 -40 1000 120 640 30C420 -20 200 -20 200 66"/><path class="light" pathLength="300" d="M2400 30C1500 -40 1000 120 640 30C420 -20 200 -20 200 66"/><rect class="body" x="184" y="62" width="32" height="38" rx="8"/><path class="grip" d="M191 74h18M191 81h18M191 88h18"/><rect class="plate" x="170" y="98" width="60" height="13" rx="4"/></svg><picture><source srcset="/img/app-dark.webp" media="(prefers-color-scheme: dark)"><img src="/img/app-light.webp" width="836" height="884" alt="Dropcord dialog: OpenCode is connected, and other apps can use the base URL http://127.0.0.1:11435/v1 with the model auto."></picture></figure>
+  <figure class="shot narrow"><svg class="cord drop" viewBox="0 0 400 110" aria-hidden="true"><path class="edge" d="M2400 30C1500 -40 1000 120 640 30C420 -20 200 -20 200 66"/><path class="core" d="M2400 30C1500 -40 1000 120 640 30C420 -20 200 -20 200 66"/><path class="light" pathLength="300" d="M2400 30C1500 -40 1000 120 640 30C420 -20 200 -20 200 66"/><rect class="body" x="184" y="62" width="32" height="38" rx="8"/><path class="grip" d="M191 74h18M191 81h18M191 88h18"/><rect class="plate" x="170" y="98" width="60" height="13" rx="4"/></svg><picture><source srcset="/img/app-dark.webp" media="(prefers-color-scheme: dark)"><img src="/img/app-light.webp" width="836" height="1336" alt="Dropcord dialog: OpenCode and Codex are connected, Claude Code can be connected with one click, and other apps can use the base URL http://127.0.0.1:11435/v1 with the model auto."></picture></figure>
 </div>
 
 <section class="wrap text">
   <h2>OpenCode: click Connect</h2>
-  <p>Dropcord adds one small file to OpenCode with the shared model. Your <code>opencode.json</code> stays untouched, and so do your other models. In OpenCode, type <code>/models</code> and choose <strong>auto</strong> from Dropcord.</p>
+  <p>Dropcord adds one small file to OpenCode with the shared model. Your <code>opencode.json</code> stays untouched, and so do your other models. You need OpenCode 2, older versions are not supported. In OpenCode, type <code>/models</code> and choose <strong>auto</strong> from Dropcord. The real name of the model is in the brackets behind it.</p>
   <p>Click Disconnect and the file is gone.</p>
+  <p>You do not write code and just want to chat with the model? OpenCode works for that too: open it, choose the model and start typing. That is why Dropcord has no chat of its own.</p>
+</section>
+
+<section class="wrap text">
+  <h2>Codex and Claude Code: one extra command</h2>
+  <p>Click Connect next to the agent. Dropcord adds one separate file and shows you the command that uses it:</p>
+  <pre class="wraps"><code>codex --profile dropcord
+claude --settings "C:\Users\you\.claude\dropcord.json"</code></pre>
+  <p>Start them without it and they work as before, with your own account and models. Dropcord also tells them how long the context of the loaded model is, so they shorten a long conversation in time.</p>
+  <p>The engine on the other computer has to support the interface they use: Responses for Codex, Messages for Claude Code. Basalt supports both.</p>
+  <p><strong>Good to know about Claude Code:</strong> Anthropic <a target="_blank" rel="noopener" href="https://code.claude.com/docs/en/llm-gateway">does not support using it with other models</a>. It works in our tests, but an update may break it. The cost it shows is made up, nobody bills it.</p>
 </section>
 
 <section class="wrap text">
@@ -52,9 +63,25 @@ API key    anything, it is not checked</code></pre>
   <p>The app has to send requests from your own computer. Editors that send them through their own servers cannot reach an address on your laptop.</p>
 </section>
 
+<section class="wrap text" id="agent">
+  <h2>Let your agent set up all your apps</h2>
+  <p>You already have an agent on the computer? Pair Dropcord with your link first, then paste this and name the apps you use:</p>
+  <pre class="wraps"><code>Connect my apps to the AI model shared with this computer through Dropcord.
+Read https://dropcord.localinference.eu/llms.txt and follow "Connect apps to a shared model".
+The apps are: Continue, Aider, Open WebUI.
+Back up every settings file before you change it, keep my current default models, and test each app at the end.</code></pre>
+  <p>The page behind that address is written for agents: how to find the local address, what to enter, how to test it and what to leave alone. The same text is part of the program, <code>dropcord guide</code> prints it without internet access.</p>
+  <p>So far we have tested OpenCode 2, Codex 0.180 and Claude Code 2.1 with Basalt. Other apps should work if they accept a custom OpenAI-compatible provider, but we have not tried them one by one.</p>
+</section>
+
+<section class="wrap text">
+  <h2>The agent runs in a sandbox?</h2>
+  <p>Containers, cloud sandboxes and CI jobs can use your model too, even when they may only reach the internet through a proxy. See <a href="/sandbox/">how to bring your model into a sandbox</a>.</p>
+</section>
+
 <section class="wrap text">
   <h2>Change the model without touching the setup</h2>
-  <p>The name <strong>auto</strong> means the model that is loaded right now. When you load a different one on the desktop, OpenCode picks up its name and context length by itself within seconds.</p>
+  <p><a href="/docs/models/">The name <strong>auto</strong></a> means the model that is loaded right now. When you load a different one on the desktop, OpenCode picks up its name and context length by itself within seconds. Codex and Claude Code get the new context length the next time you start them.</p>
 </section>
 
 <section class="wrap text">
@@ -73,8 +100,8 @@ API key    anything, it is not checked</code></pre>
 </ul></section>
 </main>
 <footer><div class="wrap">
-<nav aria-label="All pages"><a href="/remote-access/">Your own devices</a><a href="/share-with-friends/">Share with friends</a><a href="/coding-agents/">Coding agents</a><a href="/team/">Companies</a><a href="/gpu-server/">GPU server or mini PC</a><a href="/relay-server/">How the relay works</a><a href="/self-hosted-relay/">Your own relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/help/">Help</a></nav>
-<p>Dropcord is a project of localinference.eu. This site uses no cookies. We count visits with Umami, which loads from navstevnost.pikapod.net.</p>
+<nav aria-label="All pages"><a href="/remote-access/">Your own devices</a><a href="/share-with-friends/">Share with friends</a><a href="/coding-agents/">Coding agents</a><a href="/sandbox/">Agent sandboxes</a><a href="/team/">Companies</a><a href="/gpu-server/">GPU server or mini PC</a><a href="/relay-server/">How the relay works</a><a href="/self-hosted-relay/">Your own relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/relay-hosting/">Recommended services</a><a href="/become-a-partner/">Become a partner</a><a href="/help/">Help</a><a href="/docs/">Documentation</a></nav>
+<p>Dropcord is a project of localinference.eu. This site uses no cookies.</p>
 <p class="mark" aria-hidden="true">Dropcord</p>
 </div></footer>
 </body>

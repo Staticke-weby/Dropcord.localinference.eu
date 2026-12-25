@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" class="no-script">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ports, firewalls and proxies for Dropcord</title>
+<meta name="description" content="What Dropcord needs from a network: outgoing ports, company proxies, direct and relayed connections, timeouts and relay limits.">
+<link rel="canonical" href="https://dropcord.localinference.eu/docs/network/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dropcord">
+<meta property="og:url" content="https://dropcord.localinference.eu/docs/network/">
+<meta property="og:title" content="Ports, firewalls and proxies for Dropcord">
+<meta property="og:description" content="What Dropcord needs from a network: outgoing ports, company proxies, direct and relayed connections, timeouts and relay limits.">
+<meta property="og:image" content="https://dropcord.localinference.eu/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dropcord","item":"https://dropcord.localinference.eu/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://dropcord.localinference.eu/docs/"},{"@type":"ListItem","position":3,"name":"Network","item":"https://dropcord.localinference.eu/docs/network/"}]}]}</script>
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+<meta name="theme-color" content="#175c54">
+<script defer src="https://navstevnost.pikapod.net/script.js" data-website-id="d68b87a9-bf73-49d9-a672-1badc4147e52" data-domains="dropcord.localinference.eu" data-exclude-hash="true"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="wrap top">
+<a class="brand" href="/"><img src="/img/icon.svg" alt="" width="30" height="30">Dropcord</a>
+<nav aria-label="Main"><a href="/#uses">Uses</a><a href="/relay-server/">Relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/help/" aria-current="page">Help</a></nav>
+</header>
+<main id="content">
+<div class="wrap page-top compact"><h1>Network</h1></div>
+<div class="wrap help"><nav class="toc" aria-label="Documentation"><ul><li><a href="/docs/">Documentation</a><ul>
+<li><a href="/docs/models/">Models and names</a></li>
+<li><a href="/docs/apps/">Apps and agents</a></li>
+<li><a href="/docs/providers/">Several providers</a></li>
+<li><a href="/docs/sharing/">Sharing, invites and limits</a></li>
+<li><a href="/docs/network/" aria-current="page">Network</a><ul>
+<li><a href="#what-has-to-be-allowed">What has to be allowed</a></li>
+<li><a href="#direct-or-through-the-relay">Direct or through the relay</a></li>
+<li><a href="#company-networks-and-proxies">Company networks and proxies</a></li>
+<li><a href="#new-versions">New versions</a></li>
+<li><a href="#limits-of-the-server-test">Limits of the server Test</a></li>
+<li><a href="#changing-the-relay">Changing the relay</a></li>
+<li><a href="#times">Times</a></li>
+</ul></li>
+<li><a href="/docs/api/">API</a></li>
+<li><a href="/docs/errors/">Error messages</a></li>
+<li><a href="/docs/files/">Files, backup and removal</a></li>
+<li><a href="/docs/commands/">Commands</a></li>
+</ul></li><li><a href="/help/">Help, step by step</a></li></ul></nav>
+<article class="manual">
+<h2 id="what-has-to-be-allowed">What has to be allowed</h2>
+<table class="table"><thead><tr><th scope="col">Who</th><th scope="col">Direction</th><th scope="col">What</th><th scope="col">Needed</th></tr></thead>
+<tbody><tr><th scope="row">Provider and client</th><td data-label="Direction">out</td><td data-label="What">TCP 443 (HTTPS) to the relay server</td><td data-label="Needed">always</td></tr>
+<tr><th scope="row">Provider and client</th><td data-label="Direction">out</td><td data-label="What">UDP</td><td data-label="Needed">only for direct connections, which are usually faster</td></tr>
+<tr><th scope="row">Whoever runs a relay</th><td data-label="Direction">in</td><td data-label="What">TCP 80 and 443, UDP 7842</td><td data-label="Needed">on the relay server only</td></tr></tbody></table>
+<p>Nothing has to be opened on your router, neither for the provider nor for the client. The address of the relay is shown in Settings and in the invite dialog. The server Test is <code class="whole">dc00.localinference.eu</code>.</p>
+<p>Local addresses never leave the computer: the engine keeps its own port and apps on the client use <code class="whole">127.0.0.1:11435</code> and higher.</p>
+<h2 id="direct-or-through-the-relay">Direct or through the relay</h2>
+<p>Dropcord tries both and uses a direct connection whenever it can. It can change during a conversation and your apps do not notice. The window shows which one is in use:</p>
+<table class="table"><thead><tr><th scope="col">Shown</th><th scope="col">Meaning</th></tr></thead>
+<tbody><tr><th scope="row">connected directly</th><td data-label="Meaning">data goes between the two computers, in the same network it does not leave it</td></tr>
+<tr><th scope="row">connected through the relay</th><td data-label="Meaning">encrypted data passes through the relay server</td></tr>
+<tr><th scope="row">ms</th><td data-label="Meaning">the way to the other computer and back, measured every 5 seconds</td></tr></tbody></table>
+<p>In a direct connection the two computers see each other's IP address. <strong>Hide my IP address</strong> in the provider's settings, or <code class="whole">--relay-only</code> on the client, sends everything through the relay.</p>
+<h2 id="company-networks-and-proxies">Company networks and proxies</h2>
+<ul><li>Dropcord respects <code class="whole">HTTPS_PROXY</code>, <code class="whole">ALL_PROXY</code> and <code class="whole">NO_PROXY</code>. SOCKS proxies are not supported.</li>
+<li>If the proxy inspects HTTPS traffic with its own certificate, set <code class="whole">SSL_CERT_FILE</code> to that certificate. The proxy still cannot read your prompts and answers. It can read the token of a private relay.</li>
+<li>If only certain addresses are allowed, add the address of the relay with port 443.</li></ul>
+<h2 id="new-versions">New versions</h2>
+<p>Dropcord reads <code>https://dropcord.localinference.eu/version.json</code>, a small file with the number of the newest version. This is the only thing it asks our website for.</p>
+<table class="table"><thead><tr><th scope="col">Who asks</th><th scope="col">When</th></tr></thead>
+<tbody><tr><th scope="row">the window and <code>dropcord serve</code></th><td data-label="When">after they start and then once a day. If the website cannot be reached, again in an hour</td></tr>
+<tr><th scope="row"><code>dropcord status</code> and <code>dropcord updates</code></th><td data-label="When">each time you run them. They wait 2 seconds at most</td></tr>
+<tr><th scope="row"><code>dropcord connect</code> and <code>dropcord sandbox</code></th><td data-label="When">never</td></tr></tbody></table>
+<ul><li>The request contains nothing about you, your version or your models. The website sees your IP address, like with any visit.</li>
+<li>Nothing is downloaded or installed. If there is no answer, Dropcord says nothing and works as before.</li>
+<li>To turn it off, clear <strong>Check for new versions</strong> in Settings, or run <code>dropcord updates --check false</code>. Both change the same setting. A running <code>dropcord serve</code> stops asking too.</li>
+<li>In a company network, allow <code class="whole">dropcord.localinference.eu</code> with port 443, or turn the check off. The proxy settings above apply here too.</li></ul>
+<h2 id="limits-of-the-server-test">Limits of the server Test</h2>
+<p>After 5 GB in 24 hours from one address, the server slows that address down to 100 kB per second. It does not cut anybody off. The limits may change. If that is not enough, <a href="/self-hosted-relay/">run your own relay</a>.</p>
+<h2 id="changing-the-relay">Changing the relay</h2>
+<p>Only the provider chooses the relay. Its address is part of the invite link, so after a change all devices need new links. Both sides have to use the same relay.</p>
+<h2 id="times">Times</h2>
+<table class="table"><thead><tr><th scope="col">What</th><th scope="col">How long</th></tr></thead>
+<tbody><tr><th scope="row">An unresponsive other side counts as disconnected</th><td data-label="How long">15 seconds</td></tr>
+<tr><th scope="row">A request waits for a lost connection</th><td data-label="How long">10 seconds, or 15 if the loss was not noticed yet</td></tr>
+<tr><th scope="row">Pause between attempts to connect</th><td data-label="How long">1 second at first, 30 at most</td></tr>
+<tr><th scope="row">A request waits in the queue of the provider</th><td data-label="How long">5 minutes</td></tr>
+<tr><th scope="row">A request has to arrive complete</th><td data-label="How long">2 minutes</td></tr></tbody></table>
+<p class="next">Next: <a href="/docs/api/">API</a></p>
+</article></div>
+</main>
+<footer><div class="wrap">
+<nav aria-label="All pages"><a href="/remote-access/">Your own devices</a><a href="/share-with-friends/">Share with friends</a><a href="/coding-agents/">Coding agents</a><a href="/sandbox/">Agent sandboxes</a><a href="/team/">Companies</a><a href="/gpu-server/">GPU server or mini PC</a><a href="/relay-server/">How the relay works</a><a href="/self-hosted-relay/">Your own relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/relay-hosting/">Recommended services</a><a href="/become-a-partner/">Become a partner</a><a href="/help/">Help</a><a href="/docs/">Documentation</a></nav>
+<p>Dropcord is a project of localinference.eu. This site uses no cookies.</p>
+<p class="mark" aria-hidden="true">Dropcord</p>
+</div></footer>
+</body>
+</html>
