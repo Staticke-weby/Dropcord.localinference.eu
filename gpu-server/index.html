@@ -33,7 +33,7 @@
     <p class="lead">The model does not have to run on the computer you work at. A quiet mini PC on a shelf or a server in the office can compute for everyone you invite.</p>
     <p class="state">Free. In development, Windows first. There is no public download yet.</p>
   </div>
-  <figure class="shot"><svg class="cord drop" viewBox="0 0 400 110" aria-hidden="true"><path class="edge" d="M2400 30C1500 -40 1000 120 640 30C420 -20 200 -20 200 66"/><path class="core" d="M2400 30C1500 -40 1000 120 640 30C420 -20 200 -20 200 66"/><path class="light" pathLength="300" d="M2400 30C1500 -40 1000 120 640 30C420 -20 200 -20 200 66"/><rect class="body" x="184" y="62" width="32" height="38" rx="8"/><path class="grip" d="M191 74h18M191 81h18M191 88h18"/><rect class="plate" x="170" y="98" width="60" height="13" rx="4"/></svg><picture><source srcset="/img/share-dark.webp" media="(prefers-color-scheme: dark)"><img src="/img/share-light.webp" width="940" height="1030" alt="Dropcord window: the model is available and two invited devices are connected."></picture></figure>
+  <figure class="shot"><svg class="cord drop" viewBox="0 0 400 110" aria-hidden="true"><path class="edge" d="M2400 30C1500 -40 1000 120 640 30C420 -20 200 -20 200 66"/><path class="core" d="M2400 30C1500 -40 1000 120 640 30C420 -20 200 -20 200 66"/><path class="light" pathLength="300" d="M2400 30C1500 -40 1000 120 640 30C420 -20 200 -20 200 66"/><rect class="body" x="184" y="62" width="32" height="38" rx="8"/><path class="grip" d="M191 74h18M191 81h18M191 88h18"/><rect class="plate" x="170" y="98" width="60" height="13" rx="4"/></svg><picture><source srcset="/img/share-dark.webp" media="(prefers-color-scheme: dark)"><img src="/img/share-light.webp" width="940" height="972" alt="Dropcord window: the model is available and two invited devices are connected."></picture></figure>
 </div>
 
 <section class="wrap">
@@ -49,8 +49,8 @@
 <section class="wrap text">
   <h2>Two ways to connect it</h2>
   <dl class="qa">
-    <div><dt>Dropcord on the same computer</dt><dd>The simplest way if the mini PC or server runs Windows. Install Dropcord there and invite devices. The engine stays closed even inside your own network.</dd></div>
-    <div><dt>Dropcord on a computer next to it</dt><dd>If the model runs on a Linux machine, use Dropcord on a Windows computer in the same network and enter the address of the engine, for example <code>192.168.1.20:8000</code>. That computer has to stay on too. The engine has to accept connections from your network, and this short part of the way is not encrypted, so do it only in a network you trust.</dd></div>
+    <div><dt>Dropcord on the same computer</dt><dd>The simplest way. Install Dropcord there and invite devices. On Linux without a screen, use the <code>dropcord</code> command. The engine stays closed even inside your own network.</dd></div>
+    <div><dt>Dropcord on a computer next to it</dt><dd>If you cannot install anything on the machine with the model, use Dropcord on another computer in the same network and enter the address of the engine, for example <code>192.168.1.20:8000</code>. That computer has to stay on too. The engine has to accept connections from your network, and this short part of the way is not encrypted, so do it only in a network you trust.</dd></div>
   </dl>
 </section>
 
@@ -83,8 +83,8 @@ dropcord pair "Tom" --valid-for 7d --json</code></pre>
 <section class="wrap text">
   <h2>What is still coming for servers</h2>
   <ul class="plain">
-    <li><strong>Dropcord for Linux.</strong> Most GPU servers run Linux, so this comes first.</li>
-    <li><strong>Running as a service.</strong> Today somebody has to be signed in to Windows. It should start with the computer.</li>
+    <li><strong>Linux on real servers.</strong> The program for Linux is ready, but we have tested it only in containers so far.</li>
+    <li><strong>Running as a service on Windows.</strong> Today somebody has to be signed in. It should start with the computer.</li>
     <li><strong>Several computers behind one link,</strong> so that another one takes over when the first is busy or off.</li>
   </ul>
 </section>
@@ -95,8 +95,8 @@ dropcord pair "Tom" --valid-for 7d --json</code></pre>
 </ul></section>
 </main>
 <footer><div class="wrap">
-<nav aria-label="All pages"><a href="/remote-access/">Your own devices</a><a href="/share-with-friends/">Share with friends</a><a href="/coding-agents/">Coding agents</a><a href="/sandbox/">Agent sandboxes</a><a href="/team/">Companies</a><a href="/gpu-server/">GPU server or mini PC</a><a href="/relay-server/">How the relay works</a><a href="/self-hosted-relay/">Your own relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/relay-hosting/">Recommended services</a><a href="/become-a-partner/">Become a partner</a><a href="/help/">Help</a><a href="/docs/">Documentation</a></nav>
-<p>Dropcord is a project of localinference.eu. This site uses no cookies.</p>
+<nav aria-label="All pages"><a href="/remote-access/">Your own devices</a><a href="/share-with-friends/">Share with friends</a><a href="/coding-agents/">Coding agents</a><a href="/sandbox/">Agent sandboxes</a><a href="/team/">Companies</a><a href="/ai-sovereignty/">AI sovereignty</a><a href="/gpu-server/">GPU server or mini PC</a><a href="/relay-server/">How the relay works</a><a href="/self-hosted-relay/">Your own relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/relay-hosting/">Recommended services</a><a href="/become-a-partner/">Become a partner</a><a href="/help/">Help</a><a href="/docs/">Documentation</a></nav>
+<p>Dropcord is a project of <a target="_blank" rel="noopener" href="https://localinference.eu">localinference.eu</a>. This site uses no cookies.</p>
 <p class="mark" aria-hidden="true">Dropcord</p>
 </div></footer>
 </body>
