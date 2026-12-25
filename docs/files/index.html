@@ -40,8 +40,9 @@
 <li><a href="#where-dropcord-keeps-its-data">Where Dropcord keeps its data</a></li>
 <li><a href="#backup-and-a-new-computer">Backup and a new computer</a></li>
 <li><a href="#files-in-your-agents">Files in your agents</a></li>
+<li><a href="#installing">Installing</a></li>
 <li><a href="#updating">Updating</a></li>
-<li><a href="#uninstalling-on-windows">Uninstalling on Windows</a></li>
+<li><a href="#uninstalling">Uninstalling</a></li>
 </ul></li>
 <li><a href="/docs/commands/">Commands</a></li>
 </ul></li><li><a href="/help/">Help, step by step</a></li></ul></nav>
@@ -71,14 +72,30 @@
 <p>If you lose <code class="whole">host.key</code>, all devices need new links. If you lose <code class="whole">client.json</code>, you need new links from your providers.</p>
 <h2 id="files-in-your-agents">Files in your agents</h2>
 <p>Connecting an agent adds <a href="/docs/apps/#what-connect-changes">one file to its settings folder</a>. Disconnect deletes it.</p>
+<h2 id="installing">Installing</h2>
+<table class="table"><thead><tr><th scope="col">System</th><th scope="col">Oldest version</th><th scope="col">Processor</th></tr></thead>
+<tbody><tr><th scope="row">Windows</th><td data-label="Oldest version">10</td><td data-label="Processor">Intel, AMD, ARM</td></tr>
+<tr><th scope="row">Mac</th><td data-label="Oldest version">macOS 11</td><td data-label="Processor">Apple, Intel</td></tr>
+<tr><th scope="row">Ubuntu, Debian</th><td data-label="Oldest version">Ubuntu 22.04, Debian 12</td><td data-label="Processor">Intel, AMD, ARM</td></tr>
+<tr><th scope="row">Fedora, openSUSE</th><td data-label="Oldest version">releases with WebKitGTK 4.1</td><td data-label="Processor">Intel, AMD, ARM</td></tr>
+<tr><th scope="row">other Linux, command only</th><td data-label="Oldest version">any</td><td data-label="Processor">Intel, AMD, ARM</td></tr></tbody></table>
+<p>An old computer can use a model from a faster one, it needs no graphics card. To share a model from a Mac you need an Apple processor, because oMLX runs only there.</p>
+<p>There is no public download yet. The programs are not signed by a company that Windows and macOS know, so both ask before the first start. Download Dropcord only from our website or from our GitHub.</p>
+<ul><li><strong>Windows:</strong> run the installer. If you see <strong>Windows protected your PC</strong>, click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+<li><strong>Mac:</strong> open the downloaded file and drag Dropcord to Applications. Open it there. When macOS says that it could not verify it, click <strong>Done</strong>. Then go to <strong>System Settings</strong>, <strong>Privacy &amp; Security</strong>, scroll down, click <strong>Open Anyway</strong> and confirm with your password. macOS asks again after each new version you download.</li>
+<li><strong>Ubuntu and Debian:</strong> <code>sudo apt install ./dropcord_*.deb</code>.</li>
+<li><strong>Fedora:</strong> <code>sudo dnf install ./dropcord-*.rpm</code>. <strong>openSUSE:</strong> <code>sudo zypper install --allow-unsigned-rpm ./dropcord-*.rpm</code>.</li>
+<li><strong>Other Linux and servers:</strong> the <code class="whole">dropcord</code> command without a window. It is one file that needs no other packages.</li></ul>
+<p>If Windows says that <strong>Smart App Control</strong> blocked the program, there is no button to allow it. Use another computer, or ask your administrator. Turning this protection off lowers the security of the whole computer.</p>
 <h2 id="updating">Updating</h2>
 <p>Run the new installer over the old version. Your settings, devices and links stay. Dropcord tells you about <a href="/docs/network/#new-versions">a new version</a>, but it does not install it by itself.</p>
-<h2 id="uninstalling-on-windows">Uninstalling on Windows</h2>
-<p>Uninstall Dropcord in the Windows settings. The uninstaller disconnects OpenCode, Codex and Claude Code, turns off the automatic start and removes the program. Then it asks whether to delete your data too. If you say no, everything works again after you install Dropcord again.</p>
+<h2 id="uninstalling">Uninstalling</h2>
+<p>On Windows, uninstall Dropcord in the Windows settings. The uninstaller disconnects OpenCode, Codex and Claude Code, turns off the automatic start and removes the program. Then it asks whether to delete your data too. If you say no, everything works again after you install Dropcord again.</p>
 <p>On Linux, disconnect agents first with <code>dropcord unconfigure &lt;app&gt;</code>. Then:</p>
-<ul><li><strong>The app with a window:</strong> turn off <strong>Start when I sign in</strong> in Settings, choose <strong>Quit and disconnect</strong> and run <code>sudo apt remove dropcord</code>.</li>
+<ul><li><strong>The app with a window:</strong> turn off <strong>Start when I sign in</strong> in Settings, choose <strong>Quit and disconnect</strong> and run <code>sudo apt remove dropcord</code>, on Fedora <code>sudo dnf remove dropcord</code>, on openSUSE <code>sudo zypper remove dropcord</code>.</li>
 <li><strong>The command only:</strong> stop the service and delete the program.</li></ul>
-<p>Your data folder stays. Delete it if you do not want to come back.</p>
+<p>On a Mac, disconnect agents and turn off <strong>Start when I sign in</strong> in the window, choose <strong>Quit and disconnect</strong> in Settings and move Dropcord from Applications to the Trash.</p>
+<p>On Linux and Mac your data folder stays. Delete it if you do not want to come back.</p>
 <p class="next">Next: <a href="/docs/commands/">Commands</a></p>
 </article></div>
 </main>
