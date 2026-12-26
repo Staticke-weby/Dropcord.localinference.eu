@@ -121,7 +121,7 @@
 <p>Next to the shared model, click <strong>Use in an app</strong>.</p>
 <dl>
 <div><dt>Codex or Claude Code</dt><dd>Click Connect, then start the agent with the command the window shows.</dd></div>
-<div><dt>OpenCode</dt><dd>Click Connect. Then type <code>/models</code> in OpenCode and choose <strong>auto</strong> from Dropcord.</dd></div>
+<div><dt>OpenCode</dt><dd>Click Connect. Then type <code>/models</code> in OpenCode and choose <strong>auto</strong> under the name of the person who shares it, for example Dropcord: Tom.</dd></div>
 <div><dt>Any other app</dt><dd>Add an OpenAI-compatible provider. Copy the Base URL and the model name <code>auto</code> from the window. If the app insists on an API key, type anything.</dd></div>
 <div><dt>Several shared models</dt><dd>Each has its own Base URL. The first is usually <code>http://127.0.0.1:11435/v1</code>, the next one ends with 11436. To keep working when one is off, turn on <a href="/docs/providers/#automatic-switching">automatic switching</a>.</dd></div>
 </dl></article>
@@ -241,19 +241,19 @@
 </dl></article>
 <article class="topic"><h3 id="opencode">OpenCode</h3><dl>
 <div><dt>What it is</dt><dd>An app that writes and edits code with an AI model. It is also a simple way to just chat with the model.</dd></div>
-<div><dt>What Connect does</dt><dd>It adds one small file to OpenCode with the shared model. Your own settings and other models stay as they are. You need OpenCode 2, older versions do not work.</dd></div>
-<div><dt>How the model looks there</dt><dd>The provider is Dropcord. The model is auto, with its real name in brackets.</dd></div>
-<div><dt>When you disconnect</dt><dd>The file is removed and OpenCode is as it was before.</dd></div>
-</dl><div class="more"><p>In the list of models you find it under the provider Dropcord as <strong>auto</strong> with the real name in brackets, for example auto (flash-next). In settings and commands it is <code>dropcord/auto</code>.</p><p>The file is a plugin called <code>dropcord.js</code> in the OpenCode settings folder. It asks Dropcord for the current model, so its name, context length and reasoning levels stay correct when the model changes. If you edit the file, Dropcord leaves it alone and tells you.</p></div></article>
+<div><dt>What Connect does</dt><dd>It adds one small file to OpenCode with the shared model. Your own settings and other models stay as they are, also those from other people. You need OpenCode 2, older versions do not work.</dd></div>
+<div><dt>How the model looks there</dt><dd>Each person has their own group, for example Dropcord: Tom. The model in it is auto, with its real name in brackets.</dd></div>
+<div><dt>When you disconnect</dt><dd>Only this model is removed. Everything else in OpenCode stays.</dd></div>
+</dl><div class="more"><p>In the list of models you find it under the name of the person who shares it, for example Dropcord: Tom, as <strong>auto</strong> with the real name in brackets, for example auto (flash-next). In settings and commands it is <code>dropcord/auto</code>. <a href="/docs/providers/#several-providers-in-one-agent">Models from several people</a> are side by side, the next ones are for example <code>dropcord-office/auto</code>.</p><p>The file is a plugin called <code>dropcord.js</code> in the OpenCode settings folder. It asks Dropcord for the current model, so its name, context length and reasoning levels stay correct when the model changes. If you edit the file, Dropcord leaves it alone and tells you.</p></div></article>
 <article class="topic"><h3 id="codex">Codex</h3><dl>
 <div><dt>What it is</dt><dd>The coding agent from OpenAI that runs in a terminal.</dd></div>
-<div><dt>What Connect does</dt><dd>It adds a separate profile to Codex. Only the command shown here uses the shared model. Plain codex works as before, with your own account.</dd></div>
+<div><dt>What Connect does</dt><dd>It adds a separate profile to Codex. Only the command shown here uses the shared model. Plain codex works as before, with your own account. Each person has a different command.</dd></div>
 <div><dt>What the other computer needs</dt><dd>An engine that supports the Responses interface. Basalt does.</dd></div>
 <div><dt>A warning when it starts</dt><dd>Codex says it has no metadata for the model auto. That is expected, Dropcord gives it the right context length.</dd></div>
 </dl><div class="more"><p>The file is <code>dropcord.config.toml</code> in the Codex settings folder, usually <code>.codex</code> in your home folder. Codex loads it only with <code>--profile dropcord</code>. If Codex does not know the profile, update it. When the model changes, Dropcord writes its new context length to the file, Codex reads it at the next start.</p></div></article>
 <article class="topic"><h3 id="claude">Claude Code</h3><dl>
 <div><dt>What it is</dt><dd>The coding agent from Anthropic that runs in a terminal.</dd></div>
-<div><dt>What Connect does</dt><dd>It adds a separate settings file. Only the command shown here uses the shared model. Plain claude works as before, with your own account.</dd></div>
+<div><dt>What Connect does</dt><dd>It adds a separate settings file. Only the command shown here uses the shared model. Plain claude works as before, with your own account. Each person has a different command.</dd></div>
 <div><dt>Not supported by Anthropic</dt><dd>They do not support Claude Code with other models. It works in our tests, but an update may break it. The cost it shows is made up, nobody bills it.</dd></div>
 <div><dt>What the other computer needs</dt><dd>An engine that supports the Messages interface, Basalt does, and a model with a context of at least 64K tokens.</dd></div>
 </dl><div class="more"><p>The file is <code>dropcord.json</code> in the Claude Code settings folder, usually <code>.claude</code> in your home folder. It is used only with <code>--settings</code>. Without it, Claude Code would expect room for a million tokens and a long conversation would fail. Read <a target="_blank" rel="noopener" href="https://code.claude.com/docs/en/llm-gateway">what Anthropic says about other models</a>.</p></div></article>

@@ -36,7 +36,7 @@
 <li><a href="#addresses">Addresses</a></li>
 <li><a href="#names">Names</a></li>
 <li><a href="#two-providers-with-the-same-model">Two providers with the same model</a></li>
-<li><a href="#which-provider-an-agent-uses">Which provider an agent uses</a></li>
+<li><a href="#several-providers-in-one-agent">Several providers in one agent</a></li>
 <li><a href="#automatic-switching">Automatic switching</a></li>
 <li><a href="#when-a-provider-is-not-available">When a provider is not available</a></li>
 <li><a href="#forgetting-a-provider">Forgetting a provider</a></li>
@@ -64,18 +64,26 @@
 <ul><li>They stay separate. In the window you see the same model twice, <strong>From Tom</strong> and <strong>From Office</strong>.</li>
 <li>Your apps cannot see whose model it is, only the address differs.</li>
 <li>Dropcord does not check whether it is really the same model. <a href="/docs/models/#is-it-really-that-model">Nobody can tell from the outside</a>.</li></ul>
-<h2 id="which-provider-an-agent-uses">Which provider an agent uses</h2>
-<p>OpenCode, Codex and Claude Code can each be connected to <strong>one provider at a time</strong>. The window shows it as <strong>used by OpenCode</strong> under the model.</p>
-<p>To switch, open <strong>Use in an app</strong> at the other provider and click Connect. The previous connection is replaced. On the command line it is <code>dropcord configure opencode &lt;provider&gt;</code>. Restart the agent afterwards.</p>
-<p>Different agents can use different providers, for example OpenCode one and Codex another. In other apps you can add each provider separately, with its own address.</p>
-<p>An agent can also use <a href="#automatic-switching">automatic switching</a> instead of one provider.</p>
+<h2 id="several-providers-in-one-agent">Several providers in one agent</h2>
+<p>OpenCode, Codex and Claude Code can use <strong>all your providers side by side</strong>. Open <strong>Use in an app</strong> at each provider you want there and click Connect. Connecting another one never replaces the previous ones.</p>
+<table class="table"><thead><tr><th scope="col">Agent</th><th scope="col">How you tell the providers apart</th></tr></thead>
+<tbody><tr><th scope="row">OpenCode</th><td data-label="How you tell the providers apart"><code class="whole">/models</code> shows each one under its own name, for example <strong>Dropcord: Tom</strong> and <strong>Dropcord: Office</strong>, even when both have the same model. The name is also next to the model you chose</td></tr>
+<tr><th scope="row">Codex</th><td data-label="How you tell the providers apart">each provider has its own command, for example <code>codex --profile dropcord</code> and <code>codex --profile dropcord-office</code></td></tr>
+<tr><th scope="row">Claude Code</th><td data-label="How you tell the providers apart">each provider has its own command with its own settings file</td></tr></tbody></table>
+<ul><li>In commands, the first provider you connect is <code class="whole">dropcord</code> and the next ones have their name added, for example <code class="whole">dropcord-office</code>. These names do not change later.</li>
+<li>When a provider loads a different model, only the name in brackets at that provider changes. OpenCode takes it over within about 10 seconds, the others stay as they are.</li>
+<li><strong>Disconnect</strong> removes only that one provider from the agent.</li>
+<li>The window shows it as <strong>used by OpenCode</strong> under the model.</li>
+<li>On the command line it is <code>dropcord configure opencode Office</code> and <code>dropcord unconfigure opencode Office</code>. Without a name, <code class="whole">unconfigure</code> removes all of them.</li></ul>
+<p>In other apps you can add each provider separately, with its own address.</p>
+<p><a href="#automatic-switching">Automatic switching</a> is one more item in the same list.</p>
 <h2 id="automatic-switching">Automatic switching</h2>
 <p>Your apps get one more address. Behind it are the providers you choose, in the order you choose. A request goes to the first one that can answer.</p>
 <p><strong>It is off until you turn it on.</strong> Whoever answers can read what your app sends, so Dropcord never adds anybody by itself, not even a provider you connect later. Choose only people you trust with everything your apps send.</p>
 <p>To turn it on, you need at least two providers:</p>
 <ul><li><strong>In the window:</strong> click <strong>Switch automatically when one is not available</strong>, tick the providers and move them into order.</li>
 <li><strong>On the command line:</strong> <code>dropcord backup &quot;Office&quot; &quot;Home&quot;</code>. Then <code>dropcord connect</code> without a name connects all of them, and <code>dropcord configure &lt;app&gt;</code> without a name uses the common address.</li></ul>
-<p>Agents that were connected to one of the chosen providers move to the common address by themselves. When you turn switching off, they go back to the first provider in the order. Restart Codex and Claude Code after that, OpenCode too. In other apps enter the new address yourself.</p>
+<p>Agents that were connected to one of the chosen providers get <strong>Automatic switching</strong> as one more choice, the providers themselves stay there too. Choose it in OpenCode with <code class="whole">/models</code> under <strong>Dropcord: Automatic switching</strong>, for Codex and Claude Code the window shows its command. When you turn switching off, this choice disappears. An agent that would have none of the chosen providers left gets the first one. In other apps enter the new address yourself.</p>
 <h3 id="when-it-switches">When it switches</h3>
 <table class="table"><thead><tr><th scope="col">What happens at the first provider</th><th scope="col">What Dropcord does</th></tr></thead>
 <tbody><tr><th scope="row">Computer off or offline, sharing paused, no model loaded, engine not running</th><td data-label="What Dropcord does">The request goes to the next one right away. If that is noticed only after the request was sent, it is sent again to the next one</td></tr>
@@ -105,7 +113,7 @@
 <tr><th scope="row">They come back</th><td data-label="What your app gets">Dropcord connects by itself within 30 seconds, or right away when an app sends a request</td></tr></tbody></table>
 <p>You lose nothing from the conversation, your app keeps it. Until the provider is back, switch the agent to another one as described above.</p>
 <h2 id="forgetting-a-provider">Forgetting a provider</h2>
-<p><strong>Forget</strong> in the window removes the provider from this computer, also from automatic switching, and disconnects the agents that used it. If only one provider would be left in the order, switching turns off and its agents stay with that one. On the command line, <code>dropcord hosts --remove &lt;name&gt;</code> only tells you which agent still points there, and you disconnect it with <code>dropcord unconfigure</code>. The provider still sees your device in their list until they remove it. To come back, you need a new invite link.</p>
+<p><strong>Forget</strong> in the window removes the provider from this computer, also from automatic switching, and disconnects the agents that used it. If only one provider would be left in the order, switching turns off and its agents stay with that one. On the command line, <code>dropcord hosts --remove &lt;name&gt;</code> does the same. The provider still sees your device in their list until they remove it. To come back, you need a new invite link.</p>
 <h2 id="usage">Usage</h2>
 <p>If a provider set limits for you, the window shows them under the model, for example <strong>1.2M of 5M tokens today</strong>. <code>dropcord hosts</code> and <code>dropcord status</code> show them too. The numbers update within 10 seconds, a day starts at midnight UTC. A provider with an older version of Dropcord does not send its limits, but they still apply.</p>
 <p><code>dropcord usage</code> and the Usage page show tokens for each provider and model separately. The provider counts them and sends you your part.</p>

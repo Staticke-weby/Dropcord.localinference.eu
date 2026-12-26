@@ -52,10 +52,10 @@
 <p>Every app talks to an address on its own computer, usually <code class="whole">http://127.0.0.1:11435/v1</code>. Dropcord carries the requests to the provider. It must be running on the client, but its window can be closed.</p>
 <h2 id="what-connect-changes">What Connect changes</h2>
 <table class="table"><thead><tr><th scope="col">Agent</th><th scope="col">File Dropcord adds</th><th scope="col">How you use the model</th></tr></thead>
-<tbody><tr><th scope="row">OpenCode 2</th><td data-label="File Dropcord adds"><code class="whole">plugins/dropcord.js</code></td><td data-label="How you use the model"><code class="whole">/models</code>, then <strong>auto</strong> from Dropcord</td></tr>
+<tbody><tr><th scope="row">OpenCode 2</th><td data-label="File Dropcord adds"><code class="whole">plugins/dropcord.js</code></td><td data-label="How you use the model"><code class="whole">/models</code>, then <strong>auto</strong> under the name of the provider</td></tr>
 <tr><th scope="row">Codex</th><td data-label="File Dropcord adds"><code class="whole">dropcord.config.toml</code></td><td data-label="How you use the model"><code>codex --profile dropcord</code></td></tr>
 <tr><th scope="row">Claude Code</th><td data-label="File Dropcord adds"><code class="whole">dropcord.json</code></td><td data-label="How you use the model"><code>claude --settings &quot;&lt;path to the file&gt;&quot;</code></td></tr></tbody></table>
-<p>It is always one new file. Your own settings, accounts and other models are not touched. Disconnect deletes the file.</p>
+<p>It is one new file for each provider. The next providers have their name in it, for example <code class="whole">dropcord-office.js</code>, and <a href="/docs/providers/#several-providers-in-one-agent">work side by side</a>. Your own settings, accounts and other models are not touched. Disconnect deletes the file of that provider.</p>
 <p>The file goes to the settings folder of the agent:</p>
 <table class="table"><thead><tr><th scope="col">Agent</th><th scope="col">Folder</th><th scope="col">Different if you set</th></tr></thead>
 <tbody><tr><th scope="row">OpenCode</th><td data-label="Folder"><code class="whole">.config/opencode</code> in your home folder</td><td data-label="Different if you set"><code class="whole">XDG_CONFIG_HOME</code></td></tr>
@@ -65,7 +65,7 @@
 <li><strong>If a file of that name already exists</strong> and is not from Dropcord, it is left alone.</li>
 <li>On Linux and Mac these folders are in the same place, in your home folder.</li></ul>
 <h2 id="opencode">OpenCode</h2>
-<ul><li><strong>Provider:</strong> Dropcord, in settings <code class="whole">dropcord</code>.</li>
+<ul><li><strong>Provider:</strong> Dropcord with the name of the person or computer, for example <strong>Dropcord: Tom</strong>. In settings <code class="whole">dropcord</code> for the first one, <code class="whole">dropcord-office</code> and so on for the next ones.</li>
 <li><strong>Model:</strong> <code class="whole">auto</code> with the real name in brackets, in settings and commands <code class="whole">dropcord/auto</code>.</li>
 <li><strong>Before the first connection</strong> only <code class="whole">auto</code> is shown. During an outage the last known name stays.</li>
 <li><strong>Default model:</strong> Dropcord does not change it. To start with the shared model, choose it in <code class="whole">/models</code> or run <code>opencode run -m dropcord/auto &quot;&lt;task&gt;&quot;</code>.</li>

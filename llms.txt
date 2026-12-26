@@ -68,8 +68,8 @@ This part runs on the computer that uses the model.
 | API key | any text, for example `dropcord`. It is not checked |
 | Context length, if the app asks | `context_length` from step 3 |
 
-- OpenCode 2, Codex and Claude Code: run `dropcord configure opencode`, `codex` or `claude`, nothing else. It adds one file and changes no settings of the user. `dropcord unconfigure <app>` undoes it.
-- OpenCode then offers the model `dropcord/auto`. Codex and Claude Code use the shared model only when started with the `command` that `configure --json` returns. Tell the user that command. Without it they work as before.
+- OpenCode 2, Codex and Claude Code: run `dropcord configure opencode`, `codex` or `claude`, nothing else. It adds one file and changes no settings of the user. With several providers, run it once for each one with its name: `dropcord configure opencode "Office"`. They stay side by side. `dropcord unconfigure <app> "Office"` removes one, without a name it removes all.
+- OpenCode then offers the `model` that `configure --json` returns, `dropcord/auto` for the first provider and for example `dropcord-office/auto` for the next one. Codex and Claude Code use the shared model only when started with the `command` that `configure --json` returns. Tell the user that command. Without it they work as before.
 - Codex reports missing metadata for the model `auto`. That is expected. If it does not know the profile, it needs an update.
 - Anthropic does not support Claude Code with other models. It works in our tests, but tell the user that an update may break it and that the cost it shows is not real.
 - Other apps: look up in their documentation how the installed version adds a custom provider. Never invent a setting. If you cannot look it up, write only what you are sure of and tell the user what is not verified.
