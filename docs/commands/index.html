@@ -39,6 +39,7 @@
 <li><a href="/docs/api/">API</a></li>
 <li><a href="/docs/errors/">Error messages</a></li>
 <li><a href="/docs/files/">Files, backup and removal</a></li>
+<li><a href="/docs/changes/">What is new in Dropcord</a></li>
 <li><a href="/docs/commands/" aria-current="page">Commands</a><ul>
 <li><a href="#for-every-command">For every command</a></li>
 <li><a href="#sharing-a-model">Sharing a model</a></li>
@@ -72,10 +73,11 @@
 <tr><th scope="row"><code>--model &lt;name&gt;</code></th><td data-label="Meaning">model to share if the engine does not report it, an empty value clears it</td></tr>
 <tr><th scope="row"><code>--parallel &lt;number&gt;</code></th><td data-label="Meaning">requests the engine handles at once, 4 by default</td></tr>
 <tr><th scope="row"><code>--share-on-battery true</code></th><td data-label="Meaning">share on battery too</td></tr>
+<tr><th scope="row"><code>--owner-first true</code></th><td data-label="Meaning"><a href="/docs/sharing/#your-own-use-first">your own use goes first</a>, others wait</td></tr>
 <tr><th scope="row"><code>--share-hours &lt;from-to&gt;</code></th><td data-label="Meaning">share only at <a href="/docs/sharing/#share-only-at-certain-times">this time of day</a>, for example <code class="whole">18:00-08:00</code>, an empty value means all day</td></tr>
 <tr><th scope="row"><code>--share-days &lt;days&gt;</code></th><td data-label="Meaning">share only on these days, for example <code class="whole">mon,tue</code>, an empty value means every day</td></tr>
 <tr><th scope="row"><code>--name &lt;name&gt;</code></th><td data-label="Meaning">name of this computer shown to others</td></tr></tbody></table>
-<p><code class="whole">--model</code>, <code class="whole">--share-on-battery</code>, <code class="whole">--share-hours</code> and <code class="whole">--share-days</code> apply right away, the rest after a restart of <code class="whole">serve</code>. The variables <code class="whole">RELAY_TOKEN</code> and <code class="whole">ENGINE_API_KEY</code> set the token of a private relay and the key of the engine.</p>
+<p><code class="whole">--model</code>, <code class="whole">--share-on-battery</code>, <code class="whole">--owner-first</code>, <code class="whole">--share-hours</code> and <code class="whole">--share-days</code> apply right away, the rest after a restart of <code class="whole">serve</code>. The variables <code class="whole">RELAY_TOKEN</code> and <code class="whole">ENGINE_API_KEY</code> set the token of a private relay and the key of the engine.</p>
 <h3 id="dropcord-serve">dropcord serve</h3>
 <p>Shares until you stop it. If the Dropcord window is running, it shares by itself and you do not need this command. On Linux, run it as a service with the file <code class="whole">dropcord.service</code> from the download:</p>
 <pre><code>mkdir -p ~/.local/bin ~/.config/systemd/user
@@ -144,10 +146,11 @@ loginctl enable-linger</code></pre>
 <h3 id="dropcord-usage">dropcord usage</h3>
 <p>Shows requests, input and output tokens by model and device or provider. <code>--days 7</code> limits it to a week, the default is 30 and the history has 90 days.</p>
 <h3 id="dropcord-updates">dropcord updates</h3>
-<p>Says whether there is a newer version than yours. Nothing is downloaded or installed.</p>
+<p>Says whether there is a newer version than yours. Nothing is downloaded or installed, <a href="/docs/files/#updating">one-click updates</a> are only in the window.</p>
 <table class="table"><thead><tr><th scope="col">Option</th><th scope="col">Meaning</th></tr></thead>
 <tbody><tr><th scope="row"><code>--check false</code></th><td data-label="Meaning">never <a href="/docs/network/#new-versions">ask our website</a>, also in the window</td></tr>
-<tr><th scope="row"><code>--check true</code></th><td data-label="Meaning">ask again, this is the default</td></tr></tbody></table>
+<tr><th scope="row"><code>--check true</code></th><td data-label="Meaning">ask again, this is the default</td></tr>
+<tr><th scope="row"><code class="whole">--notes</code></th><td data-label="Meaning">also print what is new in this version and in the previous ones, in <code class="whole">--json</code> as <code class="whole">releases</code></td></tr></tbody></table>
 <p><code>dropcord serve</code> prints the same line after it starts and then once a day. In <code class="whole">--json</code>, <code class="whole">update</code> has the <code class="whole">version</code>, the address of the <code class="whole">notes</code> that say what is new, and <code class="whole">safety</code>, which is <code class="whole">true</code> when the new version fixes a security problem in yours.</p>
 <h3 id="dropcord-guide">dropcord guide</h3>
 <p>Prints instructions for an AI agent that sets up sharing or connects apps. It works without the internet.</p>

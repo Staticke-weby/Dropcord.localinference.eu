@@ -41,6 +41,8 @@
 <li><a href="#limits-of-a-device">Limits of a device</a></li>
 <li><a href="#when-the-access-ends">When the access ends</a></li>
 <li><a href="#the-queue">The queue</a></li>
+<li><a href="#your-own-use-first">Your own use first</a></li>
+<li><a href="#notifications">Notifications</a></li>
 <li><a href="#pausing">Pausing</a></li>
 <li><a href="#share-only-at-certain-times">Share only at certain times</a></li>
 <li><a href="#how-tokens-are-counted">How tokens are counted</a></li>
@@ -50,6 +52,7 @@
 <li><a href="/docs/api/">API</a></li>
 <li><a href="/docs/errors/">Error messages</a></li>
 <li><a href="/docs/files/">Files, backup and removal</a></li>
+<li><a href="/docs/changes/">What is new in Dropcord</a></li>
 <li><a href="/docs/commands/">Commands</a></li>
 </ul></li><li><a href="/help/">Help, step by step</a></li></ul></nav>
 <article class="manual">
@@ -66,8 +69,9 @@
 <tr><th scope="row">Hide my IP address</th><td data-label="Default">off</td><td data-label="Applies">when sharing starts again</td></tr>
 <tr><th scope="row">Share while on battery</th><td data-label="Default">off</td><td data-label="Applies">right away</td></tr>
 <tr><th scope="row">Share only at certain times</th><td data-label="Default">off, so any time</td><td data-label="Applies">right away</td></tr>
-<tr><th scope="row"><a href="/docs/network/#when-a-relay-slows-down">Show notifications</a> when a relay slows down</th><td data-label="Default">on</td><td data-label="Applies">right away</td></tr>
-<tr><th scope="row">Start when I sign in</th><td data-label="Default">off</td><td data-label="Applies">at the next sign-in</td></tr>
+<tr><th scope="row"><a href="#your-own-use-first">My own use goes first</a></th><td data-label="Default">off</td><td data-label="Applies">right away</td></tr>
+<tr><th scope="row"><a href="#notifications">Show notifications</a></th><td data-label="Default">on</td><td data-label="Applies">right away</td></tr>
+<tr><th scope="row"><a href="#when-sharing-runs">Start when I sign in</a></th><td data-label="Default">on after you first share or add a model, off in version 0.1.0</td><td data-label="Applies">at the next sign-in</td></tr>
 <tr><th scope="row"><a href="/docs/network/#new-versions">Check for new versions</a></th><td data-label="Default">on</td><td data-label="Applies">right away</td></tr></tbody></table>
 <p>The window restarts sharing for you when you save. On the command line restart <code>dropcord serve</code>.</p>
 <h2 id="finding-the-engine">Finding the engine</h2>
@@ -105,7 +109,22 @@ dropcord devices set &quot;Anna's laptop&quot; --ends never</code></pre>
 <li>By default the access does not end.</li></ul>
 <h2 id="the-queue">The queue</h2>
 <p>The setting <strong>Requests at once from everyone</strong> says how many requests your engine gets at the same time. The others wait in the order they came, for up to 5 minutes. After that they get <a href="/docs/errors/#errors-in-your-app"><code class="whole">queue_timeout</code></a>.</p>
-<p>If your engine has its own setting for parallel requests, use the same number. Your own apps talk to the engine directly, so Dropcord does not see them and cannot give them priority. When you need the model for yourself, pause sharing.</p>
+<p>If your engine has its own setting for parallel requests, use the same number. </p>
+<h2 id="your-own-use-first">Your own use first</h2>
+<p>Your own apps talk to the engine directly, so Dropcord does not see their requests. With <strong>My own use goes first</strong> in Settings, or <code>dropcord setup --owner-first true</code>, it asks the engine before each request from others whether it works on something that did not come from Dropcord. While it does, the request waits.</p>
+<ul><li>They continue when the engine has done nothing for you for 3 seconds. A coding agent makes short breaks between requests, and those do not let the others in.</li>
+<li>The wait counts into the 5 minutes of the queue. After that they get <a href="/docs/errors/#errors-in-your-app"><code class="whole">queue_timeout</code></a>.</li>
+<li>Answers that already started are not interrupted.</li>
+<li>The first request of yours after a longer break may meet an answer that is already running.</li>
+<li><strong>The engine must report what it is doing.</strong> Basalt does, at <code class="whole">/v1/status</code>. Dropcord also understands <code class="whole">/slots</code> of llama.cpp, which we have not tried yet. With other engines the setting has no effect, and Dropcord says so.</li></ul>
+<p>If you do not want to share at all for a while, <a href="#pausing">pause sharing</a> instead.</p>
+<h2 id="notifications">Notifications</h2>
+<p>The system shows a short message when</p>
+<ul><li>a new device used its invite link,</li>
+<li>a device used up its tokens for today,</li>
+<li>sharing paused because the computer runs on battery,</li>
+<li><a href="/docs/network/#when-a-relay-slows-down">a relay server is slow</a>.</li></ul>
+<p>You get the same message at most once a day, and none about devices and battery while you are looking at the window. Click a message to open Dropcord. To turn them all off, clear <strong>Show notifications</strong> in Settings. Only the app with a window shows them.</p>
 <h2 id="pausing">Pausing</h2>
 <table class="table"><thead><tr><td></td><th scope="col">Answers in progress</th><th scope="col">New and waiting requests</th><th scope="col">Access</th></tr></thead>
 <tbody><tr><th scope="row">Pause everyone</th><td data-label="Answers in progress">finish</td><td data-label="New and waiting requests">refused with <code class="whole">sharing_paused</code></td><td data-label="Access">stays</td></tr>
@@ -132,7 +151,7 @@ dropcord devices set &quot;Anna's laptop&quot; --ends never</code></pre>
 <h2 id="when-sharing-runs">When sharing runs</h2>
 <ul><li>Closing the window does not stop it. To open it again, start Dropcord again or use its icon near the clock, if your system shows one. <strong>Quit and disconnect</strong> in Settings or in the menu of the icon ends it.</li>
 <li>When the computer sleeps, sharing sleeps too. Set Windows not to sleep if others depend on it.</li>
-<li>After a restart it runs again only with <strong>Start when I sign in</strong> turned on, and after you sign in. On a server, run it as <a href="/docs/commands/#dropcord-serve">a service</a>.</li></ul>
+<li>After a restart it runs again when you sign in, if <strong>Start when I sign in</strong> is on. The window turns it on once, when you first share or add a model. If you turn it off, it stays off. Version 0.1.0 does not turn it on by itself, and an update from it changes nothing, so check it in Settings. On a server, run it as <a href="/docs/commands/#dropcord-serve">a service</a>.</li></ul>
 <p class="next">Next: <a href="/docs/network/">Network</a></p>
 </article></div>
 </main>

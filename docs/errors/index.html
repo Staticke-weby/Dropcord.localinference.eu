@@ -45,6 +45,7 @@
 <li><a href="#report-a-problem">Report a problem</a></li>
 </ul></li>
 <li><a href="/docs/files/">Files, backup and removal</a></li>
+<li><a href="/docs/changes/">What is new in Dropcord</a></li>
 <li><a href="/docs/commands/">Commands</a></li>
 </ul></li><li><a href="/help/">Help, step by step</a></li></ul></nav>
 <article class="manual">
@@ -75,9 +76,9 @@
 <tr><th scope="row">503</th><td data-label="Code"><code class="whole">model_not_loaded</code></td><td data-label="Message">the provider has no model loaded right now</td><td data-label="What to do">wait until they load one</td></tr>
 <tr><th scope="row">503</th><td data-label="Code"><code class="whole">model_not_loaded</code></td><td data-label="Message">the provider has not chosen a model to share yet</td><td data-label="What to do">they have to choose the model in Dropcord</td></tr>
 <tr><th scope="row">503</th><td data-label="Code"><code class="whole">model_not_loaded</code></td><td data-label="Message">the provider does not have the model … loaded right now</td><td data-label="What to do">use <code class="whole">auto</code></td></tr>
-<tr><th scope="row">503</th><td data-label="Code"><code class="whole">sharing_paused</code></td><td data-label="Message">the provider paused sharing, try again later</td><td data-label="What to do">they need the model, are on battery or share only at certain times</td></tr>
+<tr><th scope="row">503</th><td data-label="Code"><code class="whole">sharing_paused</code></td><td data-label="Message">the provider paused sharing, try again later</td><td data-label="What to do">they need the model, are on battery, share only at certain times or are just updating Dropcord</td></tr>
 <tr><th scope="row">503</th><td data-label="Code"><code class="whole">no_provider_available</code></td><td data-label="Message">no provider can answer right now (…)</td><td data-label="What to do">with <a href="/docs/providers/#automatic-switching">automatic switching</a>, nobody in the order could answer. The brackets say why for each of them</td></tr>
-<tr><th scope="row">503</th><td data-label="Code"><code class="whole">queue_timeout</code></td><td data-label="Message">the engine is busy, try again later</td><td data-label="What to do">too many people use it at once</td></tr></tbody></table>
+<tr><th scope="row">503</th><td data-label="Code"><code class="whole">queue_timeout</code></td><td data-label="Message">the engine is busy, try again later</td><td data-label="What to do">too many people use it at once, or the provider <a href="/docs/sharing/#your-own-use-first">uses the model alone</a></td></tr></tbody></table>
 <p>Codes <code class="whole">context_length_exceeded</code> and <code class="whole">engine_error</code> stand for an error of the provider's engine. They keep its status, so it can also be a different one than in the table. The original text stays on the provider's computer, because it could describe that computer.</p>
 <p><strong>Connection refused</strong> means that nothing listens at the address. Start Dropcord on the same computer as the app and compare the number at the end of the address.</p>
 <h2 id="when-you-use-an-invite-link">When you use an invite link</h2>

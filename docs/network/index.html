@@ -47,6 +47,7 @@
 <li><a href="/docs/api/">API</a></li>
 <li><a href="/docs/errors/">Error messages</a></li>
 <li><a href="/docs/files/">Files, backup and removal</a></li>
+<li><a href="/docs/changes/">What is new in Dropcord</a></li>
 <li><a href="/docs/commands/">Commands</a></li>
 </ul></li><li><a href="/help/">Help, step by step</a></li></ul></nav>
 <article class="manual">
@@ -70,13 +71,13 @@
 <li>If only certain addresses are allowed, add the address of the relay with port 443.</li></ul>
 <h2 id="new-versions">New versions</h2>
 <p>Dropcord has no telemetry: it does not measure how you use it and sends no statistics or crash reports.</p>
-<p>Dropcord reads <code>https://dropcord.localinference.eu/version.json</code>, a small file with the number of the newest version. This is the only thing it asks our website for.</p>
+<p>Dropcord reads <code>https://dropcord.localinference.eu/version.json</code>, a small file with the number of the newest version. This is the only thing it asks our website for by itself.</p>
 <table class="table"><thead><tr><th scope="col">Who asks</th><th scope="col">When</th></tr></thead>
 <tbody><tr><th scope="row">the window and <code>dropcord serve</code></th><td data-label="When">after they start and then once a day. If the website cannot be reached, again in an hour</td></tr>
 <tr><th scope="row"><code>dropcord status</code> and <code>dropcord updates</code></th><td data-label="When">each time you run them. They wait 2 seconds at most</td></tr>
 <tr><th scope="row"><code>dropcord connect</code> and <code>dropcord sandbox</code></th><td data-label="When">never</td></tr></tbody></table>
 <ul><li>The request contains nothing about you, your version or your models. The website sees your IP address, like with any visit.</li>
-<li>Nothing is downloaded or installed. If there is no answer, Dropcord says nothing and works as before.</li>
+<li>Nothing is downloaded or installed until you click <a href="/docs/files/#updating">Update now</a>. If there is no answer, Dropcord says nothing and works as before.</li>
 <li>To turn it off, clear <strong>Check for new versions</strong> in Settings, or run <code>dropcord updates --check false</code>. Both change the same setting. A running <code>dropcord serve</code> stops asking too.</li>
 <li>In a company network, allow <code class="whole">dropcord.localinference.eu</code> with port 443, or turn the check off. The proxy settings above apply here too.</li></ul>
 <h2 id="limits-of-the-server-test">Limits of the server Test</h2>
@@ -88,7 +89,7 @@
 <tr><th scope="row">the server used up its data for the month</th><td data-label="Who is slow">everyone who uses the server</td><td data-label="When it ends">when the next month starts</td></tr></tbody></table>
 <ul><li><strong>Both sides see it</strong>, because a slow connection of one side makes the answers slow on the other. The message says whose connection it is.</li>
 <li><strong>In the window</strong> there is a message on the main page, and the icon near the clock has an orange dot for as long as it lasts.</li>
-<li><strong>The system shows one notification</strong>, at most once a day for each server. To turn it off, clear <strong>Show notifications</strong> in Settings.</li>
+<li><strong>The system shows one notification</strong>, at most once a day for each server. To turn it off, clear <a href="/docs/sharing/#notifications">Show notifications</a> in Settings.</li>
 <li><strong>On the command line</strong> it is among the <code class="whole">warnings</code> of <code>dropcord status</code>. With <code class="whole">--json</code>, <code class="whole">relay_slowed</code> lists the <code class="whole">relay</code>, <code class="whole">who</code> (<code class="whole">null</code> means this computer) and the <code class="whole">cause</code>, <code class="whole">address</code> or <code class="whole">server</code>.</li></ul>
 <p>The two sides tell each other over their encrypted connection. Dropcord reads the state of a server from the list at the address where the server reports its load. Your own relay has no such limit, so nothing is asked there.</p>
 <h2 id="changing-the-relay">Changing the relay</h2>

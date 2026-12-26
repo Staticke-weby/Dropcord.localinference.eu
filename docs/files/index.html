@@ -46,6 +46,7 @@
 <li><a href="#updating">Updating</a></li>
 <li><a href="#uninstalling">Uninstalling</a></li>
 </ul></li>
+<li><a href="/docs/changes/">What is new in Dropcord</a></li>
 <li><a href="/docs/commands/">Commands</a></li>
 </ul></li><li><a href="/help/">Help, step by step</a></li></ul></nav>
 <article class="manual">
@@ -59,8 +60,10 @@
 <tbody><tr><th scope="row"><code class="whole">host.json</code></th><td data-label="Content">settings of sharing, engine key, relay token, devices and their limits</td><td data-label="Secret">yes</td></tr>
 <tr><th scope="row"><code class="whole">host.key</code></th><td data-label="Content">identity of this computer as a provider</td><td data-label="Secret">yes</td></tr>
 <tr><th scope="row"><code class="whole">client.json</code></th><td data-label="Content">providers you use, your keys for them, relay tokens, the order for automatic switching</td><td data-label="Secret">yes</td></tr>
-<tr><th scope="row"><code class="whole">app.json</code></th><td data-label="Content">whether to <a href="/docs/network/#new-versions">check for new versions</a>, created when you change it</td><td data-label="Secret">no</td></tr>
-<tr><th scope="row"><code class="whole">notices.json</code></th><td data-label="Content">whether to notify you about <a href="/docs/network/#when-a-relay-slows-down">a slow relay</a> and when it did, created when needed</td><td data-label="Secret">no</td></tr>
+<tr><th scope="row"><code class="whole">app.json</code></th><td data-label="Content">whether to <a href="/docs/network/#new-versions">check for new versions</a> and the version whose news you have seen</td><td data-label="Secret">no</td></tr>
+<tr><th scope="row"><code class="whole">update</code></th><td data-label="Content">folder with a downloaded update, deleted at the next start</td><td data-label="Secret">no</td></tr>
+<tr><th scope="row"><code class="whole">notices.json</code></th><td data-label="Content">whether to show <a href="/docs/sharing/#notifications">notifications</a> and when it last did, including names of devices that reached their limit</td><td data-label="Secret">no</td></tr>
+<tr><th scope="row"><code class="whole">autostart-decided</code></th><td data-label="Content">empty, says that <strong>Start when I sign in</strong> was already turned on or off once</td><td data-label="Secret">no</td></tr>
 <tr><th scope="row"><code class="whole">shared.json</code></th><td data-label="Content">tokens used by your devices, 90 days</td><td data-label="Secret">no</td></tr>
 <tr><th scope="row"><code class="whole">used.json</code></th><td data-label="Content">tokens you used from others, 90 days</td><td data-label="Secret">no</td></tr>
 <tr><th scope="row"><code class="whole">status.json</code></th><td data-label="Content">current state for <code>dropcord status</code></td><td data-label="Secret">no</td></tr></tbody></table>
@@ -93,7 +96,15 @@
 <pre><code>curl -fsSL https://github.com/LOCALinference-eu/Dropcord/releases/latest/download/dropcord-linux-$(uname -m).tar.gz | tar -xz -C /usr/local/bin --strip-components=1 dropcord-linux-$(uname -m)/dropcord</code></pre>
 <p>If Windows says that <strong>Smart App Control</strong> blocked the program, there is no button to allow it. Use another computer, or ask your administrator. Turning this protection off lowers the security of the whole computer.</p>
 <h2 id="updating">Updating</h2>
-<p>Run the new installer over the old version. Your settings, devices and links stay. Dropcord tells you about <a href="/docs/network/#new-versions">a new version</a>, but it does not install it by itself.</p>
+<p>When there is <a href="/docs/network/#new-versions">a new version</a>, the window shows it at the top. Your settings, devices and links stay.</p>
+<p><strong>With one click</strong>, from version 0.2.0 on. <strong>Update now</strong>:</p>
+<ol><li>downloads the list of files from our website and checks its signature. The app accepts only a list signed with our key,</li>
+<li>downloads the file for your system from GitHub and compares its size and SHA-256 with the signed list,</li>
+<li>waits for answers in progress, 3 minutes at most. New requests get <a href="/docs/errors/#errors-in-your-app"><code class="whole">sharing_paused</code></a> meanwhile,</li>
+<li>installs the new version and opens it. On Linux your system asks for the administrator password, before step 3.</li></ol>
+<p>If you use a model from someone else, your apps lose the connection for the moment when Dropcord restarts. If anything fails, the previous version stays and the window says what happened.</p>
+<p><strong>By hand</strong>, run the new installer over the old version. You need this for the update from 0.1.0, for the ZIP version for Windows and for the command on a server. The button is also missing if you use another data folder or if <code class="whole">pkexec</code> is missing on Linux.</p>
+<p>After an update the window shows <strong>what is new</strong>, including the versions you skipped. All of it is in Settings under <strong>What is new</strong>, or in <code>dropcord updates --notes</code>.</p>
 <h2 id="uninstalling">Uninstalling</h2>
 <p>On Windows, uninstall Dropcord in the Windows settings. The uninstaller disconnects OpenCode, Codex and Claude Code, turns off the automatic start and removes the program. Then it asks whether to delete your data too. If you say no, everything works again after you install Dropcord again.</p>
 <p>On Linux, disconnect agents first with <code>dropcord unconfigure &lt;app&gt;</code>. Then:</p>
@@ -101,7 +112,7 @@
 <li><strong>The command only:</strong> stop the service and delete the program.</li></ul>
 <p>On a Mac, disconnect agents and turn off <strong>Start when I sign in</strong> in the window, choose <strong>Quit and disconnect</strong> in Settings and move Dropcord from Applications to the Trash.</p>
 <p>On Linux and Mac your data folder stays. Delete it if you do not want to come back.</p>
-<p class="next">Next: <a href="/docs/commands/">Commands</a></p>
+<p class="next">Next: <a href="/docs/changes/">What is new in Dropcord</a></p>
 </article></div>
 </main>
 <footer><div class="wrap">

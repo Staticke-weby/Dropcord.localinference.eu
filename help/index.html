@@ -78,6 +78,7 @@
 <li><a href="#parallel">Requests at once from everyone</a></li>
 <li><a href="#autostart">Start when I sign in</a></li>
 <li><a href="#battery">Share while on battery</a></li>
+<li><a href="#owner_first">My own use goes first</a></li>
 <li><a href="#schedule">Share only at certain times</a></li>
 </ul></li>
 <li><a href="#inviting">Invites and limits</a><ul>
@@ -217,13 +218,13 @@
 </dl><div class="more"><p>It is off until you choose at least two providers. If the connection breaks before the answer begins, the same request goes to the next one within seconds. An answer that has already started breaks off, and your next request goes elsewhere. The documentation lists <a href="/docs/providers/#when-it-switches">every case</a>.</p></div></article>
 <article class="topic"><h3 id="updates">Check for new versions</h3><dl>
 <div><dt>What happens</dt><dd>After it starts and then once a day, Dropcord asks our website for the number of the newest version. It sends nothing about you, but the website sees your IP address, like with any visit.</dd></div>
-<div><dt>When there is a new one</dt><dd>You see it at the top of this window. Nothing is downloaded or installed by itself.</dd></div>
+<div><dt>When there is a new one</dt><dd>You see it at the top of this window. Update now downloads it from GitHub, checks our signature, lets answers in progress finish and starts the new version. Nothing is downloaded or installed until you click. If the button is missing, download the new version from our website.</dd></div>
 <div><dt>If it is off</dt><dd>Dropcord never asks. Then look at our website from time to time, a new version may fix a security problem.</dd></div>
 </dl></article>
 <article class="topic"><h3 id="notices">Notifications</h3><dl>
-<div><dt>What happens</dt><dd>The system shows a short message when a relay server slows you or the other side down. Click it to open this window.</dd></div>
-<div><dt>How often</dt><dd>Once a day for each server at most. The icon near the clock has an orange dot for as long as it lasts.</dd></div>
-<div><dt>If it is off</dt><dd>You still see it in this window and on the icon.</dd></div>
+<div><dt>What happens</dt><dd>The system shows a short message when a new device connects, when a device uses up its tokens for today, when sharing pauses on battery, and when a relay server slows you or the other side down. Click it to open this window.</dd></div>
+<div><dt>How often</dt><dd>Once a day about the same thing at most, and not while you are looking at this window. When a relay server is slow, the icon near the clock has an orange dot for as long as it lasts.</dd></div>
+<div><dt>If it is off</dt><dd>You still see everything in this window.</dd></div>
 </dl></article>
 </section>
 <section class="group">
@@ -312,12 +313,19 @@
 <div><dt>What to choose</dt><dd>More at once means each answer is slower. If your engine has its own setting for this, use the same number.</dd></div>
 </dl><div class="more"><p>Engines such as llama.cpp and vLLM have their own setting for the number of parallel requests. If Dropcord sends more than the engine can handle, the rest waits inside the engine, where Dropcord cannot keep the order fair.</p></div></article>
 <article class="topic"><h3 id="autostart">Start when I sign in</h3><dl>
-<div><dt>What happens</dt><dd>After you restart the computer and sign in, sharing starts by itself without opening a window.</dd></div>
-<div><dt>If it is off</dt><dd>You need to open Dropcord after each restart. Until then nobody can use your model.</dd></div>
+<div><dt>What happens</dt><dd>After you restart the computer and sign in, Dropcord starts by itself without opening a window. Sharing and your connections continue.</dd></div>
+<div><dt>Who turns it on</dt><dd>Dropcord does it once, when you first share or add a model, so that a restart does not cut anybody off. If you turn it off, it stays off.</dd></div>
+<div><dt>If it is off</dt><dd>You need to open Dropcord after each restart. Until then nobody can use your model and you cannot use the models of others.</dd></div>
 </dl></article>
 <article class="topic"><h3 id="battery">Share while on battery</h3><dl>
 <div><dt>Why it is off</dt><dd>Running a model drains the battery quickly.</dd></div>
 <div><dt>What happens</dt><dd>When you unplug, answers in progress finish and new requests get a message to try again later. Sharing resumes when you plug in.</dd></div>
+</dl></article>
+<article class="topic"><h3 id="owner_first">My own use goes first</h3><dl>
+<div><dt>What it is for</dt><dd>You run the model and want it fast for yourself. While it works for you on this computer, requests from others wait in a queue.</dd></div>
+<div><dt>What others notice</dt><dd>Their answers start later. After 5 minutes of waiting they are told that the model is busy.</dd></div>
+<div><dt>When you stop</dt><dd>The others continue about 3 seconds after your last request. Answers that already started are not interrupted.</dd></div>
+<div><dt>Which engines</dt><dd>The engine must report what it is doing. Basalt does. With an engine that does not, nobody waits.</dd></div>
 </dl></article>
 <article class="topic"><h3 id="schedule">Share only at certain times</h3><dl>
 <div><dt>What happens</dt><dd>At the start sharing turns on by itself. At the end, answers in progress finish and new requests get a message to try again later.</dd></div>
