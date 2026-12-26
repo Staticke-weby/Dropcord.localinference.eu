@@ -213,8 +213,8 @@ pre { margin-top: 14px; padding: 20px 22px; overflow-x: auto; background: var(--
 pre code { font-size: .84rem; overflow-wrap: normal; }
 pre.wraps { white-space: pre-wrap; }
 pre.wraps code { overflow-wrap: anywhere; }
-.copy { position: relative; min-width: 0; }
-.copy > pre { padding-right: 96px; }
+.copy { position: relative; min-width: 0; padding-right: 88px; border-radius: 16px; background: var(--deep); }
+.copy > pre { padding-right: 0; background: none; border-radius: 0; }
 .copy > button { position: absolute; top: 12px; right: 12px; min-width: 70px; padding: 5px 12px; border: 0; border-radius: 999px; background: #1d4a43; color: #dff1ec; font-family: inherit; font-size: .84rem; font-weight: 600; line-height: 1.4; cursor: pointer; }
 .copy > button:hover { background: #2a6259; }
 summary { cursor: pointer; }

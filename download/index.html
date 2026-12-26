@@ -40,7 +40,7 @@
   <table class="reads downloads">
     <tr><th scope="row">Windows</th><td><p class="files"><a class="button" href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.1.0/Dropcord-0.1.0-windows-x64-setup.exe">Download for Intel or AMD</a><span class="muted"> 11 MB</span> <a href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.1.0/Dropcord-0.1.0-windows-arm64-setup.exe">for ARM</a><span class="muted"> 10 MB</span></p>
       <p>Windows 10 or newer. If the browser warns you, choose to keep the file, and if Windows does, click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
-      <details><summary>Or install it from a terminal, without the browser</summary>
+      <details><summary>Or install it from a terminal</summary>
       <p id="terminal">Open <strong>Terminal</strong> or <strong>PowerShell</strong> from the Start menu and download it. On a computer with an Intel or AMD processor:</p>
       <pre class="wraps"><code>curl.exe -Lo dropcord-setup.exe https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.1.0/Dropcord-0.1.0-windows-x64-setup.exe</code></pre>
       <p>With an ARM processor:</p>
@@ -52,13 +52,40 @@
       <p>If Smart App Control blocks it, <a href="/docs/files/#installing">see what to do</a>.</p>
       </details></td></tr>
     <tr><th scope="row">Mac</th><td><p class="files"><a class="button" href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.1.0/Dropcord-0.1.0-macos.dmg">Download for Mac</a><span class="muted"> 36 MB</span></p>
-      <p>macOS 11 or newer, Apple and Intel processors. The first time, allow it in <strong>System Settings &rarr; Privacy &amp; Security &rarr; Open Anyway</strong>.</p></td></tr>
+      <p>macOS 11 or newer, Apple and Intel processors. The first time, allow it in <strong>System Settings &rarr; Privacy &amp; Security &rarr; Open Anyway</strong>.</p>
+      <details><summary>Or install it from a terminal</summary>
+      <pre class="wraps"><code>curl -fLO https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.1.0/Dropcord-0.1.0-macos.dmg
+hdiutil attach -nobrowse Dropcord-0.1.0-macos.dmg
+cp -R /Volumes/Dropcord/Dropcord.app /Applications/
+hdiutil detach /Volumes/Dropcord
+open /Applications/Dropcord.app</code></pre>
+      <p>The command <code>dropcord</code> is inside the app: <code>/Applications/Dropcord.app/Contents/MacOS/dropcord</code>. A container or sandbox on a Mac runs Linux, so use the <a href="#linux">last row</a> there.</p>
+      </details></td></tr>
     <tr><th scope="row">Ubuntu, Debian</th><td><p class="files"><a class="button" href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.1.0/dropcord_0.1.0_amd64.deb">Download for Intel or AMD</a><span class="muted"> 13 MB</span> <a href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.1.0/dropcord_0.1.0_arm64.deb">for ARM</a><span class="muted"> 11 MB</span></p>
-      <p>Ubuntu 22.04, Debian 12 or newer. Install it with <code>sudo apt install ./dropcord_0.1.0_amd64.deb</code>.</p></td></tr>
+      <p>Ubuntu 22.04, Debian 12 or newer. Install it with <code>sudo apt install ./dropcord_0.1.0_amd64.deb</code>.</p>
+      <details><summary>Or install it from a terminal</summary>
+      <pre class="wraps"><code>curl -fLO https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.1.0/dropcord_0.1.0_$(dpkg --print-architecture).deb
+sudo apt install ./dropcord_0.1.0_$(dpkg --print-architecture).deb</code></pre>
+      </details></td></tr>
     <tr><th scope="row">Fedora, openSUSE</th><td><p class="files"><a class="button" href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.1.0/dropcord-0.1.0.x86_64.rpm">Download for Intel or AMD</a><span class="muted"> 9 MB</span> <a href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.1.0/dropcord-0.1.0.aarch64.rpm">for ARM</a><span class="muted"> 8 MB</span></p>
-      <p>Install it with <code>sudo dnf install ./dropcord-0.1.0.x86_64.rpm</code>, on openSUSE with <code>sudo zypper install --allow-unsigned-rpm ./dropcord-0.1.0.x86_64.rpm</code>.</p></td></tr>
+      <p>Install it with <code>sudo dnf install ./dropcord-0.1.0.x86_64.rpm</code>, on openSUSE with <code>sudo zypper install --allow-unsigned-rpm ./dropcord-0.1.0.x86_64.rpm</code>.</p>
+      <details><summary>Or install it from a terminal</summary>
+      <p>Fedora:</p>
+      <pre class="wraps"><code>sudo dnf install https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.1.0/dropcord-0.1.0.$(uname -m).rpm</code></pre>
+      <p>openSUSE:</p>
+      <pre class="wraps"><code>sudo zypper install --allow-unsigned-rpm https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.1.0/dropcord-0.1.0.$(uname -m).rpm</code></pre>
+      </details></td></tr>
     <tr><th scope="row">Linux server or sandbox</th><td><p class="files"><a class="button" href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.1.0/dropcord-linux-x86_64.tar.gz">Download for Intel or AMD</a><span class="muted"> 8 MB</span> <a href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.1.0/dropcord-linux-aarch64.tar.gz">for ARM</a><span class="muted"> 8 MB</span></p>
-      <p>The <code>dropcord</code> command without a window. It is one file for any Linux. An AI agent can set it up, start with <code>dropcord guide</code>.</p></td></tr>
+      <p>The <code>dropcord</code> command without a window. It is one file for any Linux. An AI agent can set it up, start with <code>dropcord guide</code>.</p>
+      <details><summary>Or install it from a terminal</summary>
+      <p id="linux">On a server. It works for Intel, AMD and ARM and needs no root rights:</p>
+      <pre class="wraps"><code>curl -fsSL https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.1.0/dropcord-linux-$(uname -m).tar.gz | tar -xz
+cd dropcord-linux-$(uname -m)
+./dropcord guide</code></pre>
+      <p>In a container or sandbox, also on a Mac. This puts the command <code>dropcord</code> among the others:</p>
+      <pre class="wraps"><code>curl -fsSL https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.1.0/dropcord-linux-$(uname -m).tar.gz | tar -xz -C /usr/local/bin --strip-components=1 dropcord-linux-$(uname -m)/dropcord</code></pre>
+      <p>Then <a href="/sandbox/">start the agent with your model</a>.</p>
+      </details></td></tr>
   </table>
 </section>
 

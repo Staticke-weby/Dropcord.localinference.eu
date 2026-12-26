@@ -19,6 +19,7 @@
 <link rel="apple-touch-icon" href="/img/icon.png">
 <link rel="stylesheet" href="/style.css">
 <meta name="theme-color" content="#175c54">
+<script type="module" src="/copy.js"></script>
 <script defer src="/count.js" data-host-url="https://navstevnost.pikapod.net" data-website-id="d68b87a9-bf73-49d9-a672-1badc4147e52" data-domains="dropcord.localinference.eu" data-exclude-hash="true"></script>
 </head>
 <body>
@@ -87,7 +88,9 @@
 <li><strong>Mac:</strong> open the downloaded file and drag Dropcord to Applications. Open it there. When macOS says that it could not verify it, click <strong>Done</strong>. Then go to <strong>System Settings</strong>, <strong>Privacy &amp; Security</strong>, scroll down, click <strong>Open Anyway</strong> and confirm with your password. macOS asks again after each new version you download.</li>
 <li><strong>Ubuntu and Debian:</strong> <code>sudo apt install ./dropcord_*.deb</code>.</li>
 <li><strong>Fedora:</strong> <code>sudo dnf install ./dropcord-*.rpm</code>. <strong>openSUSE:</strong> <code>sudo zypper install --allow-unsigned-rpm ./dropcord-*.rpm</code>.</li>
-<li><strong>Other Linux and servers:</strong> the <code class="whole">dropcord</code> command without a window. It is one file that needs no other packages.</li></ul>
+<li><strong>Other Linux, servers, containers and sandboxes:</strong> the <code class="whole">dropcord</code> command without a window. It is one file that needs no other packages.</li></ul>
+<p>To install without a browser, open <strong>Or install it from a terminal</strong> under your system on the <a href="/download/">download page</a>. For a container or sandbox, also on a Mac, it is this one command:</p>
+<pre><code>curl -fsSL https://github.com/LOCALinference-eu/Dropcord/releases/latest/download/dropcord-linux-$(uname -m).tar.gz | tar -xz -C /usr/local/bin --strip-components=1 dropcord-linux-$(uname -m)/dropcord</code></pre>
 <p>If Windows says that <strong>Smart App Control</strong> blocked the program, there is no button to allow it. Use another computer, or ask your administrator. Turning this protection off lowers the security of the whole computer.</p>
 <h2 id="updating">Updating</h2>
 <p>Run the new installer over the old version. Your settings, devices and links stay. Dropcord tells you about <a href="/docs/network/#new-versions">a new version</a>, but it does not install it by itself.</p>

@@ -37,6 +37,9 @@
 
 <section class="wrap text first">
   <h2>One command starts the agent with your model</h2>
+  <p>Install Dropcord in the sandbox. This works for Intel, AMD and ARM, also in a container on a Mac or Windows:</p>
+  <pre class="wraps"><code>curl -fsSL https://github.com/LOCALinference-eu/Dropcord/releases/latest/download/dropcord-linux-$(uname -m).tar.gz | tar -xz -C /usr/local/bin --strip-components=1 dropcord-linux-$(uname -m)/dropcord</code></pre>
+  <p>In a Dockerfile, put <code>RUN</code> in front of it. Without root, replace <code>/usr/local/bin</code> with a folder of your own that is in <code>PATH</code>.</p>
   <p>Create a link for the sandbox, store it there as the secret <code>DROPCORD_LINK</code> and start the agent through Dropcord:</p>
   <pre><code>dropcord sandbox --app opencode -- opencode run -m dropcord/auto "Fix the failing test"</code></pre>
   <p>Dropcord connects to your computer, waits until the model is ready, runs the agent and ends with the same exit code. It needs OpenCode 2. Codex and Claude Code work the same way:</p>

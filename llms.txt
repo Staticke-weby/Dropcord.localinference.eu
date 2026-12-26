@@ -134,6 +134,14 @@ Changes made with `setup`, except `--model`, `--share-on-battery`, `--share-hour
 
 If this guide and `dropcord status` do not explain a problem, offer the owner to report it at <https://github.com/LOCALinference-eu/Dropcord/issues>. Everyone can read it there, so ask before sending anything, and leave out invite links, relay tokens and prompts.
 
+## Install
+
+If the command dropcord is missing on Linux, in a container or in a sandbox, this puts it into /usr/local/bin. Ask the owner before you install it anywhere else than in a throwaway sandbox:
+
+    curl -fsSL https://github.com/LOCALinference-eu/Dropcord/releases/latest/download/dropcord-linux-$(uname -m).tar.gz | tar -xz -C /usr/local/bin --strip-components=1 dropcord-linux-$(uname -m)/dropcord
+
+For Windows, Mac and Linux with a window, see https://dropcord.localinference.eu/download/.
+
 ## Pages about Dropcord
 
 - [Dropcord: share your local LLM, free and encrypted](https://dropcord.localinference.eu/): Share the AI model on your PC, mini PC or server with friends and colleagues. Free, end-to-end encrypted, no account and no open ports.
