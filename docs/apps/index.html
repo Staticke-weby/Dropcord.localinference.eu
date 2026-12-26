@@ -52,7 +52,7 @@
 <p>Every app talks to an address on its own computer, usually <code class="whole">http://127.0.0.1:11435/v1</code>. Dropcord carries the requests to the provider. It must be running on the client, but its window can be closed.</p>
 <h2 id="what-connect-changes">What Connect changes</h2>
 <table class="table"><thead><tr><th scope="col">Agent</th><th scope="col">File Dropcord adds</th><th scope="col">How you use the model</th></tr></thead>
-<tbody><tr><th scope="row">OpenCode 2</th><td data-label="File Dropcord adds"><code class="whole">plugins/dropcord.js</code></td><td data-label="How you use the model"><code class="whole">/models</code>, then <strong>auto</strong> under the name of the provider</td></tr>
+<tbody><tr><th scope="row">OpenCode 2, OpenChamber</th><td data-label="File Dropcord adds"><code class="whole">plugins/dropcord.js</code></td><td data-label="How you use the model"><code class="whole">/models</code>, then the model with the name of the provider, for example <strong>flash-next (Tom)</strong></td></tr>
 <tr><th scope="row">Codex</th><td data-label="File Dropcord adds"><code class="whole">dropcord.config.toml</code></td><td data-label="How you use the model"><code>codex --profile dropcord</code></td></tr>
 <tr><th scope="row">Claude Code</th><td data-label="File Dropcord adds"><code class="whole">dropcord.json</code></td><td data-label="How you use the model"><code>claude --settings &quot;&lt;path to the file&gt;&quot;</code></td></tr></tbody></table>
 <p>It is one new file for each provider. The next providers have their name in it, for example <code class="whole">dropcord-office.js</code>, and <a href="/docs/providers/#several-providers-in-one-agent">work side by side</a>. Your own settings, accounts and other models are not touched. Disconnect deletes the file of that provider.</p>
@@ -65,21 +65,24 @@
 <li><strong>If a file of that name already exists</strong> and is not from Dropcord, it is left alone.</li>
 <li>On Linux and Mac these folders are in the same place, in your home folder.</li></ul>
 <h2 id="opencode">OpenCode</h2>
-<ul><li><strong>Provider:</strong> Dropcord with the name of the person or computer, for example <strong>Dropcord: Tom</strong>. In settings <code class="whole">dropcord</code> for the first one, <code class="whole">dropcord-office</code> and so on for the next ones.</li>
-<li><strong>Model:</strong> <code class="whole">auto</code> with the real name in brackets, in settings and commands <code class="whole">dropcord/auto</code>.</li>
-<li><strong>Before the first connection</strong> only <code class="whole">auto</code> is shown. During an outage the last known name stays.</li>
+<ul><li><strong>Model:</strong> the real name and in brackets whose it is, for example <strong>flash-next (Tom)</strong>. The provider next to it is <strong>Dropcord</strong>. You can <a href="/docs/providers/#renaming">rename the source</a> at any time.</li>
+<li><strong>In settings and commands:</strong> <code class="whole">dropcord/auto</code> for the first provider, <code class="whole">dropcord-office/auto</code> and so on for the next ones. These never change, so the model you chose stays chosen.</li>
+<li><strong>OFFLINE before the name</strong>, for example <strong>OFFLINE flash-next (Tom)</strong>, means that the model cannot be used right now: the other computer is off, has no model loaded, or Dropcord is not running on yours. You see the last known model and its context length. The word disappears within about 10 seconds after the model is back.</li>
+<li><strong>Before the first connection</strong> you see <strong>OFFLINE Shared model (Tom)</strong>.</li>
+<li><strong>OpenChamber</strong>, the app built on OpenCode, needs nothing extra. Connect OpenCode and choose the model in OpenChamber.</li>
 <li><strong>Default model:</strong> Dropcord does not change it. To start with the shared model, choose it in <code class="whole">/models</code> or run <code>opencode run -m dropcord/auto &quot;&lt;task&gt;&quot;</code>.</li>
 <li><strong>Versions:</strong> OpenCode 2 is required. Version 1 would stop working with the file, so Dropcord refuses to connect it.</li>
 <li><strong>If the model is not in the list,</strong> restart OpenCode after connecting.</li></ul>
 <h2 id="codex">Codex</h2>
 <ul><li>The file is a separate profile. Plain <code class="whole">codex</code> works as before, with your account.</li>
+<li>Codex cannot show the real name of the model or whose it is. In <code class="whole">/status</code> you see the model <code class="whole">auto</code> and the provider from the command, for example <code class="whole">dropcord-office</code>.</li>
 <li>Codex says it has <strong>no metadata for the model auto</strong>. That is expected, the context length is in the profile.</li>
 <li>Web search is off in this profile, because it would have to run on the provider's computer.</li>
 <li>It needs a Codex version that knows profile files, at least 0.134. If it does not know the profile, update it.</li>
 <li>The provider's engine has to support the Responses interface.</li></ul>
 <h2 id="claude-code">Claude Code</h2>
 <ul><li>The file is used only with <code class="whole">--settings</code>. Plain <code class="whole">claude</code> works as before, with your account.</li>
-<li>All model choices inside it (Opus, Sonnet, Haiku and subagents) lead to <code class="whole">auto</code>.</li>
+<li>All model choices inside it (Opus, Sonnet, Haiku and subagents) lead to the shared model. In <code class="whole">/model</code> they are called <strong>Dropcord (Tom)</strong>.</li>
 <li>The <strong>cost it shows is not real</strong>. Nobody bills you for a shared model.</li>
 <li>Anthropic <a target="_blank" rel="noopener" href="https://code.claude.com/docs/en/llm-gateway">does not support</a> Claude Code with other models. It works in our tests, but an update may break it.</li>
 <li>It needs a model with a context of at least 64K tokens and an engine that supports the Messages interface.</li>
@@ -88,7 +91,7 @@
 <p>Look for a provider called OpenAI-compatible, custom or local.</p>
 <table class="table"><thead><tr><th scope="col">Setting</th><th scope="col">Value</th></tr></thead>
 <tbody><tr><th scope="row">Base URL</th><td data-label="Value">the address from the window. If the app adds <code class="whole">/v1</code> itself, leave it out</td></tr>
-<tr><th scope="row">Model</th><td data-label="Value"><code class="whole">auto</code></td></tr>
+<tr><th scope="row">Model</th><td data-label="Value"><code class="whole">auto</code>. Apps that load the list of models by themselves can show it as <code>flash-next (Tom)</code></td></tr>
 <tr><th scope="row">API key</th><td data-label="Value">any text, it is not checked and never leaves your computer</td></tr>
 <tr><th scope="row">Context length</th><td data-label="Value">the number shown next to the model</td></tr></tbody></table>
 <ul><li><strong>Web pages</strong> cannot use the address, not even local ones opened in a browser. A desktop or server app can. A web interface works if its server part sends the requests.</li>

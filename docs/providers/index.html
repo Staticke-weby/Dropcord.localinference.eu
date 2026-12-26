@@ -60,6 +60,12 @@
 <p><a href="#automatic-switching">Automatic switching</a> has one more address, chosen in the same way when you turn it on. An address is chosen once and never changes afterwards. After you forget a provider or turn switching off, the number can be used again. The window shows the address under <strong>Use in an app</strong>, the command line in <code>dropcord hosts</code>.</p>
 <h2 id="names">Names</h2>
 <p>A provider is saved under the name of their computer. If the name is already taken, a number is added, for example <code class="whole">Office</code> and <code>Office 2</code>. On the command line you can choose your own name with <code>dropcord connect &quot;&lt;link&gt;&quot; --name tom</code>.</p>
+<p>The name is only yours, the provider does not learn it. It shows in the window and in brackets after the model in your apps, for example <code>flash-next (Tom)</code>.</p>
+<h3 id="renaming">Renaming</h3>
+<p>You can change the name at any time, for example once you see where it shows:</p>
+<ul><li><strong>In the window:</strong> open the menu at the model and choose <strong>Rename</strong>.</li>
+<li><strong>On the command line:</strong> <code>dropcord hosts --rename Office Tom</code>.</li></ul>
+<p>The connection stays, you need no new link, and the model you chose in an app stays chosen. OpenCode shows the new name within about 10 seconds, Claude Code the next time you start it. The names in commands, for example <code class="whole">dropcord-office</code>, stay as they are.</p>
 <h2 id="two-providers-with-the-same-model">Two providers with the same model</h2>
 <ul><li>They stay separate. In the window you see the same model twice, <strong>From Tom</strong> and <strong>From Office</strong>.</li>
 <li>Your apps cannot see whose model it is, only the address differs.</li>
@@ -67,11 +73,11 @@
 <h2 id="several-providers-in-one-agent">Several providers in one agent</h2>
 <p>OpenCode, Codex and Claude Code can use <strong>all your providers side by side</strong>. Open <strong>Use in an app</strong> at each provider you want there and click Connect. Connecting another one never replaces the previous ones.</p>
 <table class="table"><thead><tr><th scope="col">Agent</th><th scope="col">How you tell the providers apart</th></tr></thead>
-<tbody><tr><th scope="row">OpenCode</th><td data-label="How you tell the providers apart"><code class="whole">/models</code> shows each one under its own name, for example <strong>Dropcord: Tom</strong> and <strong>Dropcord: Office</strong>, even when both have the same model. The name is also next to the model you chose</td></tr>
-<tr><th scope="row">Codex</th><td data-label="How you tell the providers apart">each provider has its own command, for example <code>codex --profile dropcord</code> and <code>codex --profile dropcord-office</code></td></tr>
-<tr><th scope="row">Claude Code</th><td data-label="How you tell the providers apart">each provider has its own command with its own settings file</td></tr></tbody></table>
+<tbody><tr><th scope="row">OpenCode</th><td data-label="How you tell the providers apart">the name is in brackets after the model, for example <strong>flash-next (Tom)</strong> and <strong>flash-next (Office)</strong>, in the list and at the model you chose</td></tr>
+<tr><th scope="row">Codex</th><td data-label="How you tell the providers apart">each provider has its own command, for example <code>codex --profile dropcord</code> and <code>codex --profile dropcord-office</code>. In <code class="whole">/status</code> you see the same name as the provider</td></tr>
+<tr><th scope="row">Claude Code</th><td data-label="How you tell the providers apart">each provider has its own command with its own settings file. In <code class="whole">/model</code> you see <strong>Dropcord (Tom)</strong></td></tr></tbody></table>
 <ul><li>In commands, the first provider you connect is <code class="whole">dropcord</code> and the next ones have their name added, for example <code class="whole">dropcord-office</code>. These names do not change later.</li>
-<li>When a provider loads a different model, only the name in brackets at that provider changes. OpenCode takes it over within about 10 seconds, the others stay as they are.</li>
+<li>When a provider loads a different model, only the name of the model at that provider changes. OpenCode takes it over within about 10 seconds, the others stay as they are.</li>
 <li><strong>Disconnect</strong> removes only that one provider from the agent.</li>
 <li>The window shows it as <strong>used by OpenCode</strong> under the model.</li>
 <li>On the command line it is <code>dropcord configure opencode Office</code> and <code>dropcord unconfigure opencode Office</code>. Without a name, <code class="whole">unconfigure</code> removes all of them.</li></ul>
@@ -83,7 +89,7 @@
 <p>To turn it on, you need at least two providers:</p>
 <ul><li><strong>In the window:</strong> click <strong>Switch automatically when one is not available</strong>, tick the providers and move them into order.</li>
 <li><strong>On the command line:</strong> <code>dropcord backup &quot;Office&quot; &quot;Home&quot;</code>. Then <code>dropcord connect</code> without a name connects all of them, and <code>dropcord configure &lt;app&gt;</code> without a name uses the common address.</li></ul>
-<p>Agents that were connected to one of the chosen providers get <strong>Automatic switching</strong> as one more choice, the providers themselves stay there too. Choose it in OpenCode with <code class="whole">/models</code> under <strong>Dropcord: Automatic switching</strong>, for Codex and Claude Code the window shows its command. When you turn switching off, this choice disappears. An agent that would have none of the chosen providers left gets the first one. In other apps enter the new address yourself.</p>
+<p>Agents that were connected to one of the chosen providers get <strong>Automatic switching</strong> as one more choice, the providers themselves stay there too. Choose it in OpenCode with <code class="whole">/models</code> as <strong>Automatic switching</strong>, for Codex and Claude Code the window shows its command. When you turn switching off, this choice disappears. An agent that would have none of the chosen providers left gets the first one. In other apps enter the new address yourself.</p>
 <h3 id="when-it-switches">When it switches</h3>
 <table class="table"><thead><tr><th scope="col">What happens at the first provider</th><th scope="col">What Dropcord does</th></tr></thead>
 <tbody><tr><th scope="row">Computer off or offline, sharing paused, no model loaded, engine not running</th><td data-label="What Dropcord does">The request goes to the next one right away. If that is noticed only after the request was sent, it is sent again to the next one</td></tr>

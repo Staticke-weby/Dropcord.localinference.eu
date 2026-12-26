@@ -62,16 +62,17 @@
 <tr><th scope="row"><code class="whole">/v1/embeddings</code></th><td data-label="Method">POST</td><td data-label="Interface">OpenAI Embeddings</td></tr></tbody></table>
 <p>Everything else returns 404 and never reaches the engine. Dropcord does not translate one interface to another, so the provider's engine has to support the one your app uses.</p>
 <h2 id="the-list-of-models">The list of models</h2>
-<p><code>GET /v1/models</code> returns the loaded models, with <code class="whole">auto</code> first. Dropcord passes on only these fields, the engine may know more:</p>
+<p><code>GET /v1/models</code> returns the loaded models, with <code class="whole">auto</code> first. This is what your apps read on your own computer. Dropcord passes on only these fields, the engine may know more:</p>
 <table class="table"><thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead>
 <tbody><tr><th scope="row"><code class="whole">id</code></th><td data-label="Meaning">the name to use in requests, <code class="whole">auto</code></td></tr>
-<tr><th scope="row"><code class="whole">name</code></th><td data-label="Meaning">for <code class="whole">auto</code>, the name with the real one in brackets</td></tr>
+<tr><th scope="row"><code class="whole">name</code></th><td data-label="Meaning">a name for people: the real name of the model and <a href="/docs/providers/#names">whose it is</a>, for example <code>flash-next (Tom)</code>. With automatic switching it is <code>Automatic switching</code></td></tr>
 <tr><th scope="row"><code class="whole">root</code></th><td data-label="Meaning">the real name. If the engine uses a path to a file as the name, only the last part is shown and works in requests</td></tr>
 <tr><th scope="row"><code class="whole">context_length</code></th><td data-label="Meaning">context in tokens. Some engines use <code class="whole">meta.n_ctx</code> or <code class="whole">max_model_len</code> instead</td></tr>
 <tr><th scope="row"><code>architecture.input_modalities</code></th><td data-label="Meaning">whether it accepts images</td></tr>
 <tr><th scope="row"><code>reasoning.supported_efforts</code>, <code class="whole">reasoning.default_effort</code></th><td data-label="Meaning">reasoning levels</td></tr>
 <tr><th scope="row"><code class="whole">created</code>, <code class="whole">owned_by</code></th><td data-label="Meaning">as the engine reports them</td></tr></tbody></table>
 <p>Fields the engine does not report are missing. An empty list means no model is loaded.</p>
+<p>If the provider is not connected, you get the last known list. The names start with <code class="whole">OFFLINE</code> and <code class="whole">status.value</code> is <code class="whole">offline</code>. Until you have connected at least once since Dropcord started, you get an <a href="/docs/errors/">error</a> instead.</p>
 <h2 id="test-it">Test it</h2>
 <pre><code>curl http://127.0.0.1:11435/v1/chat/completions -H &quot;Content-Type: application/json&quot; -d '{&quot;model&quot;:&quot;auto&quot;,&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;Say hi&quot;}]}'</code></pre>
 <p>In Windows PowerShell:</p>

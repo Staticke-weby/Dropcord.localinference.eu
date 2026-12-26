@@ -73,15 +73,17 @@
 <p>Dropcord has no telemetry: it does not measure how you use it and sends no statistics or crash reports.</p>
 <p>Dropcord reads <code>https://dropcord.localinference.eu/version.json</code>, a small file with the number of the newest version. This is the only thing it asks our website for by itself.</p>
 <table class="table"><thead><tr><th scope="col">Who asks</th><th scope="col">When</th></tr></thead>
-<tbody><tr><th scope="row">the window and <code>dropcord serve</code></th><td data-label="When">after they start and then once a day. If the website cannot be reached, again in an hour</td></tr>
-<tr><th scope="row"><code>dropcord status</code> and <code>dropcord updates</code></th><td data-label="When">each time you run them. They wait 2 seconds at most</td></tr>
+<tbody><tr><th scope="row">the app and <code>dropcord serve</code></th><td data-label="When">after they start and then once a day. If the website cannot be reached, again in an hour</td></tr>
+<tr><th scope="row">the window</th><td data-label="When">when you open it, at most once in 5 minutes, and when you click <strong>Check for updates</strong> at the bottom of Settings</td></tr>
+<tr><th scope="row"><code>dropcord status</code></th><td data-label="When">each time you run it. It waits 2 seconds at most</td></tr>
+<tr><th scope="row"><code>dropcord updates</code></th><td data-label="When">each time you run it. It waits 10 seconds at most</td></tr>
 <tr><th scope="row"><code>dropcord connect</code> and <code>dropcord sandbox</code></th><td data-label="When">never</td></tr></tbody></table>
 <ul><li>The request contains nothing about you, your version or your models. The website sees your IP address, like with any visit.</li>
 <li>Nothing is downloaded or installed until you click <a href="/docs/files/#updating">Update now</a>. If there is no answer, Dropcord says nothing and works as before.</li>
-<li>To turn it off, clear <strong>Check for new versions</strong> in Settings, or run <code>dropcord updates --check false</code>. Both change the same setting. A running <code>dropcord serve</code> stops asking too.</li>
+<li>To turn it off, clear <strong>Check for new versions</strong> in Settings, or run <code>dropcord updates --check false</code>. Both change the same setting. A running <code>dropcord serve</code> stops asking too. The button <strong>Check for updates</strong> works even then, because you ask yourself.</li>
 <li>In a company network, allow <code class="whole">dropcord.localinference.eu</code> with port 443, or turn the check off. The proxy settings above apply here too.</li></ul>
 <h2 id="limits-of-the-server-test">Limits of the server Test</h2>
-<p>After 5 GB in 24 hours from one address, the server slows that address down to 100 kB per second. It does not cut anybody off. The limits may change. If that is not enough, <a href="/self-hosted-relay/">run your own relay</a>.</p>
+<p>After 1 GB in 24 hours from one address, the server slows that address down to 50 kB per second. It does not cut anybody off. The limits may change. They apply only to this free server. If that is not enough, <a href="/self-hosted-relay/">run your own relay</a>, where you decide and there is no daily limit by default.</p>
 <h2 id="when-a-relay-slows-down">When a relay slows down</h2>
 <p>Dropcord tells you when a server from the list slows somebody down. It never says so in advance or about a direct connection, which has no such limit.</p>
 <table class="table"><thead><tr><th scope="col">Cause</th><th scope="col">Who is slow</th><th scope="col">When it ends</th></tr></thead>

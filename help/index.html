@@ -53,6 +53,7 @@
 <li><a href="#model">Model you are sharing</a></li>
 <li><a href="#devices">Who can use it</a></li>
 <li><a href="#clients">Models shared with you</a></li>
+<li><a href="#rename">Renaming</a></li>
 <li><a href="#backup">Automatic switching</a></li>
 <li><a href="#updates">Check for new versions</a></li>
 <li><a href="#notices">Notifications</a></li>
@@ -60,7 +61,7 @@
 <li><a href="#using">Using a shared model</a><ul>
 <li><a href="#link">Invite link</a></li>
 <li><a href="#trust">Who can read what</a></li>
-<li><a href="#opencode">OpenCode</a></li>
+<li><a href="#opencode">OpenCode / OpenChamber</a></li>
 <li><a href="#codex">Codex</a></li>
 <li><a href="#claude">Claude Code</a></li>
 <li><a href="#other_app">Any other app</a></li>
@@ -121,7 +122,7 @@
 <p>Next to the shared model, click <strong>Use in an app</strong>.</p>
 <dl>
 <div><dt>Codex or Claude Code</dt><dd>Click Connect, then start the agent with the command the window shows.</dd></div>
-<div><dt>OpenCode</dt><dd>Click Connect. Then type <code>/models</code> in OpenCode and choose <strong>auto</strong> under the name of the person who shares it, for example Dropcord: Tom.</dd></div>
+<div><dt>OpenCode</dt><dd>Click Connect. Then type <code>/models</code> in OpenCode and choose the model with the name of the person who shares it, for example <strong>flash-next (Tom)</strong>.</dd></div>
 <div><dt>Any other app</dt><dd>Add an OpenAI-compatible provider. Copy the Base URL and the model name <code>auto</code> from the window. If the app insists on an API key, type anything.</dd></div>
 <div><dt>Several shared models</dt><dd>Each has its own Base URL. The first is usually <code>http://127.0.0.1:11435/v1</code>, the next one ends with 11436. To keep working when one is off, turn on <a href="/docs/providers/#automatic-switching">automatic switching</a>.</dd></div>
 </dl></article>
@@ -210,6 +211,11 @@
 <div><dt>Keep Dropcord running</dt><dd>Your apps need it. You can close this window, but do not choose Quit and disconnect.</dd></div>
 <div><dt>Milliseconds</dt><dd>The way to their computer and back. If it is low, slow answers mean a busy model.</dd></div>
 </dl><div class="more"><p>Each shared model has its own address on this computer. If two people share the same model, you see it twice. More about <a href="/docs/providers/">several providers</a>.</p></div></article>
+<article class="topic"><h3 id="rename">Renaming</h3><dl>
+<div><dt>Where the name shows</dt><dd>In this window and in your apps, usually in brackets after the model, for example flash-next (Tom).</dd></div>
+<div><dt>When you can change it</dt><dd>At any time. The connection stays, and so does the model you chose in your app. The new name shows there within about 10 seconds, in Claude Code the next time you start it. Codex cannot show it.</dd></div>
+<div><dt>Who sees it</dt><dd>Only you. The person who shares the model does not learn it.</dd></div>
+</dl></article>
 <article class="topic"><h3 id="backup">Automatic switching</h3><dl>
 <div><dt>How it works</dt><dd>Apps use one address for several providers. The first one in your order that can answer gets the request, for example when the others are off, paused or over a limit.</dd></div>
 <div><dt>Who can read it</dt><dd>Whoever answers. That is why nobody is added until you choose them.</dd></div>
@@ -217,9 +223,9 @@
 <div><dt>When the first one is back</dt><dd>Your work returns to it after 5 minutes without requests, so that the model does not read the whole conversation again too often.</dd></div>
 </dl><div class="more"><p>It is off until you choose at least two providers. If the connection breaks before the answer begins, the same request goes to the next one within seconds. An answer that has already started breaks off, and your next request goes elsewhere. The documentation lists <a href="/docs/providers/#when-it-switches">every case</a>.</p></div></article>
 <article class="topic"><h3 id="updates">Check for new versions</h3><dl>
-<div><dt>What happens</dt><dd>After it starts and then once a day, Dropcord asks our website for the number of the newest version. It sends nothing about you, but the website sees your IP address, like with any visit.</dd></div>
+<div><dt>What happens</dt><dd>After it starts, once a day and when you open this window, Dropcord asks our website for the number of the newest version. It sends nothing about you, but the website sees your IP address, like with any visit.</dd></div>
 <div><dt>When there is a new one</dt><dd>You see it at the top of this window. Update now downloads it from GitHub, checks our signature, lets answers in progress finish and starts the new version. Nothing is downloaded or installed until you click. If the button is missing, download the new version from our website.</dd></div>
-<div><dt>If it is off</dt><dd>Dropcord never asks. Then look at our website from time to time, a new version may fix a security problem.</dd></div>
+<div><dt>If it is off</dt><dd>Dropcord asks only when you choose Check for updates at the bottom of Settings. Do it from time to time, a new version may fix a security problem.</dd></div>
 </dl></article>
 <article class="topic"><h3 id="notices">Notifications</h3><dl>
 <div><dt>What happens</dt><dd>The system shows a short message when a new device connects, when a device uses up its tokens for today, when sharing pauses on battery, and when a relay server slows you or the other side down. Click it to open this window.</dd></div>
@@ -239,12 +245,13 @@
 <div><dt>The relay</dt><dd>Cannot read anything. It sees who connects, when and how much.</dd></div>
 <div><dt>Your computer</dt><dd>Dropcord gives them no access to it. A coding agent is different: it opens files and runs commands the model asks for, and they control the model. Let the agent ask you before it runs anything.</dd></div>
 </dl></article>
-<article class="topic"><h3 id="opencode">OpenCode</h3><dl>
-<div><dt>What it is</dt><dd>An app that writes and edits code with an AI model. It is also a simple way to just chat with the model.</dd></div>
+<article class="topic"><h3 id="opencode">OpenCode / OpenChamber</h3><dl>
+<div><dt>What it is</dt><dd>An app that writes and edits code with an AI model. It is also a simple way to just chat with the model. OpenChamber is built on it and uses the same settings, so connecting once is enough for both.</dd></div>
 <div><dt>What Connect does</dt><dd>It adds one small file to OpenCode with the shared model. Your own settings and other models stay as they are, also those from other people. You need OpenCode 2, older versions do not work.</dd></div>
-<div><dt>How the model looks there</dt><dd>Each person has their own group, for example Dropcord: Tom. The model in it is auto, with its real name in brackets.</dd></div>
+<div><dt>How the model looks there</dt><dd>Its real name, with the person who shares it in brackets, for example flash-next (Tom). To change the name in brackets, choose Rename in the menu at the model.</dd></div>
+<div><dt>If it says OFFLINE</dt><dd>The model cannot be used right now, for example because the computer of that person is off. The word disappears by itself, usually within 10 seconds after the model is back.</dd></div>
 <div><dt>When you disconnect</dt><dd>Only this model is removed. Everything else in OpenCode stays.</dd></div>
-</dl><div class="more"><p>In the list of models you find it under the name of the person who shares it, for example Dropcord: Tom, as <strong>auto</strong> with the real name in brackets, for example auto (flash-next). In settings and commands it is <code>dropcord/auto</code>. <a href="/docs/providers/#several-providers-in-one-agent">Models from several people</a> are side by side, the next ones are for example <code>dropcord-office/auto</code>.</p><p>The file is a plugin called <code>dropcord.js</code> in the OpenCode settings folder. It asks Dropcord for the current model, so its name, context length and reasoning levels stay correct when the model changes. If you edit the file, Dropcord leaves it alone and tells you.</p></div></article>
+</dl><div class="more"><p>In the list of models you find it under its real name with the person who shares it in brackets, for example <strong>flash-next (Tom)</strong>. You can <a href="/docs/providers/#renaming">change the name in brackets</a> at any time. In settings and commands it is <code>dropcord/auto</code>. <a href="/docs/providers/#several-providers-in-one-agent">Models from several people</a> are side by side, the next ones are for example <code>dropcord-office/auto</code>.</p><p>The file is a plugin called <code>dropcord.js</code> in the OpenCode settings folder. It asks Dropcord for the current model, so its name, context length and reasoning levels stay correct when the model changes. If you edit the file, Dropcord leaves it alone and tells you.</p></div></article>
 <article class="topic"><h3 id="codex">Codex</h3><dl>
 <div><dt>What it is</dt><dd>The coding agent from OpenAI that runs in a terminal.</dd></div>
 <div><dt>What Connect does</dt><dd>It adds a separate profile to Codex. Only the command shown here uses the shared model. Plain codex works as before, with your own account. Each person has a different command.</dd></div>

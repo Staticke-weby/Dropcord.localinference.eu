@@ -123,7 +123,7 @@ loginctl enable-linger</code></pre>
 <p><code class="whole">--listen</code> and <code class="whole">--relay-only</code> are saved when pairing. Without a link they apply to that run only.</p>
 <p>To keep the link out of the command line, put it in the variable <code class="whole">DROPCORD_LINK</code> and run <code>dropcord connect</code> alone. It pairs the first time and later connects to the same provider, so the variable can stay set. A link or name in the command takes precedence, and no other command except <code>dropcord sandbox</code> uses the variable.</p>
 <h3 id="dropcord-hosts">dropcord hosts</h3>
-<p>Lists the providers you use, the address of each, the backup order and, while it is connected, the limits they gave you and what you used today. <code>dropcord hosts --remove &lt;name&gt;</code> forgets one. If an agent still points to it, the command tells you how to disconnect it.</p>
+<p>Lists the providers you use, the address of each, the backup order and, while it is connected, the limits they gave you and what you used today. <code>dropcord hosts --rename &lt;name&gt; &lt;new name&gt;</code> <a href="/docs/providers/#renaming">renames</a> one, also while it is connected. <code>dropcord hosts --remove &lt;name&gt;</code> forgets one. If an agent still points to it, the command tells you how to disconnect it.</p>
 <h3 id="dropcord-backup">dropcord backup</h3>
 <p>Sets up <a href="/docs/providers/#automatic-switching">automatic switching</a>.</p>
 <table class="table"><thead><tr><th scope="col">Command</th><th scope="col">Meaning</th></tr></thead>
@@ -146,7 +146,7 @@ loginctl enable-linger</code></pre>
 <h3 id="dropcord-usage">dropcord usage</h3>
 <p>Shows requests, input and output tokens by model and device or provider. <code>--days 7</code> limits it to a week, the default is 30 and the history has 90 days.</p>
 <h3 id="dropcord-updates">dropcord updates</h3>
-<p>Says whether there is a newer version than yours. Nothing is downloaded or installed, <a href="/docs/files/#updating">one-click updates</a> are only in the window.</p>
+<p>Asks our website and says whether there is a newer version than yours, or that the website did not answer. Nothing is downloaded or installed, <a href="/docs/files/#updating">one-click updates</a> are only in the window.</p>
 <table class="table"><thead><tr><th scope="col">Option</th><th scope="col">Meaning</th></tr></thead>
 <tbody><tr><th scope="row"><code>--check false</code></th><td data-label="Meaning">never <a href="/docs/network/#new-versions">ask our website</a>, also in the window</td></tr>
 <tr><th scope="row"><code>--check true</code></th><td data-label="Meaning">ask again, this is the default</td></tr>

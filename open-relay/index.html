@@ -53,12 +53,13 @@
 
 <section class="wrap">
   <h2>The limits</h2>
+  <p class="after"><strong>These are the numbers of our own free server.</strong> The files below contain them, and on your server you <a href="#changing-a-limit">change them</a> as you like. A <a href="/self-hosted-relay/">private relay</a> for your friends or company needs none of them.</p>
   <p class="after">They count for each IP address, because a device can make itself a new key for free. Above the data limits nothing is cut off, it only slows down.</p>
   <table class="reads" id="limits">
     <tr><th scope="row">Connections at the same time</th><td>256 from one address</td></tr>
     <tr><th scope="row">New connections</th><td>60 per minute from one address, up to 300 in a short burst</td></tr>
-    <tr><th scope="row">Data of one address</th><td>5 GB in 24 hours, both directions together. Then 100 kB per second</td></tr>
-    <tr><th scope="row">Data of the whole server</th><td>2 TB in a calendar month, both directions together. Then 100 kB per second for each address until the month ends</td></tr>
+    <tr><th scope="row">Data of one address</th><td>1 GB in 24 hours, both directions together. Then 50 kB per second</td></tr>
+    <tr><th scope="row">Data of the whole server</th><td>2 TB in a calendar month, both directions together. Then 50 kB per second for each address until the month ends</td></tr>
     <tr><th scope="row">Data coming in on one connection</th><td>1 MB per second</td></tr>
     <tr><th scope="row">New SSH logins</th><td>10 per minute from one address, up to 20 in a short burst</td></tr>
   </table>
@@ -241,20 +242,20 @@ table inet guard {
 		ct state new jump newcomer
 		ct status &amp; assured == 0 accept
 		jump month_in
-		add @daily { ip saddr quota over 5000 mbytes } goto slow_in
+		add @daily { ip saddr quota over 1000 mbytes } goto slow_in
 		ip saddr != @daily goto slow_in
 	}
 	chain to_client {
 		ct status &amp; assured == 0 accept
 		jump month_out
-		add @daily { ip daddr quota over 5000 mbytes } goto slow_out
+		add @daily { ip daddr quota over 1000 mbytes } goto slow_out
 		ip daddr != @daily goto slow_out
 	}
 	chain slow_in {
-		update @slowed { ip saddr limit rate over 100 kbytes/second burst 200 kbytes } drop
+		update @slowed { ip saddr limit rate over 50 kbytes/second burst 200 kbytes } drop
 	}
 	chain slow_out {
-		update @slowed { ip daddr limit rate over 100 kbytes/second burst 200 kbytes } drop
+		update @slowed { ip daddr limit rate over 50 kbytes/second burst 200 kbytes } drop
 	}
 	chain month_in {
 	}
@@ -506,7 +507,7 @@ curl http://relay.example.org:8080</code></pre>
   <dl class="qa">
     <div><dt>Who transfers how much</dt><dd><code>nft list set inet guard daily</code> shows the addresses from the last 24 hours with the data they used. <code>vnstat -m</code> shows the whole server by month.</dd></div>
     <div><dt>Blocking an address</dt><dd><code>nft add element inet guard blocked { 192.0.2.1 }</code> works at once, until the rules are loaded again. To make it permanent, add <code>elements = { 192.0.2.1 }</code> to the set <code>blocked</code> in <code>/etc/nftables.conf</code>.</dd></div>
-    <div><dt>Changing a limit</dt><dd>Edit <code>/etc/nftables.conf</code>, check it with <code>nft -c -f /etc/nftables.conf</code> and load it with <code>systemctl reload nftables</code>. The counted data starts from zero again.</dd></div>
+    <div id="changing-a-limit"><dt>Changing a limit</dt><dd>Edit <code>/etc/nftables.conf</code>, check it with <code>nft -c -f /etc/nftables.conf</code> and load it with <code>systemctl reload nftables</code>. The counted data starts from zero again.</dd></div>
     <div><dt>Updating the relay</dt><dd>The image is fixed by its version and by its fingerprint after <code>@</code>, so nobody can swap it. Change both in <code>docker-compose.yml</code>, then run <code>docker compose pull</code> and <code>docker compose up -d</code>. Everyone connected drops for a moment and reconnects. <code>docker pull</code> prints the fingerprint of a new version as Digest. Take a version we have tested, it is always in the file above.</dd></div>
     <div><dt>Updating the system</dt><dd>It runs by itself, including the restart at 4:00 when a fix needs one. The relay is not updated by it, see above. <code>shutdown --show</code> says whether a restart is planned and <code>shutdown -c</code> cancels it.</dd></div>
   </dl>
