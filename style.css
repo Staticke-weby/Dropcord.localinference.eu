@@ -393,3 +393,4 @@ a[target="_blank"]::after { content: "\2197"; content: "\2197" / " (opens in a n
 
 /* Partneři */
 .page-top .state { margin-top: 28px; }
+table + details { margin-top: 24px; } details[open] > summary { margin-bottom: 12px; }
