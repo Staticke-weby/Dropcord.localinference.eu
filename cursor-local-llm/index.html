@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" class="no-script">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://navstevnost.pikapod.net; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cursor (Grok Build) with a local LLM: what works</title>
+<meta name="description" content="Why Cursor, now called Grok Build, cannot use a model at a local address, why a public tunnel is a risky workaround, and which editors and agents can.">
+<link rel="canonical" href="https://dropcord.localinference.eu/cursor-local-llm/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dropcord">
+<meta property="og:url" content="https://dropcord.localinference.eu/cursor-local-llm/">
+<meta property="og:title" content="Cursor (Grok Build) with a local LLM: what works">
+<meta property="og:description" content="Why Cursor, now called Grok Build, cannot use a model at a local address, why a public tunnel is a risky workaround, and which editors and agents can.">
+<meta property="og:image" content="https://dropcord.localinference.eu/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dropcord","item":"https://dropcord.localinference.eu/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://dropcord.localinference.eu/guides/"},{"@type":"ListItem","position":3,"name":"Cursor and local models","item":"https://dropcord.localinference.eu/cursor-local-llm/"}]}]}</script>
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+<meta name="theme-color" content="#175c54">
+<script defer src="/count.js" data-host-url="https://navstevnost.pikapod.net" data-website-id="d68b87a9-bf73-49d9-a672-1badc4147e52" data-domains="dropcord.localinference.eu" data-exclude-hash="true"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="wrap top">
+<a class="brand" href="/"><img src="/img/icon.svg" alt="" width="30" height="30">Dropcord</a>
+<nav aria-label="Main"><a href="/guides/" aria-current="page">Guides</a><a href="/relay-server/">Relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/help/">Help</a><a target="_blank" rel="noopener" class="extra" href="https://github.com/LOCALinference-eu/Dropcord">GitHub</a><a class="pill extra" href="/download/">Download</a></nav>
+</header>
+<main id="content">
+<div class="wrap page-top">
+  <p class="crumb"><a href="/guides/#apps">Guides</a></p>
+<h1>Can Cursor use your local model?</h1>
+  <p class="lead">Not directly, and it does not matter whether the model is on the same computer or on another one. Here is why, and what you can use instead.</p>
+</div>
+
+<section class="wrap first text">
+  <h2>The request does not leave from your computer</h2>
+  <p>Cursor has been called <strong>Grok Build</strong> since the end of November 2026. You can enter your own API key in it, but its documentation says that <a target="_blank" rel="noopener" href="https://docs.grok.com/build/agents-window/help/models-and-usage/api-keys">all requests are routed through its servers</a>, where the final prompt is built.</p>
+  <p>An address such as <code>http://127.0.0.1:11435/v1</code> or <code>http://localhost:11434</code> means "this computer". On a server of the maker it leads to that server, not to yours. So a local address cannot work there, whether it belongs to Ollama, LM Studio or Dropcord.</p>
+</section>
+
+<section class="wrap text">
+  <h2>What about a public tunnel?</h2>
+  <p>Some guides suggest publishing the local model on a public address, so that the servers can reach it. Think twice before you do that:</p>
+  <ul class="plain">
+    <li>Your prompts and code still go through somebody else's servers. If you wanted a local model for privacy, you lose the main reason.</li>
+    <li>The model is on the public internet. Without a login <a href="/ollama-exposed/">anyone can use it</a>.</li>
+    <li>The documentation we read does not mention a custom address at all, so it may stop working at any time.</li>
+  </ul>
+</section>
+
+<section class="wrap">
+  <h2>What works instead</h2>
+  <p class="after">These send requests from your own computer, so they can use a local address and with it a model on any computer you connect through Dropcord.</p>
+  <table class="reads">
+    <tr><th scope="row"><a href="/opencode-local-llm/">OpenCode, OpenChamber</a></th><td>An agent in the terminal or in its own window. It works next to any editor, so you can keep the one you have. Dropcord connects it with one click, tested.</td></tr>
+    <tr><th scope="row"><a href="/connect-apps/#vs-code">VS Code</a></th><td>Its chat accepts your own model through Custom Endpoint.</td></tr>
+    <tr><th scope="row"><a href="/connect-apps/#cline">Cline</a>, <a href="/connect-apps/#continue">Continue</a></th><td>Extensions with an agent and a chat. You enter an OpenAI-compatible address.</td></tr>
+    <tr><th scope="row"><a href="/connect-apps/#zed">Zed</a></th><td>A fast editor with an agent and support for your own models.</td></tr>
+    <tr><th scope="row"><a href="/codex-claude-code-local-llm/">Codex, Claude Code</a></th><td>If your engine supports the interface they need.</td></tr>
+  </table>
+</section>
+
+<section class="wrap text">
+  <h2>Keep the editor, change the agent</h2>
+  <p>You do not have to leave Cursor because of this. Run OpenCode in its terminal and let it work with your own model on the same project, while the editor stays as it is. Its own features continue to use the models of its maker.</p>
+</section>
+<section class="wrap related"><h2>Read next</h2><ul class="uses">
+<li><a href="/connect-apps/">Other apps</a><p>Settings for VS Code, Cline, Continue, Zed, JetBrains, Aider, Open WebUI and n8n with a local LLM on another computer. And what does not work.</p></li>
+<li><a href="/opencode-local-llm/">OpenCode with your own model</a><p>Use OpenCode on your laptop with the local LLM on your desktop or server. No provider config to write, no open ports, and it follows the model you load.</p></li>
+<li><a href="/coding-agents/">Coding agents</a><p>Point OpenCode, Codex, Claude Code or any OpenAI-compatible app on your laptop at the LLM on your desktop. One click each, your settings stay as they are.</p></li>
+</ul></section>
+</main>
+<footer><div class="wrap">
+<nav aria-label="Site"><div><h2>Get started</h2><ul><li><a href="/download/">Download</a></li><li><a href="/guides/">Guides</a></li><li><a href="/help/">Help</a></li><li><a href="/docs/">Documentation</a></li></ul></div><div><h2>Popular</h2><ul><li><a href="/share-local-llm/">Any engine</a></li><li><a href="/remote-access/">Your own devices</a></li><li><a href="/share-with-friends/">Share with friends</a></li><li><a href="/coding-agents/">Coding agents</a></li><li><a href="/team/">Companies</a></li></ul></div><div><h2>How it works</h2><ul><li><a href="/security/">Security</a></li><li><a href="/relay-server/">How the relay works</a></li><li><a href="/compare/">Compare</a></li><li><a href="/ai-sovereignty/">AI sovereignty</a></li></ul></div><div><h2>Project</h2><ul><li><a href="/become-a-partner/">Become a partner</a></li><li><a href="/relay-hosting/">Recommended services</a></li><li><a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord">GitHub</a></li><li><a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord/issues">Report a problem</a></li></ul></div></nav>
+<p>Dropcord is a project of <a target="_blank" rel="noopener" href="https://localinference.eu">localinference.eu</a>, <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord">open source on GitHub</a> under the <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord/blob/main/LICENSE">MIT license</a>. This site uses no cookies.</p>
+<p class="mark" aria-hidden="true">Dropcord</p>
+</div></footer>
+</body>
+</html>

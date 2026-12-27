@@ -26,7 +26,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="wrap top">
 <a class="brand" href="/"><img src="/img/icon.svg" alt="" width="30" height="30">Dropcord</a>
-<nav aria-label="Main"><a href="/#uses">Uses</a><a href="/relay-server/">Relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/help/" aria-current="page">Help</a><a target="_blank" rel="noopener" class="extra" href="https://github.com/LOCALinference-eu/Dropcord">GitHub</a><a class="pill extra" href="/download/">Download</a></nav>
+<nav aria-label="Main"><a href="/guides/">Guides</a><a href="/relay-server/">Relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/help/" aria-current="page">Help</a><a target="_blank" rel="noopener" class="extra" href="https://github.com/LOCALinference-eu/Dropcord">GitHub</a><a class="pill extra" href="/download/">Download</a></nav>
 </header>
 <main id="content">
 <div class="wrap page-top compact"><h1>Sharing, invites and limits</h1></div>
@@ -75,7 +75,7 @@
 <tr><th scope="row"><a href="/docs/network/#new-versions">Check for new versions</a></th><td data-label="Default">on</td><td data-label="Applies">right away</td></tr></tbody></table>
 <p>The window restarts sharing for you when you save. On the command line restart <code>dropcord serve</code>.</p>
 <h2 id="finding-the-engine">Finding the engine</h2>
-<p>Dropcord looks at the usual ports on the same computer, for example 8080 (Basalt, Gufo, llama.cpp), 8000 (vLLM, oMLX), 1234 (LM Studio) and 11434 (Ollama). It asks only for the list of models. If your engine runs elsewhere, enter its address, for example <code class="whole">192.168.1.20:8000</code>. Dropcord does not encrypt the way between those two computers.</p>
+<p>Dropcord looks at the usual ports on the same computer, for example 8080 (Basalt, Gufo, llama.cpp before October 2026), 8000 (vLLM, oMLX), 1234 (LM Studio) and 11434 (Ollama). It asks only for the list of models. If your engine runs elsewhere, enter its address, for example <code class="whole">192.168.1.20:8000</code>. Newer versions of llama.cpp use port 9931, so enter <code class="whole">127.0.0.1:9931</code>. Dropcord does not encrypt the way between those two computers.</p>
 <h2 id="invite-links">Invite links</h2>
 <ul><li>One link connects <strong>one device, once</strong>. For another computer create another link.</li>
 <li>It works for 10 minutes, 1 hour, 1 day, 7 days or 30 days. The command line accepts any time from <code class="whole">1m</code> to <code class="whole">30d</code>. The default is 1 day.</li>
@@ -156,7 +156,7 @@ dropcord devices set &quot;Anna's laptop&quot; --ends never</code></pre>
 </article></div>
 </main>
 <footer><div class="wrap">
-<nav aria-label="All pages"><a href="/download/">Download</a><a href="/remote-access/">Your own devices</a><a href="/share-with-friends/">Share with friends</a><a href="/coding-agents/">Coding agents</a><a href="/opencode-local-llm/">OpenCode with your own model</a><a href="/codex-claude-code-local-llm/">Codex and Claude Code with your own model</a><a href="/basalt-remote-access/">Basalt from anywhere</a><a href="/sandbox/">Agent sandboxes</a><a href="/team/">Companies</a><a href="/ai-sovereignty/">AI sovereignty</a><a href="/gpu-server/">GPU server or mini PC</a><a href="/relay-server/">How the relay works</a><a href="/self-hosted-relay/">Your own relay</a><a href="/open-relay/">Relay for everyone</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/relay-hosting/">Recommended services</a><a href="/become-a-partner/">Become a partner</a><a href="/help/">Help</a><a href="/docs/">Documentation</a></nav>
+<nav aria-label="Site"><div><h2>Get started</h2><ul><li><a href="/download/">Download</a></li><li><a href="/guides/">Guides</a></li><li><a href="/help/">Help</a></li><li><a href="/docs/">Documentation</a></li></ul></div><div><h2>Popular</h2><ul><li><a href="/share-local-llm/">Any engine</a></li><li><a href="/remote-access/">Your own devices</a></li><li><a href="/share-with-friends/">Share with friends</a></li><li><a href="/coding-agents/">Coding agents</a></li><li><a href="/team/">Companies</a></li></ul></div><div><h2>How it works</h2><ul><li><a href="/security/">Security</a></li><li><a href="/relay-server/">How the relay works</a></li><li><a href="/compare/">Compare</a></li><li><a href="/ai-sovereignty/">AI sovereignty</a></li></ul></div><div><h2>Project</h2><ul><li><a href="/become-a-partner/">Become a partner</a></li><li><a href="/relay-hosting/">Recommended services</a></li><li><a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord">GitHub</a></li><li><a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord/issues">Report a problem</a></li></ul></div></nav>
 <p>Dropcord is a project of <a target="_blank" rel="noopener" href="https://localinference.eu">localinference.eu</a>, <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord">open source on GitHub</a> under the <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord/blob/main/LICENSE">MIT license</a>. This site uses no cookies.</p>
 <p class="mark" aria-hidden="true">Dropcord</p>
 </div></footer>

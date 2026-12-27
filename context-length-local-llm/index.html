@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" class="no-script">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://navstevnost.pikapod.net; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context length for coding agents with a local LLM</title>
+<meta name="description" content="Your agent forgets the task or fails halfway? The context is probably too short. How much you need, how to set it in each engine and what it costs in memory.">
+<link rel="canonical" href="https://dropcord.localinference.eu/context-length-local-llm/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dropcord">
+<meta property="og:url" content="https://dropcord.localinference.eu/context-length-local-llm/">
+<meta property="og:title" content="Context length for coding agents with a local LLM">
+<meta property="og:description" content="Your agent forgets the task or fails halfway? The context is probably too short. How much you need, how to set it in each engine and what it costs in memory.">
+<meta property="og:image" content="https://dropcord.localinference.eu/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dropcord","item":"https://dropcord.localinference.eu/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://dropcord.localinference.eu/guides/"},{"@type":"ListItem","position":3,"name":"Context length for agents","item":"https://dropcord.localinference.eu/context-length-local-llm/"}]}]}</script>
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+<meta name="theme-color" content="#175c54">
+<script defer src="/count.js" data-host-url="https://navstevnost.pikapod.net" data-website-id="d68b87a9-bf73-49d9-a672-1badc4147e52" data-domains="dropcord.localinference.eu" data-exclude-hash="true"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="wrap top">
+<a class="brand" href="/"><img src="/img/icon.svg" alt="" width="30" height="30">Dropcord</a>
+<nav aria-label="Main"><a href="/guides/" aria-current="page">Guides</a><a href="/relay-server/">Relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/help/">Help</a><a target="_blank" rel="noopener" class="extra" href="https://github.com/LOCALinference-eu/Dropcord">GitHub</a><a class="pill extra" href="/download/">Download</a></nav>
+</header>
+<main id="content">
+<div class="wrap page-top">
+  <p class="crumb"><a href="/guides/#know">Guides</a></p>
+<h1>Why your agent forgets what it was doing</h1>
+  <p class="lead">The same model that works well in a chat can fall apart in a coding agent. Often the model is not to blame. It simply does not have enough room for the conversation, because the engine started it with a short context.</p>
+</div>
+
+<section class="wrap first text">
+  <h2>What fills the context</h2>
+  <p>Context is everything the model can see at once, counted in tokens. One token is about three quarters of an English word, and code usually needs more tokens than plain text. An agent sends all of this with every step:</p>
+  <ul class="plain">
+    <li>its own instructions and the description of its tools, often more than 10,000 tokens before you write a word,</li>
+    <li>every file it has read,</li>
+    <li>the output of commands and tests,</li>
+    <li>the whole conversation so far, and room for the next answer.</li>
+  </ul>
+  <p>When it does not fit, one of two things happens. The engine refuses the request, or it quietly drops the beginning, and with it your task.</p>
+</section>
+
+<section class="wrap">
+  <h2>How much do you need?</h2>
+  <table class="reads">
+    <tr><th scope="row">4,000 to 8,000</th><td>A short chat. Too little for any coding agent.</td></tr>
+    <tr><th scope="row">32,000</th><td>Small tasks in a few files. The agent has to shorten the conversation often.</td></tr>
+    <tr><th scope="row">64,000</th><td>A reasonable minimum for daily work. <a target="_blank" rel="noopener" href="https://docs.ollama.com/context-length">Ollama recommends at least this much</a> for agents, and Claude Code <a href="/codex-claude-code-local-llm/">needs it</a>.</td></tr>
+    <tr><th scope="row">128,000 and more</th><td>Longer tasks in a larger project. More is not always better: a long context slows down the first answer, and many models use its middle less reliably.</td></tr>
+  </table>
+</section>
+
+<section class="wrap">
+  <h2>Where to set it</h2>
+  <p class="after">Set it on the computer that runs the model. An app can ask for less, but it cannot get more than the engine allows.</p>
+  <table class="reads">
+    <tr><th scope="row"><a href="/ollama-remote-access/">Ollama</a></th><td><code>OLLAMA_CONTEXT_LENGTH=64000</code> or the slider in Settings. The default can be only 4,096. <code>ollama ps</code> shows the real value.</td></tr>
+    <tr><th scope="row"><a href="/lm-studio-remote-access/">LM Studio</a></th><td>When you load the model, or <code>lms load your-model --context-length 64000</code>.</td></tr>
+    <tr><th scope="row"><a href="/llama-cpp-remote-access/">llama.cpp</a></th><td><code>-c 65536</code>. With a fixed number of slots (<code>-np</code>) the slots may share it, so count with more.</td></tr>
+    <tr><th scope="row"><a href="/vllm-remote-access/">vLLM</a></th><td><code>--max-model-len 65536</code>. Without it vLLM uses the full length of the model.</td></tr>
+    <tr><th scope="row"><a href="/gufo-remote-access/">Gufo</a></th><td><code>--context 65536</code>. Without it Gufo uses the full length of the model.</td></tr>
+  </table>
+</section>
+
+<section class="wrap text">
+  <h2>What it costs</h2>
+  <p>A longer context takes memory next to the model itself, and every request that runs at the same time needs its own share. If both no longer fit on the graphics card, part of the work moves to the processor and everything slows down a lot. You then have three choices: a smaller model, a smaller version of the same model, or fewer requests at once.</p>
+  <p>For coding, a slightly smaller model with 64,000 tokens is usually more useful than a larger one with 16,000.</p>
+</section>
+
+<section class="wrap text">
+  <h2>What Dropcord does with it</h2>
+  <p>The agent has to know how long the context is, otherwise it shortens the conversation too late. When you share a model with Dropcord, it reads the number from the engine and passes it on to OpenCode, Codex and Claude Code on the other computer. If you load a model with a different context, OpenCode learns about it within seconds.</p>
+  <p>Some engines do not report the number, for example Ollama and LM Studio. Dropcord then tells the agents to count on 32,768 tokens. Give the engine at least that much. More in <a href="/docs/models/#context-length">Models and names</a>.</p>
+</section>
+<section class="wrap related"><h2>Read next</h2><ul class="uses">
+<li><a href="/opencode-local-llm/">OpenCode with your own model</a><p>Use OpenCode on your laptop with the local LLM on your desktop or server. No provider config to write, no open ports, and it follows the model you load.</p></li>
+<li><a href="/codex-claude-code-local-llm/">Codex and Claude Code with your own model</a><p>Run OpenAI Codex or Claude Code with a local LLM on your own computer or server. One extra command, your account and settings stay as they are.</p></li>
+<li><a href="/share-local-llm/">Any engine</a><p>Run the model on one computer and use it on another, with any engine that has an OpenAI-compatible API. Step by step, encrypted, without open ports.</p></li>
+</ul></section>
+</main>
+<footer><div class="wrap">
+<nav aria-label="Site"><div><h2>Get started</h2><ul><li><a href="/download/">Download</a></li><li><a href="/guides/">Guides</a></li><li><a href="/help/">Help</a></li><li><a href="/docs/">Documentation</a></li></ul></div><div><h2>Popular</h2><ul><li><a href="/share-local-llm/">Any engine</a></li><li><a href="/remote-access/">Your own devices</a></li><li><a href="/share-with-friends/">Share with friends</a></li><li><a href="/coding-agents/">Coding agents</a></li><li><a href="/team/">Companies</a></li></ul></div><div><h2>How it works</h2><ul><li><a href="/security/">Security</a></li><li><a href="/relay-server/">How the relay works</a></li><li><a href="/compare/">Compare</a></li><li><a href="/ai-sovereignty/">AI sovereignty</a></li></ul></div><div><h2>Project</h2><ul><li><a href="/become-a-partner/">Become a partner</a></li><li><a href="/relay-hosting/">Recommended services</a></li><li><a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord">GitHub</a></li><li><a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord/issues">Report a problem</a></li></ul></div></nav>
+<p>Dropcord is a project of <a target="_blank" rel="noopener" href="https://localinference.eu">localinference.eu</a>, <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord">open source on GitHub</a> under the <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord/blob/main/LICENSE">MIT license</a>. This site uses no cookies.</p>
+<p class="mark" aria-hidden="true">Dropcord</p>
+</div></footer>
+</body>
+</html>

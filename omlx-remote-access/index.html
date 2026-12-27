@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" class="no-script">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://navstevnost.pikapod.net; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>oMLX remote access: use the model on your Mac anywhere</title>
+<meta name="description" content="Your Mac runs the model in oMLX, your laptop or a friend's PC uses it. Encrypted, without open ports, also for Windows and Linux on the other side.">
+<link rel="canonical" href="https://dropcord.localinference.eu/omlx-remote-access/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dropcord">
+<meta property="og:url" content="https://dropcord.localinference.eu/omlx-remote-access/">
+<meta property="og:title" content="oMLX remote access: use the model on your Mac anywhere">
+<meta property="og:description" content="Your Mac runs the model in oMLX, your laptop or a friend's PC uses it. Encrypted, without open ports, also for Windows and Linux on the other side.">
+<meta property="og:image" content="https://dropcord.localinference.eu/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dropcord","item":"https://dropcord.localinference.eu/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://dropcord.localinference.eu/guides/"},{"@type":"ListItem","position":3,"name":"oMLX from anywhere","item":"https://dropcord.localinference.eu/omlx-remote-access/"}]}]}</script>
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+<meta name="theme-color" content="#175c54">
+<script type="module" src="/copy.js"></script>
+<script defer src="/count.js" data-host-url="https://navstevnost.pikapod.net" data-website-id="d68b87a9-bf73-49d9-a672-1badc4147e52" data-domains="dropcord.localinference.eu" data-exclude-hash="true"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="wrap top">
+<a class="brand" href="/"><img src="/img/icon.svg" alt="" width="30" height="30">Dropcord</a>
+<nav aria-label="Main"><a href="/guides/" aria-current="page">Guides</a><a href="/relay-server/">Relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/help/">Help</a><a target="_blank" rel="noopener" class="extra" href="https://github.com/LOCALinference-eu/Dropcord">GitHub</a><a class="pill extra" href="/download/">Download</a></nav>
+</header>
+<main id="content">
+<div class="wrap page-top">
+  <p class="crumb"><a href="/guides/#engines">Guides</a></p>
+<h1>The model on your Mac, available anywhere</h1>
+  <p class="lead">A Mac with a lot of memory can run large models quietly in a corner. <a target="_blank" rel="noopener" href="https://github.com/jundot/omlx">oMLX</a> runs them, Dropcord brings them to your other computers, whether those are Macs, Windows PCs or Linux machines.</p>
+  <p class="get"><a class="button" href="/download/">Download</a> <span>Free and <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord">open source</a>, MIT license.<br>Version 0.2.3 for Windows, Mac and Linux.</span></p>
+</div>
+
+<section class="wrap first">
+  <h2>Set it up</h2>
+  <ol class="steps">
+    <li><h3>Load a model in oMLX</h3><p class="muted">oMLX needs a Mac with Apple silicon and macOS 15 or newer. Load the model in its admin panel. Pin it if it should stay in memory.</p></li>
+    <li><h3>Share it</h3><p class="muted">Dropcord looks for oMLX on port 8000 and asks it which model is loaded. If oMLX has an API key, enter it as Engine API key.</p></li>
+    <li><h3>Invite a device</h3><p class="muted">Send the link and paste it into Dropcord on the other computer. It can run Windows, Linux or macOS.</p></li>
+  </ol>
+</section>
+
+<section class="wrap text">
+  <h2>Only what is loaded</h2>
+  <p>oMLX can keep many models on the disk and swap them in memory. Dropcord offers only those that are loaded at the moment, so a friend cannot fill the memory of your Mac by asking for another one. If a model is unloaded after a time without use, the other side sees that nothing is available until you load it again. Pinning the model prevents that.</p>
+  <p>An older version of oMLX may not report which models are loaded. Then you choose the model in Dropcord yourself.</p>
+</section>
+
+<section class="wrap text">
+  <h2>From the terminal</h2>
+  <p>With oMLX from Homebrew or the Mac app, this starts it in the background:</p>
+  <pre class="wraps"><code>omlx start</code></pre>
+  <p>Then use the <a href="/download/">dropcord command</a>:</p>
+  <pre class="wraps"><code>dropcord setup --relay test --engine 127.0.0.1:8000
+dropcord pair "My laptop"
+dropcord serve</code></pre>
+</section>
+
+<section class="wrap text">
+  <h2>Good to know</h2>
+  <dl class="qa">
+    <div><dt>The Mac must not fall asleep</dt><dd>A sleeping Mac shares nothing. Turn off automatic sleep in System Settings. On a MacBook, Dropcord also stops sharing on battery unless you allow it.</dd></div>
+    <div><dt>oMLX can stay closed to the network</dt><dd>It asks for an API key before it listens anywhere else than on its own Mac. With Dropcord on the same Mac you do not need to open it at all.</dd></div>
+    <div><dt>Long conversations</dt><dd>oMLX keeps the processed part of a conversation in memory and on the disk. Agents send the whole conversation again with every step, so this helps them a lot.</dd></div>
+    <div><dt>Codex and Claude Code</dt><dd>oMLX offers the Messages interface for Claude Code, and its source code also contains Responses for Codex.</dd></div>
+  </dl>
+</section>
+
+<section class="wrap text">
+  <h2>Is it tested?</h2>
+  <p>Not with a real Mac yet. oMLX is one of the three engines we focus on, next to <a href="/basalt-remote-access/">Basalt</a> and <a href="/gufo-remote-access/">Gufo</a>, but so far we have tried only an imitation of its answers. This guide follows its documentation from December 2026. If something is different on your Mac, <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord/issues">tell us</a> and we will fix it.</p>
+  <p>Dropcord is a separate project and is not made by the authors of oMLX.</p>
+</section>
+<section class="wrap related"><h2>Read next</h2><ul class="uses">
+<li><a href="/share-local-llm/">Any engine</a><p>Run the model on one computer and use it on another, with any engine that has an OpenAI-compatible API. Step by step, encrypted, without open ports.</p></li>
+<li><a href="/remote-access/">Your own devices</a><p>Use the LLM on your home PC from your laptop, on the sofa or on the road. No port forwarding, no VPN, no public address. Free and encrypted.</p></li>
+<li><a href="/connect-apps/">Other apps</a><p>Settings for VS Code, Cline, Continue, Zed, JetBrains, Aider, Open WebUI and n8n with a local LLM on another computer. And what does not work.</p></li>
+</ul></section>
+</main>
+<footer><div class="wrap">
+<nav aria-label="Site"><div><h2>Get started</h2><ul><li><a href="/download/">Download</a></li><li><a href="/guides/">Guides</a></li><li><a href="/help/">Help</a></li><li><a href="/docs/">Documentation</a></li></ul></div><div><h2>Popular</h2><ul><li><a href="/share-local-llm/">Any engine</a></li><li><a href="/remote-access/">Your own devices</a></li><li><a href="/share-with-friends/">Share with friends</a></li><li><a href="/coding-agents/">Coding agents</a></li><li><a href="/team/">Companies</a></li></ul></div><div><h2>How it works</h2><ul><li><a href="/security/">Security</a></li><li><a href="/relay-server/">How the relay works</a></li><li><a href="/compare/">Compare</a></li><li><a href="/ai-sovereignty/">AI sovereignty</a></li></ul></div><div><h2>Project</h2><ul><li><a href="/become-a-partner/">Become a partner</a></li><li><a href="/relay-hosting/">Recommended services</a></li><li><a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord">GitHub</a></li><li><a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord/issues">Report a problem</a></li></ul></div></nav>
+<p>Dropcord is a project of <a target="_blank" rel="noopener" href="https://localinference.eu">localinference.eu</a>, <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord">open source on GitHub</a> under the <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord/blob/main/LICENSE">MIT license</a>. This site uses no cookies.</p>
+<p class="mark" aria-hidden="true">Dropcord</p>
+</div></footer>
+</body>
+</html>

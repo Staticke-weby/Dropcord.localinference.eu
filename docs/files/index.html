@@ -26,7 +26,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="wrap top">
 <a class="brand" href="/"><img src="/img/icon.svg" alt="" width="30" height="30">Dropcord</a>
-<nav aria-label="Main"><a href="/#uses">Uses</a><a href="/relay-server/">Relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/help/" aria-current="page">Help</a><a target="_blank" rel="noopener" class="extra" href="https://github.com/LOCALinference-eu/Dropcord">GitHub</a><a class="pill extra" href="/download/">Download</a></nav>
+<nav aria-label="Main"><a href="/guides/">Guides</a><a href="/relay-server/">Relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/help/" aria-current="page">Help</a><a target="_blank" rel="noopener" class="extra" href="https://github.com/LOCALinference-eu/Dropcord">GitHub</a><a class="pill extra" href="/download/">Download</a></nav>
 </header>
 <main id="content">
 <div class="wrap page-top compact"><h1>Files, backup and removal</h1></div>
@@ -88,13 +88,49 @@
 <p>An old computer can use a model from a faster one, it needs no graphics card. To share a model from a Mac you need an Apple processor, because oMLX runs only there.</p>
 <p>All files are on the <a href="/download/">download page</a>. The programs are not signed by a company that Windows and macOS know, so both ask before the first start. Download Dropcord only from our website or from our GitHub.</p>
 <ul><li><strong>Windows:</strong> you may have to confirm the file twice. First the browser can hold the download: in the list of downloads, Edge offers <strong>Keep</strong> under the three dots and Chrome <strong>Download suspicious file</strong>, and Edge may ask once more. Then run the installer. If you see <strong>Windows protected your PC</strong>, click <strong>More info</strong>, then <strong>Run anyway</strong>. If the browser does not let you keep the file at all, <a href="/download/#terminal">download it in a terminal</a>.</li>
-<li><strong>Mac:</strong> open the downloaded file and drag Dropcord to Applications. Open it there. When macOS says that it could not verify it, click <strong>Done</strong>. Then go to <strong>System Settings</strong>, <strong>Privacy &amp; Security</strong>, scroll down, click <strong>Open Anyway</strong> and confirm with your password. macOS asks again after each new version you download.</li>
+<li><strong>Mac:</strong> open the downloaded file and drag Dropcord to Applications. Open it there. The first time, macOS refuses and you have to <a href="#the-first-start-on-a-mac">allow it</a>.</li>
 <li><strong>Ubuntu and Debian:</strong> <code>sudo apt install ./dropcord_*.deb</code>.</li>
 <li><strong>Fedora:</strong> <code>sudo dnf install ./dropcord-*.rpm</code>. <strong>openSUSE:</strong> <code>sudo zypper install --allow-unsigned-rpm ./dropcord-*.rpm</code>.</li>
 <li><strong>Other Linux, servers, containers and sandboxes:</strong> the <code class="whole">dropcord</code> command without a window. It is one file that needs no other packages.</li></ul>
 <p>To install without a browser, open <strong>Or install it from a terminal</strong> under your system on the <a href="/download/">download page</a>. For a container or sandbox, also on a Mac, it is this one command:</p>
 <pre><code>curl -fsSL https://github.com/LOCALinference-eu/Dropcord/releases/latest/download/dropcord-linux-$(uname -m).tar.gz | tar -xz -C /usr/local/bin --strip-components=1 dropcord-linux-$(uname -m)/dropcord</code></pre>
 <p>If Windows says that <strong>Smart App Control</strong> blocked the program, there is no button to allow it. Use another computer, or ask your administrator. Turning this protection off lowers the security of the whole computer.</p>
+<h3 id="the-first-start-on-a-mac">The first start on a Mac</h3>
+<p>macOS refuses to open Dropcord, because it cannot check who made it. Close the message with <strong>Done</strong>, not with <strong>Move to Trash</strong>, and allow the app:</p>
+<table class="table"><thead><tr><th scope="col">System</th><th scope="col">Where</th></tr></thead>
+<tbody><tr><th scope="row">macOS 13 and newer</th><td data-label="Where">Apple menu, <strong>System Settings</strong>, <strong>Privacy &amp; Security</strong>, scroll down to <strong>Security</strong>, <strong>Open Anyway</strong></td></tr>
+<tr><th scope="row">macOS 11 and 12</th><td data-label="Where">Apple menu, <strong>System Preferences</strong>, <strong>Security &amp; Privacy</strong>, the tab <strong>General</strong>, <strong>Open Anyway</strong></td></tr></tbody></table>
+<ul><li><strong>If macOS asks once more,</strong> confirm it. Newer versions also want your password.</li>
+<li><strong>The button is there only after you have tried to open the app,</strong> for about an hour. If you do not see it, open Dropcord again.</li>
+<li><strong>On a Mac in another language</strong> the names are translated, see the table below.</li>
+<li>macOS asks again after each new version you download yourself.</li></ul>
+<p>The same in other languages, for macOS 13 and newer:</p>
+<table class="table"><thead><tr><th scope="col">Language</th><th scope="col">Where in the Apple menu</th><th scope="col">Button</th></tr></thead>
+<tbody><tr><th scope="row">Chinese, simplified</th><td data-label="Where in the Apple menu">系统设置, 隐私与安全</td><td data-label="Button"><strong>仍要打开</strong></td></tr>
+<tr><th scope="row">Chinese, traditional</th><td data-label="Where in the Apple menu">系統設定, 隱私權與安全性</td><td data-label="Button"><strong>強制打開</strong></td></tr>
+<tr><th scope="row">Czech</th><td data-label="Where in the Apple menu">Nastavení systému, Soukromí a zabezpečení</td><td data-label="Button"><strong>Přesto otevřít</strong></td></tr>
+<tr><th scope="row">Danish</th><td data-label="Where in the Apple menu">Systemindstillinger, Anonymitet &amp; sikkerhed</td><td data-label="Button"><strong>Åbn alligevel</strong></td></tr>
+<tr><th scope="row">Dutch</th><td data-label="Where in the Apple menu">Systeeminstellingen, Privacy en beveiliging</td><td data-label="Button"><strong>Open toch</strong></td></tr>
+<tr><th scope="row">Finnish</th><td data-label="Where in the Apple menu">Järjestelmäasetukset, Tietosuoja ja suojaus</td><td data-label="Button"><strong>Avaa kuitenkin</strong></td></tr>
+<tr><th scope="row">French</th><td data-label="Where in the Apple menu">Réglages Système, Confidentialité et sécurité</td><td data-label="Button"><strong>Ouvrir quand même</strong></td></tr>
+<tr><th scope="row">German</th><td data-label="Where in the Apple menu">Systemeinstellungen, Datenschutz &amp; Sicherheit</td><td data-label="Button"><strong>Dennoch öffnen</strong></td></tr>
+<tr><th scope="row">Greek</th><td data-label="Where in the Apple menu">Ρυθμίσεις συστήματος, Απόρρητο και ασφάλεια</td><td data-label="Button"><strong>Άνοιγμα οπωσδήποτε</strong></td></tr>
+<tr><th scope="row">Hungarian</th><td data-label="Where in the Apple menu">Rendszerbeállítások, Adatvédelem és biztonság</td><td data-label="Button"><strong>Megnyitás mindenképp</strong></td></tr>
+<tr><th scope="row">Italian</th><td data-label="Where in the Apple menu">Impostazioni di Sistema, Privacy e Sicurezza</td><td data-label="Button"><strong>Apri comunque</strong></td></tr>
+<tr><th scope="row">Japanese</th><td data-label="Where in the Apple menu">システム設定, プライバシーとセキュリティ</td><td data-label="Button"><strong>このまま開く</strong></td></tr>
+<tr><th scope="row">Korean</th><td data-label="Where in the Apple menu">시스템 설정, 개인정보 보호 및 보안</td><td data-label="Button"><strong>그래도 열기</strong></td></tr>
+<tr><th scope="row">Norwegian</th><td data-label="Where in the Apple menu">Systeminnstillinger, Personvern og sikkerhet</td><td data-label="Button"><strong>Åpne likevel</strong></td></tr>
+<tr><th scope="row">Polish</th><td data-label="Where in the Apple menu">Ustawienia systemowe, Prywatność i ochrona</td><td data-label="Button"><strong>Otwórz mimo to</strong></td></tr>
+<tr><th scope="row">Portuguese, Brazil</th><td data-label="Where in the Apple menu">Ajustes do Sistema, Privacidade e Segurança</td><td data-label="Button"><strong>Abrir Mesmo Assim</strong></td></tr>
+<tr><th scope="row">Portuguese, Portugal</th><td data-label="Where in the Apple menu">Definições do Sistema, Privacidade e Segurança</td><td data-label="Button"><strong>Abrir</strong></td></tr>
+<tr><th scope="row">Romanian</th><td data-label="Where in the Apple menu">Configurări sistem, Intimitate și securitate</td><td data-label="Button"><strong>Deschideți oricum</strong></td></tr>
+<tr><th scope="row">Russian</th><td data-label="Where in the Apple menu">Системные настройки, Конфиденциальность и безопасность</td><td data-label="Button"><strong>Все равно открыть</strong></td></tr>
+<tr><th scope="row">Slovak</th><td data-label="Where in the Apple menu">Systémové nastavenia, Súkromie a bezpečnosť</td><td data-label="Button"><strong>Otvoriť aj tak</strong></td></tr>
+<tr><th scope="row">Spanish</th><td data-label="Where in the Apple menu">Ajustes del Sistema, Privacidad y seguridad</td><td data-label="Button"><strong>Abrir igualmente</strong></td></tr>
+<tr><th scope="row">Swedish</th><td data-label="Where in the Apple menu">Systeminställningar, Integritet och säkerhet</td><td data-label="Button"><strong>Öppna ändå</strong></td></tr>
+<tr><th scope="row">Turkish</th><td data-label="Where in the Apple menu">Sistem Ayarları, Gizlilik ve Güvenlik</td><td data-label="Button"><strong>Yine de Aç</strong></td></tr>
+<tr><th scope="row">Ukrainian</th><td data-label="Where in the Apple menu">Системні параметри, Приватність і безпека</td><td data-label="Button"><strong>Все одно відкрити</strong></td></tr></tbody></table>
+<p>All names come from <a target="_blank" rel="noopener" href="https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac">the guide of Apple</a>, where you can also choose your language.</p>
 <h2 id="updating">Updating</h2>
 <p>When there is <a href="/docs/network/#new-versions">a new version</a>, the window shows it at the top. Your settings, devices and links stay.</p>
 <p><strong>With one click</strong>, from version 0.2.0 on. <strong>Update now</strong>:</p>
@@ -116,7 +152,7 @@
 </article></div>
 </main>
 <footer><div class="wrap">
-<nav aria-label="All pages"><a href="/download/">Download</a><a href="/remote-access/">Your own devices</a><a href="/share-with-friends/">Share with friends</a><a href="/coding-agents/">Coding agents</a><a href="/opencode-local-llm/">OpenCode with your own model</a><a href="/codex-claude-code-local-llm/">Codex and Claude Code with your own model</a><a href="/basalt-remote-access/">Basalt from anywhere</a><a href="/sandbox/">Agent sandboxes</a><a href="/team/">Companies</a><a href="/ai-sovereignty/">AI sovereignty</a><a href="/gpu-server/">GPU server or mini PC</a><a href="/relay-server/">How the relay works</a><a href="/self-hosted-relay/">Your own relay</a><a href="/open-relay/">Relay for everyone</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/relay-hosting/">Recommended services</a><a href="/become-a-partner/">Become a partner</a><a href="/help/">Help</a><a href="/docs/">Documentation</a></nav>
+<nav aria-label="Site"><div><h2>Get started</h2><ul><li><a href="/download/">Download</a></li><li><a href="/guides/">Guides</a></li><li><a href="/help/">Help</a></li><li><a href="/docs/">Documentation</a></li></ul></div><div><h2>Popular</h2><ul><li><a href="/share-local-llm/">Any engine</a></li><li><a href="/remote-access/">Your own devices</a></li><li><a href="/share-with-friends/">Share with friends</a></li><li><a href="/coding-agents/">Coding agents</a></li><li><a href="/team/">Companies</a></li></ul></div><div><h2>How it works</h2><ul><li><a href="/security/">Security</a></li><li><a href="/relay-server/">How the relay works</a></li><li><a href="/compare/">Compare</a></li><li><a href="/ai-sovereignty/">AI sovereignty</a></li></ul></div><div><h2>Project</h2><ul><li><a href="/become-a-partner/">Become a partner</a></li><li><a href="/relay-hosting/">Recommended services</a></li><li><a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord">GitHub</a></li><li><a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord/issues">Report a problem</a></li></ul></div></nav>
 <p>Dropcord is a project of <a target="_blank" rel="noopener" href="https://localinference.eu">localinference.eu</a>, <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord">open source on GitHub</a> under the <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord/blob/main/LICENSE">MIT license</a>. This site uses no cookies.</p>
 <p class="mark" aria-hidden="true">Dropcord</p>
 </div></footer>
