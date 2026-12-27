@@ -37,19 +37,19 @@
 <section class="wrap first">
   <h2>What you give</h2>
   <dl class="facts wide">
-    <div><dt>A relay server</dt><dd>A Linux server that people can choose in the app. They use it for free, with no account and no token. It runs an open source program, with limits instead of a token. The <a href="/open-relay/">setup guide</a> has everything.</dd></div>
-    <div><dt>A promo code</dt><dd>A discount for people who want to rent a server of their own, and a link to your offer. You can give a code without running a relay for us.</dd></div>
+    <div><dt>A relay server</dt><dd>A Linux server that people can choose in the app. You give us an empty server, we set it up and look after it. People use it for free, with no account and no token. It runs an open source program, with limits instead of a token.</dd></div>
+    <div><dt>A promo code</dt><dd>A discount for people who want to rent a server of their own, and a link to your offer. You can give a code without giving a server.</dd></div>
   </dl>
-  <p class="after">Partners are also the only way this project can earn anything. What it gets when someone buys with your link or code is something we agree on with you. There is no partner yet. The only server in the app is our own.</p>
+  <p class="after">Partners are also the only way this project can earn anything. What it gets when someone buys with your link or code is something we agree on with you. Partners so far: <a target="_blank" rel="noopener" href="https://vps.cz/">VPS.cz</a>.</p>
 </section>
 
 <section class="wrap">
   <h2>What you get</h2>
   <table class="reads">
-    <tr><th scope="row">With a relay server</th><td>Your name and country in the app, in the list where people choose a server. On this website, the same in the <a href="/relay-server/#servers">list of servers</a> and on the home page.</td></tr>
+    <tr><th scope="row">With a relay server</th><td>Your name and the city and country of the server in the app, in the list where people choose a server. On this website, the same in the <a href="/relay-server/#servers">list of servers</a> and on the home page.</td></tr>
     <tr><th scope="row">With a promo code</th><td>Your name, code and link in the <a href="/self-hosted-relay/">guide to running your own relay</a>. The same among the <a href="/relay-hosting/">recommended services</a>, which the app links to where people choose a relay.</td></tr>
     <tr><th scope="row">With both</th><td>All of this, and the code and the link are next to your server too.</td></tr>
-    <tr><th scope="row">How it is labelled</th><td>As a partner, always. We also say that the project gets something in return.</td></tr>
+    <tr><th scope="row">How it is labelled</th><td>All servers in the list look the same. A promo code or a link of yours is marked as a partner offer, and we say that the project gets something in return.</td></tr>
   </table>
 </section>
 
@@ -63,27 +63,27 @@
     <tr><th scope="row">More countries</th><td>Several servers in different countries are better than one, and people can choose the closest. You will be listed with each of them.</td></tr>
     <tr><th scope="row">Processor and memory</th><td>The relay only passes data along and does no computing for the model, so the line fills up first.</td></tr>
   </table>
-  <p class="after">You set the limits: how much one address can use in a day and how much the server gives in a month. Above them it slows people down instead of cutting them off.</p>
-  <p class="after">The server needs a public IPv4 address, a domain name and the open ports 80, 443 and 8080/TCP and 7842/UDP. Port 8080 tells the app how busy the server is. The files for the relay, the limits and the load are in the <a href="/open-relay/">guide to an open relay</a>, and you are free to change the numbers.</p>
+  <p class="after">We agree on the limits with you: how much one address can use in a day and how much the server gives in a month. Above them it slows people down instead of cutting them off.</p>
+  <p class="after">From you the server needs a public IPv4 address, Debian and root access for us. The ports 80, 443 and 8080/TCP and 7842/UDP have to be reachable from the internet. We add the domain name, the relay, the firewall and the limits.</p>
 </section>
 
 <section class="wrap">
-  <h2>What your server sees</h2>
+  <h2>What the server sees</h2>
   <table class="reads">
     <tr><th scope="row">It sees</th><td>The IP addresses of both sides, the public keys of the devices, when they are connected and how much data passes.</td></tr>
     <tr><th scope="row">It cannot see</th><td>Prompts, answers, attached files or the name of the model. The two computers encrypt all of it for each other, and the relay has no key.</td></tr>
-    <tr><th scope="row">Who else can use it</th><td>The relay is open, so other programs built on <a target="_blank" rel="noopener" href="https://github.com/n0-computer/iroh">iroh</a> can connect to it too. The same limits apply to them, and you can block an address.</td></tr>
+    <tr><th scope="row">Who else can use it</th><td>The relay is open, so other programs built on <a target="_blank" rel="noopener" href="https://github.com/n0-computer/iroh">iroh</a> can connect to it too. The same limits apply to them, and we can block an address.</td></tr>
   </table>
 </section>
 
 <section class="wrap text">
   <h2>Conditions</h2>
   <ul class="plain">
-    <li><strong>Keep as little as you can.</strong> Our server keeps addresses and amounts of data in memory for up to 24 hours, only to apply the limits, and writes neither to disk. We ask the same of you. If you have to keep more, tell us what and for how long, and we will say so on this website.</li>
-    <li><strong>Give a contact for abuse.</strong> An address that somebody reads.</li>
+    <li><strong>Do not record who connects.</strong> The server keeps addresses and amounts of data in memory for up to 24 hours, only to apply the limits, and writes neither to disk. We ask you not to record them on your network either. If you have to, tell us what and for how long, and we will say so on this website.</li>
+    <li><strong>Give us a contact.</strong> An address that somebody reads, for outages and for complaints about the server.</li>
     <li><strong>Tell us before you stop.</strong> When a server ends, its users choose another one and their devices learn about it the next time they connect. Until then your server has to run, so they need time. We agree on the notice before we start. Moving to another address is easier: paired devices find the server again after an update of the app.</li>
-    <li><strong>Show the real capacity.</strong> The app shows how busy your server is, and that depends on the line speed you set. We also check which country the server is in.</li>
-    <li><strong>Keep it up to date.</strong> Run the relay program unchanged and install security updates.</li>
+    <li><strong>Tell us the real capacity.</strong> The app shows how busy the server is, and we work that out from the speed of the line. We also check which country the server is in.</li>
+    <li><strong>Leave the server to us.</strong> We run the relay program unchanged and take care of security updates. Tell us before you change or restart anything.</li>
   </ul>
 </section>
 
@@ -106,7 +106,7 @@
 <section class="wrap related"><h2>Read next</h2><ul class="uses">
 <li><a href="/open-relay/">Relay for everyone</a><p>Set up a relay without a token that strangers can use safely: firewall, limits per address, monthly cap and daily care. All files included.</p></li>
 <li><a href="/relay-server/">How the relay works</a><p>What a relay server does, how two computers behind home routers connect, what the relay can and cannot see, what it is built on and which country to choose.</p></li>
-<li><a href="/relay-hosting/">Recommended services</a><p>Where to rent a server for your own Dropcord relay, with promo codes from our partners. What the server needs and what the project gets from it.</p></li>
+<li><a href="/relay-hosting/">Recommended services</a><p>A small VPS for your own Dropcord relay from about 2 euros a month, with promo codes. Which server we use, what it needs and how to set it up.</p></li>
 </ul></section>
 </main>
 <footer><div class="wrap">

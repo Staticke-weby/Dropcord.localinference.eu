@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://navstevnost.pikapod.net; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Recommended services for your own Dropcord relay</title>
-<meta name="description" content="Where to rent a server for your own Dropcord relay, with promo codes from our partners. What the server needs and what the project gets from it.">
+<title>Where to rent a server for your own Dropcord relay</title>
+<meta name="description" content="A small VPS for your own Dropcord relay from about 2 euros a month, with promo codes. Which server we use, what it needs and how to set it up.">
 <link rel="canonical" href="https://dropcord.localinference.eu/relay-hosting/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dropcord">
 <meta property="og:url" content="https://dropcord.localinference.eu/relay-hosting/">
-<meta property="og:title" content="Recommended services for your own Dropcord relay">
-<meta property="og:description" content="Where to rent a server for your own Dropcord relay, with promo codes from our partners. What the server needs and what the project gets from it.">
+<meta property="og:title" content="Where to rent a server for your own Dropcord relay">
+<meta property="og:description" content="A small VPS for your own Dropcord relay from about 2 euros a month, with promo codes. Which server we use, what it needs and how to set it up.">
 <meta property="og:image" content="https://dropcord.localinference.eu/img/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dropcord","item":"https://dropcord.localinference.eu/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://dropcord.localinference.eu/guides/"},{"@type":"ListItem","position":3,"name":"Recommended services","item":"https://dropcord.localinference.eu/relay-hosting/"}]}]}</script>
@@ -19,6 +19,7 @@
 <link rel="apple-touch-icon" href="/img/icon.png">
 <link rel="stylesheet" href="/style.css">
 <meta name="theme-color" content="#175c54">
+<script type="module" src="/voucher.js"></script>
 <script defer src="/count.js" data-host-url="https://navstevnost.pikapod.net" data-website-id="d68b87a9-bf73-49d9-a672-1badc4147e52" data-domains="dropcord.localinference.eu" data-exclude-hash="true"></script>
 </head>
 <body>
@@ -31,12 +32,36 @@
 <div class="wrap page-top">
   <p class="crumb"><a href="/guides/#relay">Guides</a></p>
 <h1>Recommended services for your own relay</h1>
-  <p class="lead">Where to rent a server for a relay of your own, with promo codes. You do not need one to use Dropcord: the relay servers in the app are free.</p>
+  <p class="lead">Where to rent a small server for a relay of your own. You do not need one to use Dropcord, the relays in the app are free. With your own there is no daily limit, and nobody else sees who connects.</p>
+  <p class="state">Do you have a server already? Go straight to <a href="/self-hosted-relay/">the setup guide</a>.</p>
 </div>
 
 <section class="wrap first" id="services">
-  <h2>Services and promo codes</h2>
-<p class="after">We have no partner to recommend yet, and no promo codes. They will appear here. Until then, any small Linux server from a provider you trust will do.</p>
+  <h2>Our recommendation</h2>
+<div class="service">
+<h3>VPS pico from Netcup</h3>
+<p>One of the free relays in the app runs on a server of this size at <a target="_blank" rel="noopener sponsored" href="https://www.netcup.com/en/server/vps-lite?ref=502765">Netcup</a>, a German hosting company. That is why we can recommend it.</p>
+<ul class="plain">
+<li><strong>What you get:</strong> 1 processor, 1 GB of memory, 30 GB of disk and a public IPv4 address, in Nuremberg. It is enough for a relay.</li>
+<li><strong>What it costs:</strong> &euro;2.21 a month in December 2026, with German VAT and a 12-month contract. Shorter contracts cost more.</li>
+<li><strong>One for each customer.</strong> You find it on the page that opens, under the name VPS pico.</li>
+</ul>
+<p><a target="_blank" rel="noopener sponsored" class="button" href="https://www.netcup.com/en/server/vps-lite?ref=502765">See VPS pico at Netcup</a></p>
+<details><summary>Do you want a larger server? Take &euro;5 off</summary>
+<p>The code is for your first order at Netcup, if it costs more than &euro;5. It does not work for VPS pico and the other VPS Lite, VPS ARM, domains and merchandise. Each code works once, so if somebody was faster, take another one.</p>
+<p class="voucher" data-codes="36nc17983875570 36nc17983875571 36nc17983875572 36nc17983875573 36nc17983875574 36nc17983875575 36nc17983875576 36nc17983875577 36nc17983875578 36nc17983875579"><code aria-live="polite">36nc17983875570</code></p>
+</details>
+<p class="muted">The links to Netcup are affiliate links, and so are the codes. If you become a customer of Netcup with them, the author of Dropcord gets a commission. You do not pay more.</p>
+</div>
+</section>
+
+<section class="wrap">
+  <h2>From the order to your own relay</h2>
+  <ol class="steps">
+    <li><h3>Order the server</h3><p class="muted">Choose Debian 13 as the system. You also need a domain name, a subdomain of one you already own is fine.</p></li>
+    <li><h3>Set up the relay</h3><p class="muted">The <a href="/self-hosted-relay/">guide</a> has every command. You can also give its address to an AI agent and let it do the work.</p></li>
+    <li><h3>Choose it in Dropcord</h3><p class="muted">In Settings, under Relay server, choose My own relay and enter its address and token. Devices you invited move by themselves.</p></li>
+  </ol>
 </section>
 
 <section class="wrap">
@@ -51,15 +76,15 @@
 <section class="wrap">
   <h2>Good to know</h2>
   <table class="reads">
-    <tr><th scope="row">Why these services</th><td>They are our partners. The project gets something from them when you buy with their link or code, and it is its only income.</td></tr>
+    <tr><th scope="row">Why these services</th><td>We use them ourselves, or they are our partners. We always say when the project gets something for an order. It is its only income.</td></tr>
     <tr><th scope="row">Other services</th><td>Work just as well. The relay is an ordinary open source program and is not tied to anyone.</td></tr>
-    <tr><th scope="row">How to use a code</th><td>Enter it when you order. You buy from the service, under its terms and prices.</td></tr>
+    <tr><th scope="row">How to use a code</th><td>Enter it when you order. You buy from the service, under its terms and prices, and those can change.</td></tr>
   </table>
 </section>
 
 <section class="wrap text">
   <h2>Do you offer servers?</h2>
-  <p>Give people a promo code and your name will be here. You can also run a relay server for everyone who uses the app. <a href="/become-a-partner/">Become a partner</a>.</p>
+  <p>Give people a promo code and your name will be here. You can also give a relay server for everyone who uses the app. <a href="/become-a-partner/">Become a partner</a>.</p>
 </section>
 <section class="wrap related"><h2>Read next</h2><ul class="uses">
 <li><a href="/self-hosted-relay/">Your own relay</a><p>Run your own relay for Dropcord on a small VPS with Docker. Complete configuration, access token, automatic HTTPS certificate. Free and open source.</p></li>

@@ -53,7 +53,8 @@
 </ul></li><li><a href="/help/">Help, step by step</a></li></ul></nav>
 <article class="manual">
 <h2 id="the-name-auto">The name auto</h2>
-<p>By default a provider shares one model under one fixed name, <code class="whole">auto</code>. It means <strong>the model that is loaded in the provider's engine right now</strong>.</p>
+<p>One computer shares one model at a time, under one fixed name, <code class="whole">auto</code>. It means <strong>the model that is loaded in the provider's engine right now</strong>.</p>
+<p>Sharing one model is on purpose. It gets all the memory and power of the computer, several people can use it at the same time, and the engine keeps what it has already read of each conversation, so agents do not wait for it again. To share more models, share each from its own computer. Whoever uses them sees them side by side, each with <a href="/docs/providers/#names">the name of its source</a>.</p>
 <table class="table"><thead><tr><th scope="col">Where</th><th scope="col">What you see</th></tr></thead>
 <tbody><tr><th scope="row">Dropcord window</th><td data-label="What you see">the real name, for example <code class="whole">flash-next</code></td></tr>
 <tr><th scope="row">OpenCode</th><td data-label="What you see"><strong>flash-next (Tom)</strong>, the real name and <a href="/docs/providers/#names">whose it is</a></td></tr>
@@ -62,23 +63,26 @@
 <tr><th scope="row">Any other app</th><td data-label="What you see"><code class="whole">auto</code>, some apps show <strong>flash-next (Tom)</strong></td></tr></tbody></table>
 <p>You set up an app once. When the provider loads a different model, the name <code class="whole">auto</code> stays and nothing has to be set up again.</p>
 <h2 id="when-the-provider-changes-the-model">When the provider changes the model</h2>
-<ol><li>The provider loads another model in their engine. In Dropcord they do nothing.</li>
-<li>The next request to <code class="whole">auto</code> goes to the new model. An answer in progress depends on the engine, Dropcord does not interrupt it.</li>
+<ol><li>The provider clicks <strong>Change model</strong> in the Dropcord window, or runs <code>dropcord model &lt;name&gt;</code>. The engine loads the new model. Loading it in the engine itself works too.</li>
+<li>The next request to <code class="whole">auto</code> goes to the new model. Dropcord does not interrupt answers in progress. When the change starts in Dropcord, new requests wait until the model is loaded.</li>
 <li>The Dropcord window on the client shows the new name within about 5 seconds.</li>
 <li>OpenCode shows the new name, context length and image support within about 10 seconds, without a restart.</li>
 <li>Codex and Claude Code get the new context length the next time you start them, because they read their settings only once.</li></ol>
+<p>This is the same for everyone who may use <code class="whole">auto</code>. Their links and limits stay, nobody has to be invited again.</p>
+<p>Changing the model from Dropcord works with Basalt, oMLX and llama.cpp that serves several models. With other engines, load the model in the engine.</p>
+<p><strong>If the old model comes back,</strong> another program on the provider's computer asked the engine for it. Often it is a coding agent that has the old model as its default. Requests from invited devices never do this. Change the model in that program too.</p>
 <p>A conversation can continue with the new model, because apps send the whole conversation with every request. If it is longer than the context of the new model, the engine refuses it. Start a new conversation or let the agent shorten the old one.</p>
 <h2 id="when-no-model-is-loaded">When no model is loaded</h2>
-<p>Requests get the error <a href="/docs/errors/#errors-in-your-app"><code class="whole">model_not_loaded</code></a>. Dropcord never loads, unloads or switches a model, so nobody can change what runs on the provider's computer. OpenCode keeps the last name it knew.</p>
+<p>Requests get the error <a href="/docs/errors/#errors-in-your-app"><code class="whole">model_not_loaded</code></a>. Only the provider can load or change the model. A request from an invited device never does. OpenCode keeps the last name it knew.</p>
 <h2 id="exact-names">Exact names</h2>
-<p>A provider can also share models under their exact names. This is done on the command line:</p>
+<p>A provider can also share the model under its exact name. This is done on the command line:</p>
 <pre><code>dropcord devices set &quot;Anna's laptop&quot; --model auto --model flash-next
 dropcord devices set &quot;Anna's laptop&quot; --all-models</code></pre>
 <ul><li>The device then sees <code class="whole">flash-next</code> next to <code class="whole">auto</code>, in OpenCode as <code class="whole">dropcord/flash-next</code>.</li>
-<li>An exact name works only while that model is loaded. Otherwise the request gets an error, it is never answered by a different model.</li>
+<li>An exact name works only while that model is shared. Otherwise the request gets an error, it is never answered by a different model.</li>
 <li><code class="whole">--model</code> replaces the whole list. To keep <code class="whole">auto</code>, name it too.</li>
 <li>If the engine names a model by the path to its file, devices see and use only the last part, for example <code class="whole">model.gguf</code>. On your side, use the full name as the engine reports it.</li>
-<li><code class="whole">--all-models</code> covers every model loaded now or later, including <code class="whole">auto</code>.</li></ul>
+<li><code class="whole">--all-models</code> allows whatever is shared now or later, as <code class="whole">auto</code> and under its exact name.</li></ul>
 <p>Use an exact name when the answer must come from that model. Otherwise use <code class="whole">auto</code>.</p>
 <h2 id="which-model-counts-as-loaded">Which model counts as loaded</h2>
 <table class="table"><thead><tr><th scope="col">Engine</th><th scope="col">How Dropcord knows</th></tr></thead>
@@ -87,7 +91,7 @@ dropcord devices set &quot;Anna's laptop&quot; --all-models</code></pre>
 <tr><th scope="row">An engine started with a single model, such as llama.cpp or vLLM</th><td data-label="How Dropcord knows">That model is shared</td></tr>
 <tr><th scope="row">Ollama, LM Studio</th><td data-label="How Dropcord knows">They load models on request and do not say here what is loaded. You choose the model yourself</td></tr></tbody></table>
 <p>You choose the model in the window or with <code>dropcord setup --model &lt;name&gt;</code>. Until you do, nothing is shared. An engine that reports the state of its models takes precedence over your choice.</p>
-<p>If <strong>several models are loaded</strong>, <code class="whole">auto</code> is the one you chose, otherwise the first one in the engine's list.</p>
+<p>If <strong>several models are loaded</strong>, only the one you chose is shared, otherwise the first one in the engine's list.</p>
 <h2 id="is-it-really-that-model">Is it really that model?</h2>
 <p>The name, context length and reasoning levels come from the provider's engine. Neither Dropcord nor you can verify them from the outside. The same name on two computers does not guarantee the same model or the same quantization.</p>
 <h2 id="context-length">Context length</h2>

@@ -101,7 +101,7 @@ loginctl enable-linger</code></pre>
 <tr><th scope="row"><code>--max-concurrent &lt;number&gt;</code></th><td data-label="Meaning">requests at once, 2 by default</td></tr>
 <tr><th scope="row"><code>--ends &lt;when&gt;</code></th><td data-label="Meaning"><a href="/docs/sharing/#when-the-access-ends">when the access ends</a>: <code class="whole">30d</code>, <code class="whole">12h</code>, a day like <code class="whole">2027-01-31</code>, or <code class="whole">never</code>, which is the default</td></tr>
 <tr><th scope="row"><code>--model &lt;name&gt;</code></th><td data-label="Meaning"><a href="/docs/models/#exact-names">exact names</a>, can be repeated, <code class="whole">auto</code> by default</td></tr>
-<tr><th scope="row"><code class="whole">--all-models</code></th><td data-label="Meaning">every model you have loaded</td></tr></tbody></table>
+<tr><th scope="row"><code class="whole">--all-models</code></th><td data-label="Meaning">whatever you share, also under its exact name</td></tr></tbody></table>
 <p>For the first three limits, 0 means no limit.</p>
 <h3 id="dropcord-devices">dropcord devices</h3>
 <table class="table"><thead><tr><th scope="col">Command</th><th scope="col">Meaning</th></tr></thead>
@@ -111,6 +111,8 @@ loginctl enable-linger</code></pre>
 <tr><th scope="row"><code>dropcord devices resume &lt;name&gt;</code></th><td data-label="Meaning">let it continue</td></tr>
 <tr><th scope="row"><code>dropcord devices remove &lt;name&gt;</code></th><td data-label="Meaning">remove the device or cancel its unused link</td></tr></tbody></table>
 <p>Changes apply within a second.</p>
+<h3 id="dropcord-model">dropcord model</h3>
+<p><code>dropcord model</code> shows which model is shared and which others the engine has. <code>dropcord model &lt;name&gt;</code> lets the engine load another one and shares it with everyone instead. Links and limits stay. It ends when the model is ready, which can take a few minutes. It works with <a href="/docs/models/#when-the-provider-changes-the-model">Basalt, oMLX and llama.cpp</a>.</p>
 <h3 id="dropcord-pause-and-resume">dropcord pause and resume</h3>
 <p><code>dropcord pause</code> stops sharing for everyone until <code>dropcord resume</code>. <code>dropcord pause --minutes 60</code> ends by itself.</p>
 <h2 id="using-a-shared-model">Using a shared model</h2>

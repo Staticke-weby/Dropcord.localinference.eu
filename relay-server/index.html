@@ -66,7 +66,7 @@
     <tr><th scope="row">It sees</th><td>The IP addresses of both sides, the public keys of the devices, when they are connected and how much data passes.</td></tr>
     <tr><th scope="row">It cannot see</th><td>Prompts, answers, attached files, the name of the model or your invite link. The two computers encrypt all of it for each other, and the relay has no key.</td></tr>
     <tr><th scope="row">It could do</th><td>Delay the data or drop it. If it changed anything, the other side would notice and refuse it.</td></tr>
-    <tr><th scope="row">What our server keeps</th><td>Addresses and amounts of data in memory for up to 24 hours, only to apply the limits. It does not write them to disk.</td></tr>
+    <tr><th scope="row">What our servers keep</th><td>Addresses and amounts of data in memory for up to 24 hours, only to apply the limits. They do not write them to disk.</td></tr>
   </table>
 </section>
 
@@ -81,18 +81,20 @@
 </section>
 
 <section class="wrap" id="servers">
-  <h2>Servers you can choose, by country</h2>
-  <p class="after">Choose the one closest to where the model is used. Data that goes through a relay travels to it and back out again, so a server on another continent adds a delay to every answer. The app shows the country, the current load and the distance in milliseconds.</p>
+  <h2>Servers you can choose</h2>
+  <p class="after">Choose the one closest to where the model is used. Data that goes through a relay travels to it and back out again, so a server on another continent adds a delay to every answer. The app shows the city and country, the current load and the distance in milliseconds.</p>
 <ul class="servers">
-<li><strong>Germany</strong><span>Test, run by localinference.eu</span><span class="muted">Free, no sign-up</span></li>
+<li><strong><img class="flag" src="/flags/Czechia.svg" width="26" height="18" alt=""><a target="_blank" rel="noopener" href="https://vps.cz/">VPS.cz</a></strong><span>Prague, Czechia</span><span class="muted">Free, no sign-up</span></li>
+<li><strong><img class="flag" src="/flags/Germany.svg" width="26" height="18" alt=""><a target="_blank" rel="noopener sponsored" href="https://www.netcup.com/en/server/vps-lite?ref=502765">Netcup.com</a></strong><span>Nuremberg, Germany</span><span class="muted">Free, no sign-up</span></li>
 </ul>
-  <p class="after muted">Fair use on our own server: after 1 GB in 24 hours from one address, it slows that address down to 50 kB per second. Chatting still works at that speed. The app tells both sides when it happens. The limits may change as we learn how people use it. They apply only to this free server. On <a href="/self-hosted-relay/">a relay of your own</a> you decide, and by default there is no daily limit. <a href="/open-relay/#limits">All limits</a>.</p>
+<p class="after muted">Partners give Dropcord a relay server, a promo code, or both. <a href="/become-a-partner/">How partnership works</a>.</p>
+  <p class="after muted">Fair use on the free servers: after 1 GB in 24 hours from one address, it slows that address down to 50 kB per second. Chatting still works at that speed. The app tells both sides when it happens. The limits may change as we learn how people use it. They apply only to the free servers. On <a href="/self-hosted-relay/">a relay of your own</a> you decide, and by default there is no daily limit.</p>
 </section>
 
 <section class="wrap text">
   <h2>What it costs you</h2>
-  <p>Nothing. We run the first server and we would like to add more countries. If you can offer one, <a href="/become-a-partner/">become a partner</a>. The <a href="/open-relay/">guide to an open relay</a> shows exactly how we run ours. The app always says who runs a server before you choose it, and it does not report your choice to anyone.</p>
-  <p>If you would rather depend on nobody, <a href="/self-hosted-relay/">run your own relay</a>. It takes a small server and two files.</p>
+  <p>Nothing. We look after both servers, and we would like to add more countries. If you can offer one, <a href="/become-a-partner/">become a partner</a>. You can also <a href="/open-relay/">run one yourself</a>. The app does not report your choice to anyone.</p>
+  <p>If you would rather depend on nobody, <a href="/self-hosted-relay/">run your own relay</a>. It takes two files and a small server, and we show <a href="/relay-hosting/">where to rent one</a>.</p>
 </section>
 <section class="wrap related"><h2>Read next</h2><ul class="uses">
 <li><a href="/self-hosted-relay/">Your own relay</a><p>Run your own relay for Dropcord on a small VPS with Docker. Complete configuration, access token, automatic HTTPS certificate. Free and open source.</p></li>

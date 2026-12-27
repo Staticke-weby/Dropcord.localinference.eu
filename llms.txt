@@ -102,7 +102,7 @@ It connects, waits for the model, runs the command with `OPENAI_BASE_URL` and `O
 
 - Nothing is saved in the sandbox. The same link works again in the next fresh sandbox, until the owner removes the device. Treat it like a password.
 - One link serves one sandbox at a time. For sandboxes that run together, create a link for each.
-- The network has to allow HTTPS to the relay server, for the server Test it is `dc00.localinference.eu`, port 443. Nothing else is needed. `HTTPS_PROXY`, `NO_PROXY` and `SSL_CERT_FILE` are respected.
+- The network has to allow HTTPS to the relay server, for the server Netcup.com it is `dc00.localinference.eu`, for VPS.cz `dc01.localinference.eu`, port 443. Nothing else is needed. `HTTPS_PROXY`, `NO_PROXY` and `SSL_CERT_FILE` are respected.
 - If the agent runs outside `dropcord sandbox` and the environment has `HTTP_PROXY`, add `127.0.0.1` to `NO_PROXY`.
 - Set a daily token limit for the device, because nobody watches an agent in a sandbox.
 
@@ -110,6 +110,7 @@ It connects, waits for the model, runs the command with `OPENAI_BASE_URL` and `O
 
 - `dropcord devices --json`: who has access, whether they are connected, their limits and today's use.
 - `dropcord devices set <name> --tokens-per-day 5000000`: change limits, 0 means no limit. Applies within a second. `--ends <30d, 2027-01-31 or never>` changes when the access ends, also after it has ended. The device needs no new link.
+- `dropcord model --json`: the shared model in `shared_models` and the others the engine has in `other_models`. `dropcord model <name> --json` lets the engine load another one and shares it with everyone instead, their links stay. It can take minutes and it also replaces the model the owner works with, so ask first. One computer shares one model.
 - `dropcord devices pause|resume|remove <name>`: one device.
 - `dropcord pause --minutes 60`, `dropcord pause`, `dropcord resume`: everyone.
 - `dropcord setup --share-hours 18:00-08:00 --share-days mon,tue --json`: share only at these times, by the clock of this computer. A range over midnight belongs to the day it starts. An empty value (`""`) removes the restriction. Outside these times `ready` is false.
@@ -168,6 +169,7 @@ For Windows, Mac and Linux with a window, see https://dropcord.localinference.eu
 - [Codex and Claude Code with your own local LLM](https://dropcord.localinference.eu/codex-claude-code-local-llm/): Run OpenAI Codex or Claude Code with a local LLM on your own computer or server. One extra command, your account and settings stay as they are.
 - [Connect VS Code, Cline, Zed or Open WebUI to a remote LLM](https://dropcord.localinference.eu/connect-apps/): Settings for VS Code, Cline, Continue, Zed, JetBrains, Aider, Open WebUI and n8n with a local LLM on another computer. And what does not work.
 - [n8n with a local LLM on another computer: full guide](https://dropcord.localinference.eu/n8n-local-llm/): Use your own model in n8n when n8n runs on a server or in Docker and the model on another computer. Compose file, AI Agent, timeouts, limits and errors.
+- [ONLYOFFICE AI with your own model instead of a paid one](https://dropcord.localinference.eu/onlyoffice-local-ai/): Use the AI in ONLYOFFICE Desktop Editors with a local LLM on another computer. No subscription for AI, documents stay with you. Setup step by step.
 - [Cursor (Grok Build) with a local LLM: what works](https://dropcord.localinference.eu/cursor-local-llm/): Why Cursor, now called Grok Build, cannot use a model at a local address, why a public tunnel is a risky workaround, and which editors and agents can.
 - [Use your local LLM from an agent sandbox or container](https://dropcord.localinference.eu/sandbox/): Give a coding agent in a Docker container, cloud sandbox or CI job your own local LLM. One command, no open ports, works through an HTTPS proxy.
 - [Context length for coding agents with a local LLM](https://dropcord.localinference.eu/context-length-local-llm/): Your agent forgets the task or fails halfway? The context is probably too short. How much you need, how to set it in each engine and what it costs in memory.
@@ -181,7 +183,7 @@ For Windows, Mac and Linux with a window, see https://dropcord.localinference.eu
 - [How the Dropcord relay server works and what it can see](https://dropcord.localinference.eu/relay-server/): What a relay server does, how two computers behind home routers connect, what the relay can and cannot see, what it is built on and which country to choose.
 - [Self-hosted relay server for your local LLM: setup guide](https://dropcord.localinference.eu/self-hosted-relay/): Run your own relay for Dropcord on a small VPS with Docker. Complete configuration, access token, automatic HTTPS certificate. Free and open source.
 - [Run an open relay server for everyone: setup guide](https://dropcord.localinference.eu/open-relay/): Set up a relay without a token that strangers can use safely: firewall, limits per address, monthly cap and daily care. All files included.
-- [Recommended services for your own Dropcord relay](https://dropcord.localinference.eu/relay-hosting/): Where to rent a server for your own Dropcord relay, with promo codes from our partners. What the server needs and what the project gets from it.
+- [Where to rent a server for your own Dropcord relay](https://dropcord.localinference.eu/relay-hosting/): A small VPS for your own Dropcord relay from about 2 euros a month, with promo codes. Which server we use, what it needs and how to set it up.
 - [Become a Dropcord partner: relay servers and promo codes](https://dropcord.localinference.eu/become-a-partner/): Offer a relay server or a promo code to people who share local AI models. What you give, what you get, what the server sees and the conditions.
 - [Dropcord help: sharing and using a local LLM](https://dropcord.localinference.eu/help/): Everything about sharing an AI model with Dropcord and using one that somebody shares with you: invites, limits, relay, usage and app setup.
 - [Dropcord documentation: local LLM sharing in detail](https://dropcord.localinference.eu/docs/): Exact names, limits, files, commands and error messages of Dropcord, the encrypted extension cord for local AI models.

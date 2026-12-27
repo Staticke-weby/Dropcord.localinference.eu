@@ -94,7 +94,8 @@
 <tr><th scope="row">Model</th><td data-label="Value"><code class="whole">auto</code>. Apps that load the list of models by themselves can show it as <code>flash-next (Tom)</code></td></tr>
 <tr><th scope="row">API key</th><td data-label="Value">any text, it is not checked and never leaves your computer</td></tr>
 <tr><th scope="row">Context length</th><td data-label="Value">the number shown next to the model</td></tr></tbody></table>
-<ul><li><strong>Web pages</strong> cannot use the address, not even local ones opened in a browser. A desktop or server app can. A web interface works if its server part sends the requests.</li>
+<ul><li><strong>ONLYOFFICE Desktop Editors</strong> from version 10 work too, from Dropcord 0.2.5. In AI Tools add a model with the provider OpenAI Compatible. <a href="/onlyoffice-local-ai/">Step by step</a>.</li>
+<li><strong>Web pages</strong> cannot use the address, not even local ones opened in a browser. A desktop or server app can. A web interface works if its server part sends the requests.</li>
 <li><strong>Apps that send requests through their own servers</strong> cannot reach an address on your computer.</li>
 <li><strong>A container on your computer</strong> has its own <code class="whole">127.0.0.1</code>, so it cannot reach Dropcord outside. For an agent, run <a href="/docs/commands/#dropcord-sandbox"><code>dropcord sandbox</code></a> inside it. For an app such as n8n or Open WebUI, run <code>dropcord connect</code> in a second container that shares its network, see <a href="/n8n-local-llm/#docker">the Compose file</a>.</li>
 <li><strong>If you use a proxy</strong> (<code class="whole">HTTP_PROXY</code>), add <code class="whole">127.0.0.1</code> to <code class="whole">NO_PROXY</code>.</li></ul>

@@ -138,7 +138,7 @@
 <p>Everything also works from the command line. Tell your agent: &ldquo;Run <code>dropcord guide</code> and set up sharing.&rdquo; The guide is part of the program and explains all commands. People may prefer <a href="/docs/commands/">the list of commands and options</a>.</p>
 <dl>
 <div><dt><code>dropcord status --json</code></dt><dd>Says whether sharing works. For each problem it adds what to do.</dd></div>
-<div><dt><code>dropcord setup --relay test</code></dt><dd>Saves the settings and finds the engine.</dd></div>
+<div><dt><code>dropcord setup --relay netcup</code></dt><dd>Saves the settings and finds the engine.</dd></div>
 <div><dt><code>dropcord serve</code></dt><dd>Shares until you stop it. The open app does the same, so use one of them.</dd></div>
 <div><dt><code>dropcord pair "Anna" --valid-for 7d</code></dt><dd>Creates an invite link. The time can be from <code>1m</code> to <code>30d</code>, a day if you leave it out.</dd></div>
 <div><dt><code>dropcord devices</code></dt><dd>Lists devices and unused links, with <code>set</code>, <code>pause</code>, <code>resume</code> and <code>remove</code>.</dd></div>
@@ -192,8 +192,9 @@
 <div><dt>When this computer sleeps or is off</dt><dd>Others cannot use the model until it is back on.</dd></div>
 </dl></article>
 <article class="topic"><h3 id="model">Model you are sharing</h3><dl>
-<div><dt>How it works</dt><dd>The model your engine has loaded right now is shared. Dropcord never loads or switches models, so nobody can change what runs on your computer.</dd></div>
-<div><dt>When you switch models</dt><dd>Everyone gets the new one automatically. Nothing needs to be set up again.</dd></div>
+<div><dt>How it works</dt><dd>One model is shared, the one your engine has loaded right now. Nobody you invited can load or switch models, only you can.</dd></div>
+<div><dt>Changing the model</dt><dd>Click Change model, or switch it in your engine. Everyone gets the new one automatically and nothing needs to be set up again.</dd></div>
+<div><dt>When it changes back</dt><dd>Another program on this computer asked the engine for the old model, often a coding agent that has it set as its default. Dropcord then shares what is loaded.</dd></div>
 <div><dt>When no model is loaded</dt><dd>Requests get an error until you load one.</dd></div>
 <div><dt>Context</dt><dd>How much text the model can work with at once, in tokens. 100K tokens is roughly a 300-page book.</dd></div>
 </dl><div class="more"><p>Engines such as Basalt report which model is loaded, so there is nothing to set. An engine started with a single model is recognized too. If an engine offers several models and does not say which one is loaded, you choose it in the window. Until you do, nothing is shared. More about <a href="/docs/models/">models and names</a>.</p></div></article>
@@ -284,10 +285,10 @@
 <article class="topic"><h3 id="relay">Relay server</h3><dl>
 <div><dt>Why it is needed</dt><dd>Home computers usually cannot be reached from the internet. The relay is a small server that helps your devices find each other.</dd></div>
 <div><dt>How it works</dt><dd>Devices then connect directly if they can. If not, the relay passes the encrypted data along. It sees who connects, when and how much, but not the content.</dd></div>
-<div><dt>Which one to choose</dt><dd>The one closest to where the model is used, so look at the flag and the milliseconds. Servers from the list are free and need no sign-up. After a lot of data in one day they only slow down, and you see it here. Your company or a friend may run their own, or you can run the free iroh-relay program yourself.</dd></div>
+<div><dt>Which one to choose</dt><dd>The one closest to where the model is used, so look at the flag and the milliseconds. Servers from the list are free, need no sign-up and are looked after by the authors of Dropcord. After a lot of data in one day they only slow down, and you see it here. Your company or a friend may run their own, or you can run the free iroh-relay program yourself.</dd></div>
 <div><dt>Load and distance</dt><dd>The bar shows how much of its own capacity the server uses right now, so you can compare servers of any size. The milliseconds are the way from this computer to the server and back. It matters only for devices that cannot connect directly.</dd></div>
 <div><dt>When you change it</dt><dd>Devices you already invited learn the new server by themselves the next time they connect. Until then the old one has to keep running.</dd></div>
-</dl><div class="more"><p>Read <a href="/relay-server/">how the relay works</a> step by step, or <a href="/self-hosted-relay/">set up your own</a>. If you want to rent a server for it, look at the <a href="/relay-hosting/">recommended services</a>.</p></div></article>
+</dl><div class="more"><p>Read <a href="/relay-server/">how the relay works</a> step by step, or <a href="/self-hosted-relay/">set up your own</a>. If you do not have a server, see <a href="/relay-hosting/">where to rent one</a>.</p></div></article>
 <article class="topic"><h3 id="moving">Moving to another relay</h3><dl>
 <div><dt>What happens</dt><dd>This computer can be reached through both servers. Each device gets the new address when it connects, checks that it works and switches. An answer in progress is not interrupted.</dd></div>
 <div><dt>How long it takes</dt><dd>Until the last device connects, 90 days at most. After that the ones that did not make it need a new link.</dd></div>
@@ -298,7 +299,7 @@
 <div><dt>Why</dt><dd>Free servers are shared, so after a lot of data in 24 hours they slow one address down, and at the end of a monthly allowance everybody. They never cut anyone off.</dd></div>
 <div><dt>Whose connection it is</dt><dd>Both sides see it, because a slow connection on one side makes the answers slow on the other.</dd></div>
 <div><dt>What helps</dt><dd>It passes by itself. Devices connected directly are not affected, only those that go through the relay. If it happens often, run your own relay. A small server is enough.</dd></div>
-</dl><div class="more"><p>Our <a href="/self-hosted-relay/">guide to your own relay</a> takes you through it step by step, from the domain name to the check. If you do not have a server, look at the <a href="/relay-hosting/">recommended services</a>. The documentation says <a href="/docs/network/#when-a-relay-slows-down">what exactly is reported</a>.</p></div></article>
+</dl><div class="more"><p>Our <a href="/self-hosted-relay/">guide to your own relay</a> takes you through it step by step, from the domain name to the check. If you do not have a server, see <a href="/relay-hosting/">where to rent one</a>. The documentation says <a href="/docs/network/#when-a-relay-slows-down">what exactly is reported</a>.</p></div></article>
 <article class="topic"><h3 id="token">Access token</h3><dl>
 <div><dt>Why it is needed</dt><dd>It is the password of a private relay, so that strangers cannot use it. You get it from whoever runs the relay. Servers from the list do not need one.</dd></div>
 <div><dt>Who sees it</dt><dd>Your invite links contain it, so people you invite do not have to enter anything. Send the links privately.</dd></div>
