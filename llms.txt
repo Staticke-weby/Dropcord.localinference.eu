@@ -102,7 +102,7 @@ It connects, waits for the model, runs the command with `OPENAI_BASE_URL` and `O
 
 - Nothing is saved in the sandbox. The same link works again in the next fresh sandbox, until the owner removes the device. Treat it like a password.
 - One link serves one sandbox at a time. For sandboxes that run together, create a link for each.
-- The network has to allow HTTPS to the relay server, for the server Netcup.com it is `dc00.localinference.eu`, for VPS.cz `dc01.localinference.eu`, port 443. Nothing else is needed. `HTTPS_PROXY`, `NO_PROXY` and `SSL_CERT_FILE` are respected.
+- The network has to allow HTTPS to the relay server, for the server Netcup.com it is `dc00.localinference.eu`, for VPS.cz `dc01.localinference.eu`, for CentrixNodes.net `dc02.localinference.eu`, port 443. Nothing else is needed. `HTTPS_PROXY`, `NO_PROXY` and `SSL_CERT_FILE` are respected.
 - If the agent runs outside `dropcord sandbox` and the environment has `HTTP_PROXY`, add `127.0.0.1` to `NO_PROXY`.
 - Set a daily token limit for the device, because nobody watches an agent in a sandbox.
 
