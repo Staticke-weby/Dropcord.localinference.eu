@@ -32,58 +32,58 @@
 <div class="wrap page-top">
   <h1>Download Dropcord</h1>
   <p class="lead">Free and open source, with no account and no telemetry. Install it on the computer that runs the model and on every device that should use it.</p>
-  <p class="state">Version 0.2.8 from December 29, 2026. <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord/releases/tag/v0.2.8">What is new</a></p>
+  <p class="state">Version 0.2.9 from December 29, 2026. <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord/releases/tag/v0.2.9">What is new</a></p>
 </div>
 
 <section class="wrap first">
   <h2>Choose your system</h2>
   <table class="reads downloads">
-    <tr><th scope="row">Windows</th><td><p class="files"><a class="button" href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.8/Dropcord-0.2.8-windows-x64-setup.exe">Download for Intel or AMD</a><span class="muted"> 11 MB</span> <a href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.8/Dropcord-0.2.8-windows-arm64-setup.exe">for ARM</a><span class="muted"> 10 MB</span></p>
+    <tr><th scope="row">Windows</th><td><p class="files"><a class="button" href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.9/Dropcord-0.2.9-windows-x64-setup.exe">Download for Intel or AMD</a><span class="muted"> 11 MB</span> <a href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.9/Dropcord-0.2.9-windows-arm64-setup.exe">for ARM</a><span class="muted"> 10 MB</span></p>
       <p>Windows 10 or newer. If the browser warns you, choose to keep the file, and if Windows does, click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
       <details><summary>Or install it from a terminal</summary>
       <p id="terminal">Open <strong>Terminal</strong> or <strong>PowerShell</strong> from the Start menu and download it. On a computer with an Intel or AMD processor:</p>
-      <pre class="wraps"><code>curl.exe -Lo dropcord-setup.exe https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.8/Dropcord-0.2.8-windows-x64-setup.exe</code></pre>
+      <pre class="wraps"><code>curl.exe -Lo dropcord-setup.exe https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.9/Dropcord-0.2.9-windows-x64-setup.exe</code></pre>
       <p>With an ARM processor:</p>
-      <pre class="wraps"><code>curl.exe -Lo dropcord-setup.exe https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.8/Dropcord-0.2.8-windows-arm64-setup.exe</code></pre>
+      <pre class="wraps"><code>curl.exe -Lo dropcord-setup.exe https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.9/Dropcord-0.2.9-windows-arm64-setup.exe</code></pre>
       <p>Nobody checks the file for you this way, so compare its checksum with the <a href="#checksums">list below</a>:</p>
       <pre class="wraps"><code>(Get-FileHash .\dropcord-setup.exe).Hash.ToLower()</code></pre>
       <p>If it matches, start the installer:</p>
       <pre class="wraps"><code>.\dropcord-setup.exe</code></pre>
       <p>If Smart App Control blocks it, <a href="/docs/files/#installing">see what to do</a>.</p>
       </details></td></tr>
-    <tr><th scope="row">Mac</th><td><p class="files"><a class="button" href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.8/Dropcord-0.2.8-macos.dmg">Download for Mac</a><span class="muted"> 37 MB</span></p>
+    <tr><th scope="row">Mac</th><td><p class="files"><a class="button" href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.9/Dropcord-0.2.9-macos.dmg">Download for Mac</a><span class="muted"> 37 MB</span></p>
       <p>macOS 11 or newer, Apple and Intel processors. Open it once, macOS refuses. Then allow it in <strong>System Settings &rarr; Privacy &amp; Security &rarr; Open Anyway</strong>, on macOS 11 and 12 in <strong>System Preferences &rarr; Security &amp; Privacy &rarr; General</strong>. <a href="/docs/files/#the-first-start-on-a-mac">Step by step, also in other languages</a></p>
       <details><summary>Or install it from a terminal</summary>
-      <pre class="wraps"><code>curl -fLO https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.8/Dropcord-0.2.8-macos.dmg
-hdiutil attach -nobrowse Dropcord-0.2.8-macos.dmg
+      <pre class="wraps"><code>curl -fLO https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.9/Dropcord-0.2.9-macos.dmg
+hdiutil attach -nobrowse Dropcord-0.2.9-macos.dmg
 cp -R /Volumes/Dropcord/Dropcord.app /Applications/
 hdiutil detach /Volumes/Dropcord
 open /Applications/Dropcord.app</code></pre>
       <p>The command <code>dropcord</code> is inside the app: <code>/Applications/Dropcord.app/Contents/MacOS/dropcord</code>. A container or sandbox on a Mac runs Linux, so use the <a href="#linux">last row</a> there.</p>
       </details></td></tr>
-    <tr><th scope="row">Ubuntu, Debian</th><td><p class="files"><a class="button" href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.8/dropcord_0.2.8_amd64.deb">Download for Intel or AMD</a><span class="muted"> 13 MB</span> <a href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.8/dropcord_0.2.8_arm64.deb">for ARM</a><span class="muted"> 12 MB</span></p>
-      <p>Ubuntu 22.04, Debian 12 or newer. Install it with <code>sudo apt install ./dropcord_0.2.8_amd64.deb</code>.</p>
+    <tr><th scope="row">Ubuntu, Debian</th><td><p class="files"><a class="button" href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.9/dropcord_0.2.9_amd64.deb">Download for Intel or AMD</a><span class="muted"> 13 MB</span> <a href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.9/dropcord_0.2.9_arm64.deb">for ARM</a><span class="muted"> 12 MB</span></p>
+      <p>Ubuntu 22.04, Debian 12 or newer. Install it with <code>sudo apt install ./dropcord_0.2.9_amd64.deb</code>.</p>
       <details><summary>Or install it from a terminal</summary>
-      <pre class="wraps"><code>curl -fLO https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.8/dropcord_0.2.8_$(dpkg --print-architecture).deb
-sudo apt install ./dropcord_0.2.8_$(dpkg --print-architecture).deb</code></pre>
+      <pre class="wraps"><code>curl -fLO https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.9/dropcord_0.2.9_$(dpkg --print-architecture).deb
+sudo apt install ./dropcord_0.2.9_$(dpkg --print-architecture).deb</code></pre>
       </details></td></tr>
-    <tr><th scope="row">Fedora, openSUSE</th><td><p class="files"><a class="button" href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.8/dropcord-0.2.8.x86_64.rpm">Download for Intel or AMD</a><span class="muted"> 10 MB</span> <a href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.8/dropcord-0.2.8.aarch64.rpm">for ARM</a><span class="muted"> 9 MB</span></p>
-      <p>Install it with <code>sudo dnf install ./dropcord-0.2.8.x86_64.rpm</code>, on openSUSE with <code>sudo zypper install --allow-unsigned-rpm ./dropcord-0.2.8.x86_64.rpm</code>.</p>
+    <tr><th scope="row">Fedora, openSUSE</th><td><p class="files"><a class="button" href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.9/dropcord-0.2.9.x86_64.rpm">Download for Intel or AMD</a><span class="muted"> 10 MB</span> <a href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.9/dropcord-0.2.9.aarch64.rpm">for ARM</a><span class="muted"> 9 MB</span></p>
+      <p>Install it with <code>sudo dnf install ./dropcord-0.2.9.x86_64.rpm</code>, on openSUSE with <code>sudo zypper install --allow-unsigned-rpm ./dropcord-0.2.9.x86_64.rpm</code>.</p>
       <details><summary>Or install it from a terminal</summary>
       <p>Fedora:</p>
-      <pre class="wraps"><code>sudo dnf install https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.8/dropcord-0.2.8.$(uname -m).rpm</code></pre>
+      <pre class="wraps"><code>sudo dnf install https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.9/dropcord-0.2.9.$(uname -m).rpm</code></pre>
       <p>openSUSE:</p>
-      <pre class="wraps"><code>sudo zypper install --allow-unsigned-rpm https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.8/dropcord-0.2.8.$(uname -m).rpm</code></pre>
+      <pre class="wraps"><code>sudo zypper install --allow-unsigned-rpm https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.9/dropcord-0.2.9.$(uname -m).rpm</code></pre>
       </details></td></tr>
-    <tr><th scope="row">Linux server or sandbox</th><td><p class="files"><a class="button" href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.8/dropcord-linux-x86_64.tar.gz">Download for Intel or AMD</a><span class="muted"> 9 MB</span> <a href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.8/dropcord-linux-aarch64.tar.gz">for ARM</a><span class="muted"> 8 MB</span></p>
+    <tr><th scope="row">Linux server or sandbox</th><td><p class="files"><a class="button" href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.9/dropcord-linux-x86_64.tar.gz">Download for Intel or AMD</a><span class="muted"> 9 MB</span> <a href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.9/dropcord-linux-aarch64.tar.gz">for ARM</a><span class="muted"> 8 MB</span></p>
       <p>The <code>dropcord</code> command without a window. It is one file for any Linux. An AI agent can set it up, start with <code>dropcord guide</code>.</p>
       <details><summary>Or install it from a terminal</summary>
       <p id="linux">On a server. It works for Intel, AMD and ARM and needs no root rights:</p>
-      <pre class="wraps"><code>curl -fsSL https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.8/dropcord-linux-$(uname -m).tar.gz | tar -xz
+      <pre class="wraps"><code>curl -fsSL https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.9/dropcord-linux-$(uname -m).tar.gz | tar -xz
 cd dropcord-linux-$(uname -m)
 ./dropcord guide</code></pre>
       <p>In a container or sandbox, also on a Mac. This puts the command <code>dropcord</code> among the others:</p>
-      <pre class="wraps"><code>curl -fsSL https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.8/dropcord-linux-$(uname -m).tar.gz | tar -xz -C /usr/local/bin --strip-components=1 dropcord-linux-$(uname -m)/dropcord</code></pre>
+      <pre class="wraps"><code>curl -fsSL https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.9/dropcord-linux-$(uname -m).tar.gz | tar -xz -C /usr/local/bin --strip-components=1 dropcord-linux-$(uname -m)/dropcord</code></pre>
       <p>Then <a href="/sandbox/">start the agent with your model</a>.</p>
       </details></td></tr>
   </table>
@@ -109,17 +109,17 @@ cd dropcord-linux-$(uname -m)
   <p>If you want to verify where a file comes from, use the GitHub command line:</p>
   <pre><code>gh attestation verify &lt;file&gt; --repo LOCALinference-eu/Dropcord</code></pre>
   <details><summary>All files with checksums (SHA-256)</summary>
-  <div id="checksums"><ul class="sums"><li><a href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.8/dropcord_0.2.8_amd64.deb">dropcord_0.2.8_amd64.deb</a><br><code>a03c8ac690ce0b0e3dfdb549294a6e79d515da4bb6f803392605e02c0deb7f51</code></li>
-<li><a href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.8/dropcord_0.2.8_arm64.deb">dropcord_0.2.8_arm64.deb</a><br><code>071343636dbf5c65cd6c39a9b6d76cd741d966fcabf971c94029431b044a34cb</code></li>
-<li><a href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.8/Dropcord-0.2.8-macos.dmg">Dropcord-0.2.8-macos.dmg</a><br><code>6d4f93809e5d702127debb65949a34fde0244337dde1f0fd4adf09fab182a38e</code></li>
-<li><a href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.8/Dropcord-0.2.8-windows-arm64-setup.exe">Dropcord-0.2.8-windows-arm64-setup.exe</a><br><code>7f09bbdd2071b6b5be466cefefcbb1465483f793e7883df385ba8f8cab08f326</code></li>
-<li><a href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.8/Dropcord-0.2.8-windows-arm64.zip">Dropcord-0.2.8-windows-arm64.zip</a><br><code>e6bd45536314eec1352cb00fdf7cfd9105008a8d58bfeee9f95191f60e001e8a</code></li>
-<li><a href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.8/Dropcord-0.2.8-windows-x64-setup.exe">Dropcord-0.2.8-windows-x64-setup.exe</a><br><code>0327a0166650ef404e4cb7b7900e00a6059defc04191a5fb65378497e87c3ae6</code></li>
-<li><a href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.8/Dropcord-0.2.8-windows-x64.zip">Dropcord-0.2.8-windows-x64.zip</a><br><code>afc4f38deacdb84c4af750834e44beaa765f63341d440a8530062952cab16ace</code></li>
-<li><a href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.8/dropcord-0.2.8.aarch64.rpm">dropcord-0.2.8.aarch64.rpm</a><br><code>a1ea2fd97701ce0d1ff147440836a125cbf956820c0b48e5a226cc8bd935ab40</code></li>
-<li><a href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.8/dropcord-0.2.8.x86_64.rpm">dropcord-0.2.8.x86_64.rpm</a><br><code>bffe048af7e689850a8239eeb3ba39c5c97b0cb03a8b69b72c8bfb9ee6f2d6b8</code></li>
-<li><a href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.8/dropcord-linux-aarch64.tar.gz">dropcord-linux-aarch64.tar.gz</a><br><code>dda12a73da941f498a39629eafd55cb9d07af02ec3a1c6826a748b1fbb52e3e7</code></li>
-<li><a href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.8/dropcord-linux-x86_64.tar.gz">dropcord-linux-x86_64.tar.gz</a><br><code>c337ffd2968c95f789148bdc4e4863f5686bac57c71be320dd86ec32a8305cc9</code></li></ul></div>
+  <div id="checksums"><ul class="sums"><li><a href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.9/dropcord_0.2.9_amd64.deb">dropcord_0.2.9_amd64.deb</a><br><code>c3a12ce2f28d05203c33ef88c1735be02d717755f7e3000f7b52f751d08a8f31</code></li>
+<li><a href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.9/dropcord_0.2.9_arm64.deb">dropcord_0.2.9_arm64.deb</a><br><code>99ffc4ea5b23cc3f03d2cf8dd2b3e6fa56c5f1c74afa89e82a2a04803d0b9aff</code></li>
+<li><a href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.9/Dropcord-0.2.9-macos.dmg">Dropcord-0.2.9-macos.dmg</a><br><code>b67bff827a4e37c26edc64393220cd362a5949385e007a3b94a14b5a20c60f28</code></li>
+<li><a href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.9/Dropcord-0.2.9-windows-arm64-setup.exe">Dropcord-0.2.9-windows-arm64-setup.exe</a><br><code>8ae3c7b2c760cfabe8972d7a57c3160587ac31b1c85ef22aa306e7899348203d</code></li>
+<li><a href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.9/Dropcord-0.2.9-windows-arm64.zip">Dropcord-0.2.9-windows-arm64.zip</a><br><code>c7380d86733abca1bbd7a86b62eb9a64f27c9697e509f7f14e091c9e9c938293</code></li>
+<li><a href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.9/Dropcord-0.2.9-windows-x64-setup.exe">Dropcord-0.2.9-windows-x64-setup.exe</a><br><code>2f8a3f87dbf2d3eaf3b35766a4f6700bf28f89d4907041f1ba06444040aac8ad</code></li>
+<li><a href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.9/Dropcord-0.2.9-windows-x64.zip">Dropcord-0.2.9-windows-x64.zip</a><br><code>4c95c3dc9eda5fd3ff42df7088bb69b5c1a45ef58c0580aad6fadffbb63687cb</code></li>
+<li><a href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.9/dropcord-0.2.9.aarch64.rpm">dropcord-0.2.9.aarch64.rpm</a><br><code>a909bcaabb2955bb398d62fc643bf73d19079d06725780835ac767fe1d500fd3</code></li>
+<li><a href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.9/dropcord-0.2.9.x86_64.rpm">dropcord-0.2.9.x86_64.rpm</a><br><code>2830c315452e83c14c9b4cf244a4b9a3e324af47ecc0e4fb137203eefc38af98</code></li>
+<li><a href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.9/dropcord-linux-aarch64.tar.gz">dropcord-linux-aarch64.tar.gz</a><br><code>2044ef44b022284deef7c0717402496644aae1fac324bad057c7419aee738198</code></li>
+<li><a href="https://github.com/LOCALinference-eu/Dropcord/releases/download/v0.2.9/dropcord-linux-x86_64.tar.gz">dropcord-linux-x86_64.tar.gz</a><br><code>5d143ef576a6040b4c5282455493fcc927e9baea5432964bc147b92a87251c3b</code></li></ul></div>
   </details>
 </section>
 <section class="wrap related"><h2>Read next</h2><ul class="uses">

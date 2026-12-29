@@ -139,6 +139,11 @@
 <li>waits for answers in progress, 3 minutes at most. New requests get <a href="/docs/errors/#errors-in-your-app"><code class="whole">sharing_paused</code></a> meanwhile,</li>
 <li>installs the new version and opens it. On Linux your system asks for the administrator password, before step 3.</li></ol>
 <p>If you use a model from someone else, your apps lose the connection for the moment when Dropcord restarts. If anything fails, the previous version stays and the window says what happened.</p>
+<p><strong>Automatically</strong>, from version 0.2.9 on, on Windows and macOS. Dropcord asks once and you can change it in Settings under <strong>Install new versions automatically</strong>. It takes the same steps when all of this is true:</p>
+<ul><li>nobody has used a model through this computer for 10 minutes, neither you nor the people you share with. An app that only loads the list of models does not count,</li>
+<li>the window is closed. Dropcord opens again without it,</li>
+<li>the version was released at least two days ago, so we can take back one with a mistake. A security fix does not wait, and neither does a version that your relay server requires.</li></ul>
+<p>If the download fails, Dropcord tries again after a day. If the installation fails, it does not try the same version again by itself. On Linux the system asks for a password, so you get a notification instead and click <strong>Update now</strong>.</p>
 <p><strong>By hand</strong>, run the new installer over the old version. You need this for the update from 0.1.0, for the ZIP version for Windows and for the command on a server. The button is also missing if you use another data folder or if <code class="whole">pkexec</code> is missing on Linux.</p>
 <p>After an update the window shows <strong>what is new</strong>, including the versions you skipped. All of it is in Settings under <strong>What is new</strong>, or in <code>dropcord updates --notes</code>.</p>
 <h2 id="uninstalling">Uninstalling</h2>

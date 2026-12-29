@@ -56,6 +56,7 @@
 <li><a href="#rename">Renaming</a></li>
 <li><a href="#backup">Automatic switching</a></li>
 <li><a href="#updates">Check for new versions</a></li>
+<li><a href="#automatic">Automatic updates</a></li>
 <li><a href="#notices">Notifications</a></li>
 </ul></li>
 <li><a href="#using">Using a shared model</a><ul>
@@ -226,11 +227,18 @@
 </dl><div class="more"><p>It is off until you choose at least two providers. If the connection breaks before the answer begins, the same request goes to the next one within seconds. An answer that has already started breaks off, and your next request goes elsewhere. The documentation lists <a href="/docs/providers/#when-it-switches">every case</a>.</p></div></article>
 <article class="topic"><h3 id="updates">Check for new versions</h3><dl>
 <div><dt>What happens</dt><dd>After it starts, once a day and when you open this window, Dropcord asks our website for the number of the newest version. It sends nothing about you, but the website sees your IP address, like with any visit.</dd></div>
-<div><dt>When there is a new one</dt><dd>You see it at the top of this window. Update now downloads it from GitHub, checks our signature, lets answers in progress finish and starts the new version. Nothing is downloaded or installed until you click. If the button is missing, download the new version from our website.</dd></div>
+<div><dt>When there is a new one</dt><dd>You see it at the top of this window. Update now downloads it from GitHub, checks our signature, lets answers in progress finish and starts the new version. Unless you allow automatic updates, nothing is downloaded or installed until you click. If the button is missing, download the new version from our website.</dd></div>
 <div><dt>If it is off</dt><dd>Dropcord asks only when you choose Check for updates at the bottom of Settings. Do it from time to time, a new version may fix a security problem.</dd></div>
 </dl></article>
+<article class="topic"><h3 id="automatic">Automatic updates</h3><dl>
+<div><dt>When it happens</dt><dd>When nobody has used a model through this computer for 10 minutes, neither you nor the people you share with, and this window is closed. If somebody starts while the new version downloads, Dropcord waits for the next quiet moment.</dd></div>
+<div><dt>What others notice</dt><dd>The connection is gone for a few seconds, then it comes back by itself. Links, devices and settings stay.</dd></div>
+<div><dt>Not on the first day</dt><dd>A new version installs two days after its release, so we can take back one with a mistake. A security fix does not wait, and neither does a version that the relay server requires.</dd></div>
+<div><dt>If it fails</dt><dd>The previous version stays and you see it at the top of this window. Dropcord does not try the same version again by itself, you can with Update now.</dd></div>
+<div><dt>On Linux</dt><dd>Your system asks for the administrator password, so it cannot happen by itself. You get a notification instead.</dd></div>
+</dl></article>
 <article class="topic"><h3 id="notices">Notifications</h3><dl>
-<div><dt>What happens</dt><dd>The system shows a short message when a new device connects, when a device uses up its tokens for today, when sharing pauses on battery, and when a relay server slows you or the other side down. Click it to open this window.</dd></div>
+<div><dt>What happens</dt><dd>The system shows a short message when a new device connects, when a device uses up its tokens for today, when sharing pauses on battery, when a relay server slows you or the other side down, and when a new version waits for you. Click it to open this window.</dd></div>
 <div><dt>How often</dt><dd>Once a day about the same thing at most, and not while you are looking at this window. When a relay server is slow, the icon near the clock has an orange dot for as long as it lasts.</dd></div>
 <div><dt>If it is off</dt><dd>You still see everything in this window.</dd></div>
 </dl></article>
