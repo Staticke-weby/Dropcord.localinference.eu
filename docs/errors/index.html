@@ -86,6 +86,7 @@
 <tbody><tr><th scope="row">the invite link is no longer valid, ask for a new one</th><td data-label="What to do">It was already used, expired or was cancelled. If you did not use it, tell the person who sent it</td></tr>
 <tr><th scope="row">the provider is not reachable, sharing must be running on their computer</th><td data-label="What to do">They have to turn sharing on. The link is not used up, try it again</td></tr>
 <tr><th scope="row">cannot reach the relay server …</th><td data-label="What to do">Check the internet connection. A firewall has to allow <a href="/docs/network/#what-has-to-be-allowed">HTTPS to that address</a></td></tr>
+<tr><th scope="row">this version of Dropcord is too old for the relay server …</th><td data-label="What to do"><a href="/download/">Update Dropcord</a>. The link stays valid</td></tr>
 <tr><th scope="row">the relay rejected the token</th><td data-label="What to do">The private relay changed its token before this computer could <a href="/docs/network/#a-new-token-of-a-private-relay">learn the new one</a>. Ask for a new link</td></tr></tbody></table>
 <h2 id="when-you-share">When you share</h2>
 <p><code>dropcord status</code> lists every problem with a solution. The window shows the same in plain words.</p>
@@ -96,7 +97,8 @@
 <tr><th scope="row">no model is loaded</th><td data-label="What to do">load a model in the engine</td></tr>
 <tr><th scope="row">the engine does not say which model is loaded</th><td data-label="What to do">choose it in the window or with <code>dropcord setup --model &lt;name&gt;</code></td></tr>
 <tr><th scope="row">the relay is not reachable</th><td data-label="What to do">check the internet connection, Dropcord keeps trying</td></tr>
-<tr><th scope="row">the relay rejected the token</th><td data-label="What to do">enter the current token of the private relay</td></tr>
+<tr><th scope="row">this version of Dropcord is too old for the relay server</th><td data-label="What to do"><a href="/download/">update Dropcord</a>, nobody has to be invited again</td></tr>
+<tr><th scope="row">the relay rejected the token</th><td data-label="What to do">enter the current token of the private relay. If you use a free server and have version 0.2.7 or older, update Dropcord instead</td></tr>
 <tr><th scope="row">sharing is paused</th><td data-label="What to do">click the play button, or <code>dropcord resume</code></td></tr>
 <tr><th scope="row">the computer is on battery</th><td data-label="What to do">plug it in, or allow sharing on battery</td></tr>
 <tr><th scope="row">sharing is allowed only …</th><td data-label="What to do">wait, or change the <a href="/docs/sharing/#share-only-at-certain-times">schedule</a> in Settings or with <code>dropcord setup --share-hours</code></td></tr>
