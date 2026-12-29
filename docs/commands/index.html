@@ -90,7 +90,7 @@ loginctl enable-linger</code></pre>
 <p>It also shows every provider you use: its address, whether the window or <code>dropcord connect</code> serves it, the model offered right now and your <a href="/docs/sharing/#limits-of-a-device">limits</a>. In <code class="whole">--json</code> they are in <code class="whole">providers</code>. The command only looks, it does not connect anything.</p>
 <p>On a computer that only uses models of others, <code class="whole">ready</code> is <code class="whole">true</code> when at least one of them can be used. On a computer that shares, <code class="whole">ready</code> speaks only about sharing.</p>
 <h3 id="dropcord-relays">dropcord relays</h3>
-<p>Lists the relay servers you can choose from, with their countries, and the address of <a href="/relay-hosting/">recommended services for your own relay</a>.</p>
+<p>Lists the relay servers you can choose from, with their countries. The one closest to this computer is first, with its distance in milliseconds and its load. In <code class="whole">--json</code> they are in <code class="whole">ping</code> and <code class="whole">load</code>, and both are <code class="whole">null</code> when a server does not respond. The command also shows the address of <a href="/relay-hosting/">recommended services for your own relay</a>.</p>
 <h3 id="dropcord-pair">dropcord pair</h3>
 <p><code>dropcord pair &quot;Anna's laptop&quot;</code> creates an invite link for one device.</p>
 <table class="table"><thead><tr><th scope="col">Option</th><th scope="col">Meaning</th></tr></thead>

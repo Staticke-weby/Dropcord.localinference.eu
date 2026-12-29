@@ -16,8 +16,8 @@ Add `--json` to any command except `serve` and `connect`. Success prints one JSO
 ## Set up sharing
 
 1. `dropcord status --json`. If `ready` is true, sharing already works. Otherwise `problems` lists what is wrong, and `fix` says what to do. `configured` is false until `setup` has run.
-2. `dropcord relays --json` lists the free relay servers with their countries. Choose the one closest to the people who will use the model, or use the owner's own relay.
-3. `dropcord setup --relay <id or https address> --json`. The engine on this computer is found automatically, otherwise add `--engine 127.0.0.1:8000`.
+2. `dropcord relays --json` lists the free relay servers with their countries, the one closest to this computer first (`ping` in milliseconds). Choose the one closest to the people who will use the model, or use the owner's own relay.
+3. `dropcord setup --relay <id or https address> --json`. The engine on this computer is found automatically if it has a model. If several are found, the error lists them with their loaded models, choose one with `--engine 127.0.0.1:8000`.
 4. If `shared_models` is empty although the engine has a model loaded, choose it: `dropcord setup --model <name> --json`.
 5. Keep `dropcord serve` running. It works in the foreground until it is stopped, so run it as a background service under the same user who ran setup, on Linux as described below. If the Dropcord window is open on this computer, it shares by itself and `serve` is not needed.
 6. Repeat `dropcord status --json` until `ready` is true.
