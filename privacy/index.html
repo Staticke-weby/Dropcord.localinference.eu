@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" class="no-script">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://navstevnost.pikapod.net; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy: what Dropcord and its relay servers see</title>
+<meta name="description" content="What the free relay servers, this website and the Dropcord app learn about you, why, for how long, who else can see it and what rights you have.">
+<link rel="canonical" href="https://dropcord.localinference.eu/privacy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dropcord">
+<meta property="og:url" content="https://dropcord.localinference.eu/privacy/">
+<meta property="og:title" content="Privacy: what Dropcord and its relay servers see">
+<meta property="og:description" content="What the free relay servers, this website and the Dropcord app learn about you, why, for how long, who else can see it and what rights you have.">
+<meta property="og:image" content="https://dropcord.localinference.eu/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dropcord","item":"https://dropcord.localinference.eu/"},{"@type":"ListItem","position":2,"name":"Privacy","item":"https://dropcord.localinference.eu/privacy/"}]}]}</script>
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+<meta name="theme-color" content="#175c54">
+<script defer src="/count.js" data-host-url="https://navstevnost.pikapod.net" data-website-id="d68b87a9-bf73-49d9-a672-1badc4147e52" data-domains="dropcord.localinference.eu" data-exclude-hash="true" data-do-not-track="true"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="wrap top">
+<a class="brand" href="/"><img src="/img/icon.svg" alt="" width="30" height="30">Dropcord</a>
+<nav aria-label="Main"><a href="/guides/">Guides</a><a href="/relay-server/">Relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/help/">Help</a><a target="_blank" rel="noopener" class="extra" href="https://github.com/LOCALinference-eu/Dropcord">GitHub</a><a class="pill extra" href="/download/">Download</a></nav>
+</header>
+<main id="content">
+<div class="wrap page-top">
+  <h1>Privacy</h1>
+  <p class="lead">There are no accounts, no telemetry and no cookies, and we cannot read your conversations. A server still sees the IP address of whoever connects to it. This page says what happens to it.</p>
+  <p class="state">Valid from <time datetime="2026-12-29">29 December 2026</time></p>
+</div>
+
+<section class="wrap first" id="operator">
+  <h2>Who is responsible</h2>
+  <p class="after">This company runs the website and the free relay servers in the app. In the words of the GDPR, it is the controller. It has no data protection officer, so write straight to the address below.</p>
+  <table class="reads">
+<tr><th scope="row">Company</th><td>HELL SOLUTIONS s.r.o., Budějovická 601/128, Krč, 140 00 Prague 4, Czech Republic</td></tr>
+<tr><th scope="row">Company number</th><td>28697278, registered at the Municipal Court in Prague, file C 185581</td></tr>
+<tr><th scope="row">E-mail</th><td><a href="mailto:info@hellsolutions.cz">info@hellsolutions.cz</a></td></tr>
+</table>
+</section>
+
+<section class="wrap" id="relays">
+  <h2>The free relay servers</h2>
+  <table class="reads">
+    <tr><th scope="row">What a server sees</th><td>The IP addresses of the computers that connect to it, the public keys of their Dropcord, when they are connected and how much data passes.</td></tr>
+    <tr><th scope="row">What it cannot see</th><td>Prompts, answers, files and the name of the model. The two computers encrypt all of it for each other and the server has no key.</td></tr>
+    <tr><th scope="row">Why</th><td>To connect your computers, to share the server fairly and to stop abuse. The legal basis is our legitimate interest in running a service that you chose to use and in protecting it, article 6(1)(f) of the GDPR. Without an IP address, no connection is possible.</td></tr>
+    <tr><th scope="row">How long</th><td>Addresses and amounts of data are kept only in memory, for 24 hours at most, because of <a href="/relay-server/#servers">the limits</a>. We keep no record of who connected to whom. If we block an address because of abuse, we keep that address until the block ends.</td></tr>
+    <tr><th scope="row">Load of the servers</th><td>When the app shows you the list of servers, it asks each of them how busy it is. It asks the server you use too, to find out whether it slows you down. The server sees your IP address then and does not record it.</td></tr>
+    <tr><th scope="row">Looking after the servers</th><td>The servers record attempts to log in as their administrator, with the IP address, for 30 days. This has nothing to do with using Dropcord.</td></tr>
+  </table>
+  <p class="after">Slowing down after a lot of data is automatic. It affects only the speed and ends by itself within a day. A person decides about blocking an address.</p>
+  <p class="after">This is about the servers we run. <a href="/self-hosted-relay/">A relay of your own</a>, or one that a friend or a company runs, is the responsibility of whoever runs it.</p>
+</section>
+
+<section class="wrap" id="app">
+  <h2>The app</h2>
+  <table class="reads">
+    <tr><th scope="row">On your computer</th><td>Settings, keys, names of devices and usage counts stay there. We do not get them.</td></tr>
+    <tr><th scope="row">New versions</th><td>The app reads one file on this website to find out whether there is a new version. The request holds no data about you, but the hosting sees your IP address. You can <a href="/docs/network/#new-versions">turn it off</a>. Updates are downloaded from GitHub.</td></tr>
+    <tr><th scope="row">The other side</th><td>The computer that runs the model receives everything you send to it, and its owner could save it. In a direct connection the two sides also see each other&rsquo;s IP address. We have no part in that. <a href="/security/">Who can read what</a>.</td></tr>
+  </table>
+</section>
+
+<section class="wrap" id="website">
+  <h2>This website</h2>
+  <table class="reads">
+    <tr><th scope="row">Hosting</th><td>The pages and the files to download are on GitHub, which sees your IP address and handles it under <a target="_blank" rel="noopener" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">its own privacy statement</a>.</td></tr>
+    <tr><th scope="row">Counting visits</th><td>We count visits without cookies, to see which pages help people. We learn the page, the page you came from, the country and city estimated from your IP address, the language, the browser, the system and the size of the screen. We do not save the IP address. A code calculated from it tells visits apart and changes every month. The legal basis is our legitimate interest in improving the website.</td></tr>
+    <tr><th scope="row">Your choice</th><td>If your browser sends the Do Not Track signal, we do not count you at all. We show no ads, nobody else follows you here, and we never sell or share data for advertising.</td></tr>
+    <tr><th scope="row">Links elsewhere</th><td>Other websites have their own rules. A link to a hosting company can tell it that you came from us. We learn that somebody ordered, not what you do there.</td></tr>
+    <tr><th scope="row">When you write to us</th><td>We use your address and message to answer you and delete them when they are no longer needed, within three years at most. What you write on GitHub is public.</td></tr>
+  </table>
+</section>
+
+<section class="wrap" id="recipients">
+  <h2>Who else can come across the data</h2>
+  <table class="reads">
+    <tr><th scope="row">Hosting of the relay servers</th><td>Netcup in Nuremberg, Germany, VPS.cz in Prague, Czech Republic, and CentrixNodes in Buffalo, USA. Your data goes only through the server you or the person who shares with you chose.</td></tr>
+    <tr><th scope="row">Hosting of the website</th><td>GitHub, USA. It is certified under the EU&#8209;U.S. Data Privacy Framework. The visit counter runs at PikaPods, on a server in Germany.</td></tr>
+    <tr><th scope="row">The USA</th><td>The server in Buffalo is there for people in America. Whoever starts sharing gets the closest server selected, so in Europe that is one in the EU. If you choose Buffalo anyway, or connect to somebody who did, your IP address is handled in the USA, where the law may protect it less than in the EU.</td></tr>
+    <tr><th scope="row">Authorities</th><td>We give data only when the law obliges us to, and only what we have. After 24 hours there is usually nothing left.</td></tr>
+  </table>
+</section>
+
+<section class="wrap text" id="rights">
+  <h2>Your rights</h2>
+  <p>You can ask us what we know about you, ask for a copy, a correction, deletion or a restriction, and object to what we do on the basis of our legitimate interest. Write to the address above. It costs nothing and we answer within a month. We have no names, so we may not be able to tell which data is yours.</p>
+  <p>You can also complain to the <a target="_blank" rel="noopener" href="https://uoou.gov.cz/">Czech data protection authority</a> or to the one in your country.</p>
+  <p>We give the same rights to everybody, wherever you live, including California and the other states of the USA. Dropcord is not aimed at children under 16.</p>
+  <h3>Changes</h3>
+  <p>When something changes, we change this page and the date at the top. Older versions can be compared <a target="_blank" rel="noopener" href="https://github.com/Staticke-weby/Dropcord.localinference.eu/commits/main/privacy/index.html">on GitHub</a>.</p>
+</section>
+<section class="wrap related"><h2>Read next</h2><ul class="uses">
+<li><a href="/relay-terms/">Relay terms</a><p>Rules for the free relay servers in the Dropcord app: what they are for, limits, what is not allowed, contacts for users and authorities, and the AI Act.</p></li>
+<li><a href="/security/">Security</a><p>Who can read your prompts, what the relay server sees, what invited devices can do, and what Dropcord does not protect you from.</p></li>
+<li><a href="/self-hosted-relay/">Your own relay</a><p>Run your own relay for Dropcord on a small VPS with Docker. Complete configuration, access token, automatic HTTPS certificate. Free and open source.</p></li>
+</ul></section>
+</main>
+<footer><div class="wrap">
+<nav aria-label="Site"><div><h2>Get started</h2><ul><li><a href="/download/">Download</a></li><li><a href="/guides/">Guides</a></li><li><a href="/help/">Help</a></li><li><a href="/docs/">Documentation</a></li></ul></div><div><h2>Popular</h2><ul><li><a href="/share-local-llm/">Any engine</a></li><li><a href="/remote-access/">Your own devices</a></li><li><a href="/share-with-friends/">Share with friends</a></li><li><a href="/coding-agents/">Coding agents</a></li><li><a href="/team/">Companies</a></li></ul></div><div><h2>How it works</h2><ul><li><a href="/security/">Security</a></li><li><a href="/relay-server/">How the relay works</a></li><li><a href="/compare/">Compare</a></li><li><a href="/ai-sovereignty/">AI sovereignty</a></li></ul></div><div><h2>Project</h2><ul><li><a href="/become-a-partner/">Become a partner</a></li><li><a href="/relay-hosting/">Recommended services</a></li><li><a href="/relay-terms/">Relay terms</a></li><li><a href="/privacy/">Privacy</a></li><li><a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord">GitHub</a></li><li><a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord/issues">Report a problem</a></li></ul></div></nav>
+<p>Dropcord is a project of <a target="_blank" rel="noopener" href="https://localinference.eu">localinference.eu</a>, <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord">open source on GitHub</a> under the <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord/blob/main/LICENSE">MIT license</a>. This site uses no cookies. Run by HELL SOLUTIONS s.r.o., <a href="/privacy/">privacy and contact</a>.</p>
+<p class="mark" aria-hidden="true">Dropcord</p>
+</div></footer>
+</body>
+</html>
