@@ -1,96 +1,10 @@
 <!doctype html>
-<html lang="en" class="no-script">
-<head>
+<html lang="en">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://navstevnost.pikapod.net; base-uri 'none'; form-action 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LM Studio remote access: use your models from anywhere</title>
-<meta name="description" content="Reach the model in LM Studio from another computer or share it with a friend who does not use LM Studio. Encrypted, free and without open ports.">
-<link rel="canonical" href="https://dropcord.localinference.eu/lm-studio-remote-access/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Dropcord">
-<meta property="og:url" content="https://dropcord.localinference.eu/lm-studio-remote-access/">
-<meta property="og:title" content="LM Studio remote access: use your models from anywhere">
-<meta property="og:description" content="Reach the model in LM Studio from another computer or share it with a friend who does not use LM Studio. Encrypted, free and without open ports.">
-<meta property="og:image" content="https://dropcord.localinference.eu/img/share.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Dropcord: a local LLM on one computer, connected by an orange cord to an app on another one">
-<meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dropcord","item":"https://dropcord.localinference.eu/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://dropcord.localinference.eu/guides/"},{"@type":"ListItem","position":3,"name":"LM Studio from anywhere","item":"https://dropcord.localinference.eu/lm-studio-remote-access/"}]}]}</script>
-<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/img/icon.png">
-<link rel="stylesheet" href="/style.css">
-<meta name="theme-color" content="#175c54">
-<script type="module" src="/copy.js"></script>
-<script defer src="/count.js" data-host-url="https://navstevnost.pikapod.net" data-website-id="d68b87a9-bf73-49d9-a672-1badc4147e52" data-domains="dropcord.localinference.eu" data-exclude-hash="true" data-do-not-track="true"></script>
-</head>
-<body>
-<a class="skip" href="#content">Skip to content</a>
-<header class="wrap top">
-<a class="brand" href="/"><img src="/img/icon.svg" alt="" width="30" height="30">Dropcord</a>
-<nav aria-label="Main"><a href="/guides/" aria-current="page">Guides</a><a href="/relay-server/">Relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/help/">Help</a><a target="_blank" rel="noopener" class="extra" href="https://github.com/LOCALinference-eu/Dropcord">GitHub</a><a class="pill extra" href="/download/">Download</a></nav>
-</header>
-<main id="content">
-<div class="wrap page-top">
-  <p class="crumb"><a href="/guides/#engines">Guides</a></p>
-<h1>Use your LM Studio model on another computer</h1>
-  <p class="lead">LM Studio has a server for other apps, but only on the same computer. Dropcord takes the model further: to your laptop, to a friend or to a colleague. They do not need LM Studio.</p>
-  <p class="get"><a class="button" href="/download/">Download</a> <span>Free and <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord">open source</a>, MIT license.<br>Version 0.2.9 for Windows, Mac and Linux.</span></p>
-</div>
-
-<section class="wrap first">
-  <h2>Set it up</h2>
-  <ol class="steps">
-    <li><h3>Turn on the server</h3><p class="muted">In LM Studio, open the Developer tab and switch on Start server. It uses port 1234, where Dropcord looks for it.</p></li>
-    <li><h3>Choose the model</h3><p class="muted">LM Studio normally lists every model you have downloaded and does not say in that list which one is loaded. Choose the one to share in Dropcord.</p></li>
-    <li><h3>Invite a device</h3><p class="muted">Send the link, paste it into Dropcord on the other computer and connect your apps.</p></li>
-  </ol>
-</section>
-
-<section class="wrap text">
-  <h2>LM Link or Dropcord?</h2>
-  <p>LM Studio has its own way to reach your models from elsewhere, <a target="_blank" rel="noopener" href="https://lmstudio.ai/link">LM Link</a>. If you use LM Studio on all your devices and they all belong to you, try LM Link first. It is already in the program. See <a href="/lm-link/">both side by side</a>.</p>
-  <p>Dropcord is the better fit when the model should go to another person, when the other computer has no LM Studio, or when you want a daily limit and a token count for each device. It also works the same way if you change to a different engine later.</p>
-</section>
-
-<section class="wrap text">
-  <h2>Without the window</h2>
-  <p>LM Studio has a command called <a target="_blank" rel="noopener" href="https://lmstudio.ai/docs/cli">lms</a>. It loads the model with the context you want and starts the server:</p>
-  <pre class="wraps"><code>lms load your-model --context-length 32768
-lms server start</code></pre>
-  <p>Then share it with the <a href="/download/">dropcord command</a>, with the name of the model as LM Studio lists it:</p>
-  <pre class="wraps"><code>dropcord setup --relay netcup --engine 127.0.0.1:1234 --model "your-model"
-dropcord pair "My laptop"
-dropcord serve</code></pre>
-  <p>For a server without a screen, LM Studio offers <a target="_blank" rel="noopener" href="https://lmstudio.ai/docs/developer/core/headless">llmster</a>, which runs without the app.</p>
-</section>
-
-<section class="wrap text">
-  <h2>Good to know about LM Studio</h2>
-  <dl class="qa">
-    <div><dt>Load the model with enough context</dt><dd>The list that Dropcord reads does not contain the context, so OpenCode, Codex and Claude Code are told to count on 32,768 tokens. Load the model with at least that much, or long conversations break.</dd></div>
-    <div><dt>A request can load the model</dt><dd>By default LM Studio <a target="_blank" rel="noopener" href="https://lmstudio.ai/docs/developer/core/ttl-and-auto-evict">loads a model when somebody asks for it</a> and removes it after an hour without use. With Dropcord this concerns only the model you chose to share. If you load it yourself with <code>lms load</code>, it stays until you unload it.</dd></div>
-    <div><dt>You turned on API tokens?</dt><dd>LM Studio asks for none by default. If you <a target="_blank" rel="noopener" href="https://lmstudio.ai/docs/developer/core/authentication">require them</a>, create one for Dropcord and enter it as Engine API key. The devices you invite never see it.</dd></div>
-    <div><dt>Codex and Claude Code</dt><dd>LM Studio lists <a target="_blank" rel="noopener" href="https://lmstudio.ai/docs/developer/openai-compat">Responses</a> and <a target="_blank" rel="noopener" href="https://lmstudio.ai/docs/developer/anthropic-compat">Messages</a> among its interfaces. Claude Code wants a context of at least 64K tokens, though, and with LM Studio Dropcord can promise only 32,768. OpenCode is the better choice here.</dd></div>
-  </dl>
-</section>
-
-<section class="wrap text">
-  <h2>Is it tested?</h2>
-  <p>Not yet. We develop Dropcord with <a href="/basalt-remote-access/">Basalt</a>. This guide follows the documentation of LM Studio from December 2026 and the way Dropcord works. If something is different on your computer, <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord/issues">tell us</a> and we will fix it.</p>
-  <p>Dropcord is a separate project and is not made by the authors of LM Studio.</p>
-</section>
-<section class="wrap related"><h2>Read next</h2><ul class="uses">
-<li><a href="/share-local-llm/">Any engine</a><p>Run the model on one computer and use it on another, with any engine that has an OpenAI-compatible API. Step by step, encrypted, without open ports.</p></li>
-<li><a href="/compare/">Compare</a><p>A fair comparison of ways to reach or share a local LLM: port forwarding, ngrok, Cloudflare Tunnel, Tailscale, LM Link and Dropcord.</p></li>
-<li><a href="/share-with-friends/">Share with friends</a><p>Let friends use the LLM on your GPU. One private link, daily token limits for each person, pause or remove access any time. Free and encrypted.</p></li>
-</ul></section>
-</main>
-<footer><div class="wrap">
-<nav aria-label="Site"><div><h2>Get started</h2><ul><li><a href="/download/">Download</a></li><li><a href="/guides/">Guides</a></li><li><a href="/help/">Help</a></li><li><a href="/docs/">Documentation</a></li></ul></div><div><h2>Popular</h2><ul><li><a href="/share-local-llm/">Any engine</a></li><li><a href="/remote-access/">Your own devices</a></li><li><a href="/share-with-friends/">Share with friends</a></li><li><a href="/coding-agents/">Coding agents</a></li><li><a href="/team/">Companies</a></li></ul></div><div><h2>How it works</h2><ul><li><a href="/security/">Security</a></li><li><a href="/relay-server/">How the relay works</a></li><li><a href="/compare/">Compare</a></li><li><a href="/ai-sovereignty/">AI sovereignty</a></li></ul></div><div><h2>Project</h2><ul><li><a href="/become-a-partner/">Become a partner</a></li><li><a href="/relay-hosting/">Recommended services</a></li><li><a href="/relay-terms/">Relay terms</a></li><li><a href="/privacy/">Privacy</a></li><li><a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord">GitHub</a></li><li><a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord/issues">Report a problem</a></li></ul></div></nav>
-<p>Dropcord is a project of <a target="_blank" rel="noopener" href="https://localinference.eu">localinference.eu</a>, <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord">open source on GitHub</a> under the <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord/blob/main/LICENSE">MIT license</a>. This site uses no cookies. Run by HELL SOLUTIONS s.r.o., <a href="/privacy/">privacy and contact</a>.</p>
-<p class="mark" aria-hidden="true">Dropcord</p>
-</div></footer>
-</body>
+<meta name="viewport" content="width=device-width">
+<title>Dropcord has moved to www.dropcord.net</title>
+<link rel="canonical" href="https://www.dropcord.net/lm-studio-remote-access/">
+<script>location.replace("https://www.dropcord.net/lm-studio-remote-access/" + location.search + location.hash)</script>
+<meta http-equiv="refresh" content="0; url=https://www.dropcord.net/lm-studio-remote-access/">
+<p>Dropcord has moved to <a href="https://www.dropcord.net/lm-studio-remote-access/">www.dropcord.net</a>.</p>
 </html>

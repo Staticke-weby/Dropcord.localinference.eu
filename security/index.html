@@ -1,94 +1,10 @@
 <!doctype html>
-<html lang="en" class="no-script">
-<head>
+<html lang="en">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://navstevnost.pikapod.net; base-uri 'none'; form-action 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Is it safe to share a local LLM? How Dropcord protects it</title>
-<meta name="description" content="Who can read your prompts, what the relay server sees, what invited devices can do, and what Dropcord does not protect you from.">
-<link rel="canonical" href="https://dropcord.localinference.eu/security/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Dropcord">
-<meta property="og:url" content="https://dropcord.localinference.eu/security/">
-<meta property="og:title" content="Is it safe to share a local LLM? How Dropcord protects it">
-<meta property="og:description" content="Who can read your prompts, what the relay server sees, what invited devices can do, and what Dropcord does not protect you from.">
-<meta property="og:image" content="https://dropcord.localinference.eu/img/share.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Dropcord: a local LLM on one computer, connected by an orange cord to an app on another one">
-<meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dropcord","item":"https://dropcord.localinference.eu/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://dropcord.localinference.eu/guides/"},{"@type":"ListItem","position":3,"name":"Security","item":"https://dropcord.localinference.eu/security/"}]}]}</script>
-<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/img/icon.png">
-<link rel="stylesheet" href="/style.css">
-<meta name="theme-color" content="#175c54">
-<script defer src="/count.js" data-host-url="https://navstevnost.pikapod.net" data-website-id="d68b87a9-bf73-49d9-a672-1badc4147e52" data-domains="dropcord.localinference.eu" data-exclude-hash="true" data-do-not-track="true"></script>
-</head>
-<body>
-<a class="skip" href="#content">Skip to content</a>
-<header class="wrap top">
-<a class="brand" href="/"><img src="/img/icon.svg" alt="" width="30" height="30">Dropcord</a>
-<nav aria-label="Main"><a href="/guides/">Guides</a><a href="/relay-server/">Relay</a><a href="/security/" aria-current="page">Security</a><a href="/compare/">Compare</a><a href="/help/">Help</a><a target="_blank" rel="noopener" class="extra" href="https://github.com/LOCALinference-eu/Dropcord">GitHub</a><a class="pill extra" href="/download/">Download</a></nav>
-</header>
-<main id="content">
-<div class="wrap page-top">
-  <p class="crumb"><a href="/guides/#know">Guides</a></p>
-<h1>Is it safe to share a local LLM?</h1>
-  <p class="lead">Yes, if you know who is on the other end. Dropcord closes the usual holes, and this page also says plainly what it cannot protect.</p>
-</div>
-
-<section class="wrap first">
-  <h2>Who can read what</h2>
-  <table class="reads">
-    <tr><th scope="row">The computer that runs the model</th><td>Everything you send to it. It has to, or it could not answer. Connect only to people you trust.</td></tr>
-    <tr><th scope="row">The relay server</th><td>The IP addresses of both sides, when they connect and how much they send. Never the content.</td></tr>
-    <tr><th scope="row">Other people you invite</th><td>Only their own requests and their own usage.</td></tr>
-    <tr><th scope="row">The authors of Dropcord</th><td>Nothing from your conversations or your usage. We look after the relay servers offered in the app, so for those the row about the relay applies to us. For any other relay the app shows its address. The app also asks our website for the number of the newest version when it starts and once a day, which shows the website your IP address and nothing else, and you can <a href="/docs/network/#new-versions">turn that off</a>.</td></tr>
-  </table>
-<p class="after muted">For our servers there are short <a href="/relay-terms/">terms</a>, and we say <a href="/privacy/">what they see and for how long</a>.</p>
-</section>
-
-<section class="wrap">
-  <h2>What protects you</h2>
-  <dl class="facts wide">
-    <div><dt>End-to-end encryption</dt><dd>The two computers verify each other by their keys and encrypt everything between them. It is built on <a target="_blank" rel="noopener" href="https://github.com/n0-computer/iroh">iroh</a>, an open source library that uses the QUIC protocol. The relay forwards data it cannot read or change.</dd></div>
-    <div><dt>No open ports</dt><dd>Your engine stays closed to the internet. Both sides connect outwards.</dd></div>
-    <div><dt>Links that expire</dt><dd>An invite works once and only for the time you choose, from minutes to 30 days. You can cancel it. After that the access belongs to the key of that one device, and you can let it end on a certain day. The exception is <a href="/sandbox/">an agent sandbox</a>, where the link keeps working until you remove the device.</dd></div>
-    <div><dt>A narrow door</dt><dd>Invited devices reach only the model requests. Managing models, settings of the engine and files are out of reach. Links to images and remote tools inside a request are refused, so nobody can use your engine to look around your network.</dd></div>
-    <div><dt>Your other keys stay home</dt><dd>Apps sometimes send a key for another service along with a request. Dropcord removes it before anything leaves your computer.</dd></div>
-    <div><dt>Limits</dt><dd>Every device can have its own limit on tokens and requests.</dd></div>
-    <div><dt>No telemetry</dt><dd>The app does not measure how you use it and sends no statistics or crash reports. Usage counts stay on your computers. The only thing it asks us for is the number of the newest version, and you can <a href="/docs/network/#new-versions">turn that off</a>.</dd></div>
-    <div><dt>Open source</dt><dd>You do not have to take our word for it. The <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord">source code</a> is public and GitHub builds the <a href="/download/">files you download</a> from it.</dd></div>
-    <div><dt>Instant removal</dt><dd>Remove a device and its access ends at once, even in the middle of an answer.</dd></div>
-  </dl>
-</section>
-
-<section class="wrap text">
-  <h2>What it does not protect</h2>
-  <ul class="plain">
-    <li><strong>Your prompts from the person who runs the model.</strong> Dropcord does not save them, but the owner of that computer could.</li>
-    <li><strong>Your computer from a bad answer.</strong> A coding agent opens files and runs commands the model asks for. Whoever runs the model controls what it asks for, so connect an agent only to people you trust and let it ask you before it runs anything.</li>
-    <li><strong>Your IP address in a direct connection.</strong> The other side can see it. The Hide my IP address setting sends everything through the relay.</li>
-    <li><strong>A computer that is already compromised.</strong> The keys are stored in files on your computer, not in a hardware vault.</li>
-    <li><strong>The local address from other programs.</strong> Anything running on your laptop can use the shared model too. Web pages cannot, those are blocked.</li>
-  </ul>
-  <p>Dropcord is young and nobody independent has audited it yet. If you handle regulated data, take that into account. Did you find a hole? <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord/blob/main/SECURITY.md">Tell us privately</a>.</p>
-</section>
-
-<section class="wrap text">
-  <h2>Why not just open the port?</h2>
-  <p>Many engines ask for no password. The local API of Ollama, for example, <a target="_blank" rel="noopener" href="https://docs.ollama.com/api/authentication">needs no authentication</a>. Behind a forwarded port or a public tunnel without a login, anyone who finds the address can use your GPU and sometimes manage your models. <a href="/compare/">Compare the other options</a>.</p>
-</section>
-<section class="wrap related"><h2>Read next</h2><ul class="uses">
-<li><a href="/relay-server/">How the relay works</a><p>What a relay server does, how two computers behind home routers connect, what the relay can and cannot see, what it is built on and which country to choose.</p></li>
-<li><a href="/self-hosted-relay/">Your own relay</a><p>Run your own relay for Dropcord on a small VPS with Docker. Complete configuration, access token, automatic HTTPS certificate. Free and open source.</p></li>
-<li><a href="/compare/">Compare</a><p>A fair comparison of ways to reach or share a local LLM: port forwarding, ngrok, Cloudflare Tunnel, Tailscale, LM Link and Dropcord.</p></li>
-</ul></section>
-</main>
-<footer><div class="wrap">
-<nav aria-label="Site"><div><h2>Get started</h2><ul><li><a href="/download/">Download</a></li><li><a href="/guides/">Guides</a></li><li><a href="/help/">Help</a></li><li><a href="/docs/">Documentation</a></li></ul></div><div><h2>Popular</h2><ul><li><a href="/share-local-llm/">Any engine</a></li><li><a href="/remote-access/">Your own devices</a></li><li><a href="/share-with-friends/">Share with friends</a></li><li><a href="/coding-agents/">Coding agents</a></li><li><a href="/team/">Companies</a></li></ul></div><div><h2>How it works</h2><ul><li><a href="/security/">Security</a></li><li><a href="/relay-server/">How the relay works</a></li><li><a href="/compare/">Compare</a></li><li><a href="/ai-sovereignty/">AI sovereignty</a></li></ul></div><div><h2>Project</h2><ul><li><a href="/become-a-partner/">Become a partner</a></li><li><a href="/relay-hosting/">Recommended services</a></li><li><a href="/relay-terms/">Relay terms</a></li><li><a href="/privacy/">Privacy</a></li><li><a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord">GitHub</a></li><li><a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord/issues">Report a problem</a></li></ul></div></nav>
-<p>Dropcord is a project of <a target="_blank" rel="noopener" href="https://localinference.eu">localinference.eu</a>, <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord">open source on GitHub</a> under the <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord/blob/main/LICENSE">MIT license</a>. This site uses no cookies. Run by HELL SOLUTIONS s.r.o., <a href="/privacy/">privacy and contact</a>.</p>
-<p class="mark" aria-hidden="true">Dropcord</p>
-</div></footer>
-</body>
+<meta name="viewport" content="width=device-width">
+<title>Dropcord has moved to www.dropcord.net</title>
+<link rel="canonical" href="https://www.dropcord.net/security/">
+<script>location.replace("https://www.dropcord.net/security/" + location.search + location.hash)</script>
+<meta http-equiv="refresh" content="0; url=https://www.dropcord.net/security/">
+<p>Dropcord has moved to <a href="https://www.dropcord.net/security/">www.dropcord.net</a>.</p>
 </html>

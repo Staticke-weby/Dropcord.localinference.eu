@@ -1,91 +1,10 @@
 <!doctype html>
-<html lang="en" class="no-script">
-<head>
+<html lang="en">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://navstevnost.pikapod.net; base-uri 'none'; form-action 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Is my Ollama exposed to the internet? Check and fix it</title>
-<meta name="description" content="175,000 Ollama servers were found open to anyone. Check yours in two minutes, close it on Windows, Mac, Linux or Docker, and still use it remotely.">
-<link rel="canonical" href="https://dropcord.localinference.eu/ollama-exposed/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Dropcord">
-<meta property="og:url" content="https://dropcord.localinference.eu/ollama-exposed/">
-<meta property="og:title" content="Is my Ollama exposed to the internet? Check and fix it">
-<meta property="og:description" content="175,000 Ollama servers were found open to anyone. Check yours in two minutes, close it on Windows, Mac, Linux or Docker, and still use it remotely.">
-<meta property="og:image" content="https://dropcord.localinference.eu/img/share.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Dropcord: a local LLM on one computer, connected by an orange cord to an app on another one">
-<meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dropcord","item":"https://dropcord.localinference.eu/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://dropcord.localinference.eu/guides/"},{"@type":"ListItem","position":3,"name":"Is my Ollama open to the internet?","item":"https://dropcord.localinference.eu/ollama-exposed/"}]}]}</script>
-<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/img/icon.png">
-<link rel="stylesheet" href="/style.css">
-<meta name="theme-color" content="#175c54">
-<script type="module" src="/copy.js"></script>
-<script defer src="/count.js" data-host-url="https://navstevnost.pikapod.net" data-website-id="d68b87a9-bf73-49d9-a672-1badc4147e52" data-domains="dropcord.localinference.eu" data-exclude-hash="true" data-do-not-track="true"></script>
-</head>
-<body>
-<a class="skip" href="#content">Skip to content</a>
-<header class="wrap top">
-<a class="brand" href="/"><img src="/img/icon.svg" alt="" width="30" height="30">Dropcord</a>
-<nav aria-label="Main"><a href="/guides/" aria-current="page">Guides</a><a href="/relay-server/">Relay</a><a href="/security/">Security</a><a href="/compare/">Compare</a><a href="/help/">Help</a><a target="_blank" rel="noopener" class="extra" href="https://github.com/LOCALinference-eu/Dropcord">GitHub</a><a class="pill extra" href="/download/">Download</a></nav>
-</header>
-<main id="content">
-<div class="wrap page-top">
-  <p class="crumb"><a href="/guides/#know">Guides</a></p>
-<h1>Is your Ollama open to the whole internet?</h1>
-  <p class="lead">Freshly installed, it is not. But one setting copied from a guide is enough. Researchers from SentinelOne and Censys <a target="_blank" rel="noopener" href="https://www.sentinelone.com/labs/silent-brothers-ollama-hosts-form-anonymous-ai-network-beyond-platform-guardrails/">counted about 175,000 reachable Ollama servers</a> in 130 countries in 293 days. Here is how to make sure that yours is not one of them.</p>
-</div>
-
-<section class="wrap first text">
-  <h2>Why it matters</h2>
-  <p>The local API of Ollama <a target="_blank" rel="noopener" href="https://docs.ollama.com/api/authentication">asks for no password</a>. Whoever reaches port 11434 can use your graphics card, see which models you have and <a target="_blank" rel="noopener" href="https://docs.ollama.com/api/delete">delete them</a>. You may notice only that the computer is loud and slow.</p>
-</section>
-
-<section class="wrap text">
-  <h2>Check it in two minutes</h2>
-  <h3>1. What does Ollama listen on?</h3>
-  <p>On Windows, in PowerShell:</p>
-  <pre class="wraps"><code>Get-NetTCPConnection -LocalPort 11434 -State Listen | Select-Object LocalAddress</code></pre>
-  <p>On Linux:</p>
-  <pre class="wraps"><code>ss -ltn | grep 11434</code></pre>
-  <p>On a Mac:</p>
-  <pre class="wraps"><code>lsof -nP -iTCP:11434 -sTCP:LISTEN</code></pre>
-  <p><code>127.0.0.1</code> or <code>::1</code> means only this computer, and you are fine. <code>0.0.0.0</code>, <code>::</code> or <code>*</code> means every network the computer is in.</p>
-  <h3>2. Can it be reached from outside?</h3>
-  <p>If it listens on every network, find your public address and try it from a different connection, for example a laptop on the hotspot of your phone:</p>
-  <pre class="wraps"><code>curl --max-time 10 http://YOUR-PUBLIC-ADDRESS:11434/api/tags</code></pre>
-  <p>A list of models means that anyone can use them. No answer is a good sign, but the port is still open to everybody in your own network. Test only addresses that belong to you.</p>
-</section>
-
-<section class="wrap text">
-  <h2>Close it</h2>
-  <dl class="qa">
-    <div><dt>Windows</dt><dd>Quit Ollama from the taskbar. Open <strong>Edit environment variables for your account</strong>, delete <code>OLLAMA_HOST</code> and start Ollama again. In the Ollama app also check that it is not set to be visible in the network.</dd></div>
-    <div><dt>Mac</dt><dd>Run <code>launchctl unsetenv OLLAMA_HOST</code> and restart Ollama.</dd></div>
-    <div><dt>Linux</dt><dd>Run <code>sudo systemctl edit ollama.service</code>, remove the line with <code>OLLAMA_HOST</code>, then <code>sudo systemctl daemon-reload</code> and <code>sudo systemctl restart ollama</code>.</dd></div>
-    <div><dt>Docker</dt><dd>The usual <code>-p 11434:11434</code> <a target="_blank" rel="noopener" href="https://docs.docker.com/engine/network/port-publishing/">opens the port on all addresses</a> of the computer. Use <code>-p 127.0.0.1:11434:11434</code> instead. A firewall set with ufw does not help here, Docker <a target="_blank" rel="noopener" href="https://docs.docker.com/engine/network/packet-filtering-firewalls/">goes around it</a>.</dd></div>
-    <div><dt>Router</dt><dd>Delete the rule that forwards port 11434. On a rented server, close the port in the firewall of the provider too.</dd></div>
-  </dl>
-  <p>Then repeat both checks. The steps for the variable come from the <a target="_blank" rel="noopener" href="https://docs.ollama.com/faq">documentation of Ollama</a>.</p>
-</section>
-
-<section class="wrap text">
-  <h2>And how do I use it from elsewhere now?</h2>
-  <p>Leave Ollama closed and let something else handle who may come in. That can be a <a href="/tailscale-local-llm/">private network such as Tailscale</a>, a <a href="/ngrok-local-llm/">tunnel with a login</a>, or Dropcord.</p>
-  <p>With Dropcord, the two computers connect outwards and find each other by keys. Ollama keeps listening only on its own computer, so a scanner that tries port 11434 finds nothing. The devices you invited can use one model, not the rest of the Ollama API. See <a href="/ollama-remote-access/">how to set it up with Ollama</a>.</p>
-</section>
-<section class="wrap related"><h2>Read next</h2><ul class="uses">
-<li><a href="/ollama-remote-access/">Ollama from anywhere</a><p>Use Ollama from another computer, at home or over the internet, without OLLAMA_HOST=0.0.0.0 and without port forwarding. Encrypted, free, step by step.</p></li>
-<li><a href="/security/">Security</a><p>Who can read your prompts, what the relay server sees, what invited devices can do, and what Dropcord does not protect you from.</p></li>
-<li><a href="/share-local-llm/">Any engine</a><p>Run the model on one computer and use it on another, with any engine that has an OpenAI-compatible API. Step by step, encrypted, without open ports.</p></li>
-</ul></section>
-</main>
-<footer><div class="wrap">
-<nav aria-label="Site"><div><h2>Get started</h2><ul><li><a href="/download/">Download</a></li><li><a href="/guides/">Guides</a></li><li><a href="/help/">Help</a></li><li><a href="/docs/">Documentation</a></li></ul></div><div><h2>Popular</h2><ul><li><a href="/share-local-llm/">Any engine</a></li><li><a href="/remote-access/">Your own devices</a></li><li><a href="/share-with-friends/">Share with friends</a></li><li><a href="/coding-agents/">Coding agents</a></li><li><a href="/team/">Companies</a></li></ul></div><div><h2>How it works</h2><ul><li><a href="/security/">Security</a></li><li><a href="/relay-server/">How the relay works</a></li><li><a href="/compare/">Compare</a></li><li><a href="/ai-sovereignty/">AI sovereignty</a></li></ul></div><div><h2>Project</h2><ul><li><a href="/become-a-partner/">Become a partner</a></li><li><a href="/relay-hosting/">Recommended services</a></li><li><a href="/relay-terms/">Relay terms</a></li><li><a href="/privacy/">Privacy</a></li><li><a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord">GitHub</a></li><li><a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord/issues">Report a problem</a></li></ul></div></nav>
-<p>Dropcord is a project of <a target="_blank" rel="noopener" href="https://localinference.eu">localinference.eu</a>, <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord">open source on GitHub</a> under the <a target="_blank" rel="noopener" href="https://github.com/LOCALinference-eu/Dropcord/blob/main/LICENSE">MIT license</a>. This site uses no cookies. Run by HELL SOLUTIONS s.r.o., <a href="/privacy/">privacy and contact</a>.</p>
-<p class="mark" aria-hidden="true">Dropcord</p>
-</div></footer>
-</body>
+<meta name="viewport" content="width=device-width">
+<title>Dropcord has moved to www.dropcord.net</title>
+<link rel="canonical" href="https://www.dropcord.net/ollama-exposed/">
+<script>location.replace("https://www.dropcord.net/ollama-exposed/" + location.search + location.hash)</script>
+<meta http-equiv="refresh" content="0; url=https://www.dropcord.net/ollama-exposed/">
+<p>Dropcord has moved to <a href="https://www.dropcord.net/ollama-exposed/">www.dropcord.net</a>.</p>
 </html>
